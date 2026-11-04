@@ -1,6 +1,6 @@
 ---
 title: "Estadística"
-subtitle: "Guía de estudio · Temas 1 a 4 · Grado en RRLL y RRHH (UVigo, curso 2026/27)"
+subtitle: "Guía de estudio · Temas 1 a 5 · Grado en RRLL y RRHH (UVigo, curso 2026/27)"
 lang: es
 ---
 
@@ -50,7 +50,7 @@ Vas a ver estas cajas de colores:
 
 Arriba tienes cinco pestañas:
 
-- **Inicio.** Lo que te toca hoy, los cuatro temas y el acceso al examen.
+- **Inicio.** Lo que te toca hoy, los temas y el acceso al examen.
 - **Mi plan.** Pones el día del examen y la guía te reparte el trabajo día a día.
 - **Temas.** Cada tema tiene cuatro partes: **Aprender** (el vídeo y la teoría), **Ejercicios resueltos** (los del boletín), **Practica** (ejercicios que se corrigen solos) y **¿Lo sé hacer?** (una lista para comprobarlo).
 - **Examen.** El repaso exprés, el examen modelo de la profesora resuelto y los simulacros con nota.

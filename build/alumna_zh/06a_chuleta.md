@@ -86,3 +86,22 @@ Excel：数据透视表（tabla dinámica；行、列、值 = 计数）；“值
 | 帕氏数量指数 | Σqₜpₜ / Σq₀pₜ · 100 | |
 | 费雪指数（Fisher） | √(L · P) | `=RAIZ(L*P)`（SQRT） |
 | 实际值（平减，deflactar） | 名义值 / IPC · 100 | `=B2/C2*100` |
+
+## Tema 5. 概率（Probabilidad）
+
+| 什么 | 公式 | Excel |
+|:---|:---|:---|
+| 拉普拉斯（Laplace） | 有利情况数 / 所有可能情况数 | `=CONTAR.SI(r;"SI")/CONTARA(r)`（COUNTIF / COUNTA） |
+| 补（complementario） | P(Ā) = 1 − P(A) | |
+| 加法（两个） | P(A ∪ B) = P(A) + P(B) − P(A ∩ B) | |
+| 加法（三个） | P(A) + P(B) + P(C) − P(A∩B) − P(A∩C) − P(B∩C) + P(A∩B∩C) | |
+| De Morgan | Ā ∩ B̄ = 非 (A ∪ B) → P(一个都没有) = 1 − P(至少一个) | |
+| 交（数个数） | | `=CONTAR.SI.CONJUNTO(r1;"SI";r2;"SI")/CONTARA(r1)`（COUNTIFS） |
+| 条件概率（condicionada） | P(A \| B) = P(A ∩ B) / P(B) | |
+| 乘法规则（regla del producto） | P(A ∩ B) = P(A) · P(B \| A) | |
+| 独立（independencia） | P(A ∩ B) = P(A) · P(B) | |
+| 互斥（incompatibles） | P(A ∩ B) = 0 | |
+| 全概率（probabilidad total） | P(A) = Σ P(Bᵢ) · P(A \| Bᵢ) | `=SUMAPRODUCTO(p_grupos;p_cond)`（SUMPRODUCT） |
+| 贝叶斯（Bayes） | P(Bⱼ \| A) = P(Bⱼ) · P(A \| Bⱼ) / P(A) | `=D2/$D$5` |
+
+三个事件的维恩图：从里往外（中心、两两相交、只属于一个、外面）。8 块加起来等于 1。

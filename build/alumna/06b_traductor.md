@@ -72,3 +72,16 @@
 | "índice de Fisher" | √(Laspeyres · Paasche) | [Ver 4.6](#índices-complejos-de-varios-productos) |
 | "en términos reales", "euros constantes", "poder adquisitivo", "deflactar" | Nominal ÷ IPC × 100 | `=B2/C2*100`. [Ver 4.7](#deflactar-de-euros-nominales-a-euros-reales) |
 | "¿está bien actualizado el salario (o el alquiler)?" | Comparar con: valor × IPC nuevo ÷ IPC viejo | Ejercicios 4 y 11 del Tema 4 |
+
+## Tema 5: probabilidad
+
+| Si el enunciado dice… | Te están pidiendo… | Cómo / dónde |
+|:---|:---|:---|
+| "o", "alguno", "al menos uno" | **Unión**: P(A) + P(B) − P(A ∩ B) | [Ver 5.3](#la-probabilidad-y-sus-reglas-básicas) |
+| "ninguno", "ni A ni B" | **1 − P(A ∪ B)** (De Morgan) | [Ver 5.2](#operaciones-con-sucesos-y-diagramas-de-venn) |
+| "y", "los dos", "a la vez" | **Intersección** P(A ∩ B) | `=CONTAR.SI.CONJUNTO(…)/CONTARA(…)`. [Ver 5.3](#la-probabilidad-y-sus-reglas-básicas) |
+| "de los que son B, ¿qué parte…?", "sabiendo que", "si es B" | **Condicionada**: P(A ∩ B) ÷ P(B) | [Ver 5.4](#probabilidad-condicionada) |
+| "¿son independientes?" | ¿P(A ∩ B) = P(A) · P(B)? | [Ver 5.5](#sucesos-independientes) |
+| Grupos con su %, y en cada grupo un % de algo; "probabilidad de que un elegido al azar…" | **Probabilidad total**: suma de P(grupo) · P(algo \| grupo) | Árbol o tabla. [Ver 5.6](#teorema-de-la-probabilidad-total) |
+| "si ha pasado X, ¿qué probabilidad hay de que sea del grupo…?" | **Bayes**: el camino ÷ la probabilidad total | [Ver 5.7](#teorema-de-bayes) |
+| Tres sucesos con sus intersecciones; "exactamente dos", "solo uno", "a lo sumo uno" | **Diagrama de Venn** de dentro afuera | [Ver 5.8](#problemas-con-tres-sucesos-el-venn-paso-a-paso) |

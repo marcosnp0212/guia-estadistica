@@ -12,11 +12,12 @@ var TEMAS=[
   {n:1,t:'Una variable',a:'tema-1.-análisis-descriptivo-de-una-variable',e:'boletín-de-ejercicios-de-los-temas-1-y-2-resuelto',p:'prácticas-de-los-temas-1-y-2',c:'comprueba-que-sabes-hacer-tema-1'},
   {n:2,t:'Dos variables',a:'tema-2.-análisis-descriptivo-de-dos-variables',e:'boletín-de-ejercicios-de-los-temas-1-y-2-resuelto',p:'prácticas-de-los-temas-1-y-2',c:'comprueba-que-sabes-hacer-tema-2'},
   {n:3,t:'Regresión y correlación',a:'tema-3.-regresión-y-correlación',e:'boletín-del-tema-3-resuelto',p:'prácticas-del-tema-3',c:'comprueba-que-sabes-hacer-tema-3'},
-  {n:4,t:'Números índices',a:'tema-4.-números-índices',e:'boletín-del-tema-4-resuelto',p:'prácticas-del-tema-4',c:'comprueba-que-sabes-hacer-tema-4'}];
+  {n:4,t:'Números índices',a:'tema-4.-números-índices',e:'boletín-del-tema-4-resuelto',p:'prácticas-del-tema-4',c:'comprueba-que-sabes-hacer-tema-4'},
+  {n:5,t:'Probabilidad',a:'tema-5.-introducción-al-cálculo-de-probabilidades',e:'boletín-del-tema-5-resuelto',p:'prácticas-del-tema-5',c:'comprueba-que-sabes-hacer-tema-5'}];
 var EXAM=[['Repaso exprés','repaso-exprés-el-examen-en-pocos-días'],['Examen modelo','examen-modelo-de-la-profesora'],['Simulacros','simulacros-de-examen']];
 var TOOLS=[
   ['Índice completo','indice','Todos los apartados de la guía, para ir directamente a cualquiera.','M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01'],
-  ['Chuleta de fórmulas','chuleta-de-fórmulas','Todas las fórmulas de los cuatro temas en una página.','M6 3h12v18H6zM9 8h6M9 12h6M9 16h3'],
+  ['Chuleta de fórmulas','chuleta-de-fórmulas','Todas las fórmulas de los temas en una página.','M6 3h12v18H6zM9 8h6M9 12h6M9 16h3'],
   ['Traductor de enunciados','qué-me-están-pidiendo-traductor-de-enunciados','Buscas la frase del enunciado y te dice qué cálculo toca.','M4 5h16v11H9l-5 4zM9 10h6'],
   ['Lista para el examen','lista-para-el-examen','Qué revisar antes de entregar.','M5 12l4 4L19 6'],
   ['Números y calculadora','parte-0.-repaso-de-base-números-y-calculadora','Porcentajes, fracciones, potencias y el sumatorio, desde cero.','M6 3h12v18H6zM9 7h6v3H9zM9 14h1M13 14h1M9 17h1M13 17h1'],
@@ -199,7 +200,7 @@ function paintResume(){var r=hero&&hero.querySelector('.resume');if(!r)return;va
   [].forEach.call(doc.querySelectorAll('.co-truco,.co-ojo,.co-excel,.co-idea'),function(e){if(!ok(e)||ok(e.previousElementSibling))return;
     var run=[e],n=e.nextElementSibling;while(ok(n)){run.push(n);n=n.nextElementSibling;}if(run.length<2)return;
     var row=el('div','co-row');e.parentNode.insertBefore(row,e);run.forEach(function(x){row.appendChild(x);});});})();
-if(hero)[].forEach.call(hero.querySelectorAll('.divider'),function(d){var m=d.className.match(/\bt([1-4])\b/);if(m)d.addEventListener('click',function(){set('nav:tema',+m[1]);},true);});
+if(hero)[].forEach.call(hero.querySelectorAll('.divider'),function(d){var m=d.className.match(/\bt([1-5])\b/);if(m)d.addEventListener('click',function(){set('nav:tema',+m[1]);},true);});
 fromHash();document.documentElement.classList.remove('pre-route');
 })();
 </script>

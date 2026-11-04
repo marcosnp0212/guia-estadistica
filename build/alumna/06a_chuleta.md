@@ -84,3 +84,22 @@ Recuerda: las dos rectas se cortan en (x̄, ȳ). r está entre −1 y 1, no tien
 | Paasche cantidades | Σqₜpₜ / Σq₀pₜ · 100 | |
 | Fisher | √(L · P) | `=RAIZ(L*P)` |
 | Valor real (deflactar) | nominal / IPC · 100 | `=B2/C2*100` |
+
+## Tema 5. Probabilidad
+
+| Qué | Fórmula | Excel |
+|:---|:---|:---|
+| Laplace | casos favorables / casos posibles | `=CONTAR.SI(r;"SI")/CONTARA(r)` |
+| Complementario | P(Ā) = 1 − P(A) | |
+| Adición (dos) | P(A ∪ B) = P(A) + P(B) − P(A ∩ B) | |
+| Adición (tres) | P(A) + P(B) + P(C) − P(A∩B) − P(A∩C) − P(B∩C) + P(A∩B∩C) | |
+| De Morgan | Ā ∩ B̄ = no (A ∪ B) → P(ninguno) = 1 − P(alguno) | |
+| Intersección (contando) | | `=CONTAR.SI.CONJUNTO(r1;"SI";r2;"SI")/CONTARA(r1)` |
+| Condicionada | P(A \| B) = P(A ∩ B) / P(B) | |
+| Regla del producto | P(A ∩ B) = P(A) · P(B \| A) | |
+| Independencia | P(A ∩ B) = P(A) · P(B) | |
+| Incompatibles | P(A ∩ B) = 0 | |
+| Probabilidad total | P(A) = Σ P(Bᵢ) · P(A \| Bᵢ) | `=SUMAPRODUCTO(p_grupos;p_cond)` |
+| Bayes | P(Bⱼ \| A) = P(Bⱼ) · P(A \| Bⱼ) / P(A) | `=D2/$D$5` |
+
+Venn de tres sucesos: de dentro afuera (centro, zonas de dos, zonas de uno, fuera). Los 8 trozos suman 1.

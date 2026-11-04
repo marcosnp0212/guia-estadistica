@@ -1,6 +1,6 @@
 # Guía de Estadística (Excel) — proyecto
 
-Guía de estudio de Estadística (RRLL y RRHH, UVigo, Temas 1 a 4) para una alumna que parte de cero, con TDAH y ansiedad. El tutor es Marcos (dueño del repositorio).
+Guía de estudio de Estadística (RRLL y RRHH, UVigo, Temas 1 a 5) para una alumna que parte de cero, con TDAH y ansiedad. El tutor es Marcos (dueño del repositorio).
 
 ## Cómo trabajar con Marcos
 - Español, de **tú**. Pregunta antes de suponer. Propuestas antes del resultado final.
@@ -27,6 +27,7 @@ Todos los scripts usan rutas absolutas bajo `/home/claude/`.
 - `xl2/` — generadores de los Excel (solucionario, prácticas, simulacros, plantillas) y los JSON de prácticas/simulacros/comprobaciones. `xl3/` — simulacro en papel (S3), preguntas de Excel sin ordenador, simulacro tipo test S4 (`mk_s4.py` → `sim_test.json`).
 - `entrega/*.xlsx` — los Excel descargables que van dentro de la guía.
 - `video/` — motor de los vídeos: `content/*.py` (guiones por escena: t1–t4 temas, b12/b3/b4 boletines), `engine.py` (estático) y `engine_anim.py` (animado, el que se usa: `python3 run_anim.py t1 b12 ...`). `audio_opus/` son las voces (Google Chirp 3 HD, voz es-ES Iapetus, velocidad 1); cada fragmento se llama `f` + sha1(texto hablado)[:12]. Si cambias un texto, ese fragmento necesita voz nueva: `nuevos.py` genera el guion de lo que falta y `voz_parte2/` es el kit de Windows que lo locuta (el usuario pone su clave de API en `clave.txt`; **nunca** la subas al repo).
+- **Tema 5 (probabilidad)**, añadido el 04/11: `build/alumna/05pt_tema5.md` (teoría 5.1–5.8 + boletín resuelto, ejercicios 1–9) y `05pu_practicas5.md` (prácticas 9–11, se corrigen con comprobaciones). Figuras: `build/t5_figs.py` → `web/img/t5_*.svg` (Venn y árbol). Comprobaciones: `xl3/mk_checks_t5.py` → `xl3/checks_t5.json` (se fusiona en `build_web.py`). Calculadora de Venn de clase: `web/tools/venn.html` → `assets/venn.html`. Color `--t5` (morado). En el plan exprés, `XP[5]` no tiene vídeo ni preguntas del modelo (usa las prácticas); P1–P10/S4 solo salen si se elige algún tema del 1 al 4. Repaso: «Tema 5: lo imprescindible» en `05q_repaso.md`. Sin vídeo todavía; en chino solo están traducidos el repaso, la chuleta, el traductor y la tarjeta de portada (la teoría sale en español).
 - `docs/index.html` — la guía publicada (GitHub Pages).
 
 ## Construir y publicar
@@ -49,5 +50,6 @@ t1 qFxCvatJA7s · b12 rRuCQaWuUSg · t2 bZ2RDTQ483I · t3 HULRqZML5gU · b3 XRN-
 - Marcos prefiere ver un boceto o propuesta antes de cambios grandes.
 
 ## Pendiente / ideas
+- Tema 5: vídeo, traducción al chino de la teoría, guía del tutor.
 - Los vídeos no incluyen todavía lo añadido el 21/10: extrapolación, rectas con S_XY = 0, r y unidades, mosaico, tanto por uno.
 - Los .docx de la guía están desactualizados (el usuario dijo que los dejáramos).

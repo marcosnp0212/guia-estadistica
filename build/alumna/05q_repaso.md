@@ -177,6 +177,44 @@ Para quitar el efecto de la inflación, **se divide** entre el IPC: valor real =
 
 [Ver el Tema 4 completo](#tema-4.-números-índices)
 
+## Tema 5: lo imprescindible
+
+Una probabilidad mide **cómo de posible** es algo: un número entre 0 (imposible) y 1 (seguro). Primer paso de cualquier ejercicio: **poner letras a los sucesos** y apuntar qué te dan.
+
+### Las palabras y sus símbolos
+
+- "A **o** B", "alguno" → unión, **A ∪ B**.
+- "A **y** B", "los dos" → intersección, **A ∩ B**.
+- "**no** A", "ninguno" → complementario, **Ā**.
+- "A **sabiendo que** B", "de los que son B, ¿cuántos…?" → condicionada, **P(A | B)**.
+
+### Las cuatro reglas
+
+- **Complementario:** P(Ā) = 1 − P(A). "Ninguno" = 1 − "alguno".
+- **Adición:** P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Se resta el centro porque se ha contado dos veces.
+- **Condicionada:** P(A | B) = P(A ∩ B) / P(B). Hacer zoom en el grupo B.
+- **Independencia:** P(A ∩ B) = P(A) · P(B). Si no se cumple, no son independientes.
+
+**Ejemplo.** 20 empleados: 8 con liderazgo (A), 6 con negociación (B), 3 con las dos. Alguna: 8/20 + 6/20 − 3/20 = **0,55**. Ninguna: **0,45**. De los de negociación, ¿cuántos tienen liderazgo? P(A | B) = 3/6 = **0,5**.
+
+### El árbol: probabilidad total y Bayes
+
+Cuando algo puede pasar **por varios caminos** (por grupos), se hace un árbol:
+
+- **A lo largo de un camino, se multiplica.** Con experiencia y pasa: 0,6 · 0,8 = 0,48.
+- **Probabilidad total:** sumar todos los caminos que acaban igual. Pasa: 0,48 + 0,4 · 0,3 = **0,60**.
+- **Bayes** (del resultado al grupo, "si ha pasado, ¿qué probabilidad hay de que tuviera experiencia?"): **el camino que te interesa entre la total**. 0,48 / 0,60 = **0,80**.
+
+### Venn con tres sucesos
+
+Se rellena **de dentro afuera**: el centro, las zonas de dos (restando el centro), las de uno (restando lo que ya está dentro) y, por último, lo de fuera. Los 8 trozos tienen que sumar 1 (o 100 %). Si no te dan el centro, se saca de la regla de la adición.
+
+::: {custom-style="Ojo"}
+**⚠️ Las trampas del Tema 5.** **Incompatibles** (no pueden pasar a la vez, P(A ∩ B) = 0) no es lo mismo que **independientes** (uno no influye en el otro). **P(A | B) no es P(B | A)**: lo que va detrás de la barra es el grupo, y su probabilidad va abajo. Y en Bayes, el denominador es **la probabilidad total**, no 1.
+:::
+
+[Ver el Tema 5 completo](#tema-5.-introducción-al-cálculo-de-probabilidades)
+
 ## Las 15 trampas del test
 
 Cada una es un error que se repite mucho. Están en forma de pregunta para que **te las preguntes tú**: lee la pregunta, contesta en voz alta o en un papel y después ábrela para ver si acertaste.

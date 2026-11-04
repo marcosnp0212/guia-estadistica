@@ -72,3 +72,16 @@
 | "índice de Fisher" | √(Laspeyres · Paasche) | [看 4.6](#índices-complejos-de-varios-productos) |
 | "en términos reales", "euros constantes", "poder adquisitivo", "deflactar"（实际值、不变价欧元、购买力、平减） | 名义值 ÷ IPC × 100 | `=B2/C2*100`。[看 4.7](#deflactar-de-euros-nominales-a-euros-reales) |
 | "¿está bien actualizado el salario (o el alquiler)?"（工资或房租调整得对吗？） | 和这个比较：值 × 新 IPC ÷ 旧 IPC | Tema 4 练习 4 和 11 |
+
+## Tema 5：概率（probabilidad）
+
+| 题目里说…… | 要你求的是…… | 怎么做 / 在哪里 |
+|:---|:---|:---|
+| “或（o）”、“至少一个（alguno, al menos uno）” | **并（unión）**：P(A) + P(B) − P(A ∩ B) | [看 5.3](#la-probabilidad-y-sus-reglas-básicas) |
+| “一个都没有（ninguno, ni A ni B）” | **1 − P(A ∪ B)**（De Morgan） | [看 5.2](#operaciones-con-sucesos-y-diagramas-de-venn) |
+| “和（y）”、“两个都（los dos）”、“同时（a la vez）” | **交（intersección）** P(A ∩ B) | `=CONTAR.SI.CONJUNTO(…)/CONTARA(…)`（英文 COUNTIFS / COUNTA）。[看 5.3](#la-probabilidad-y-sus-reglas-básicas) |
+| “在 B 里面有多少……（de los que son B）”、“已知（sabiendo que）” | **条件概率（condicionada）**：P(A ∩ B) ÷ P(B) | [看 5.4](#probabilidad-condicionada) |
+| “独立吗？（¿son independientes?）” | P(A ∩ B) = P(A) · P(B) 吗？ | [看 5.5](#sucesos-independientes) |
+| 几个组各占百分之几，每组里又有百分之几……；“随机选一个……的概率” | **全概率（probabilidad total）**：P(组) · P(事件 \| 组) 之和 | 树形图或表格。[看 5.6](#teorema-de-la-probabilidad-total) |
+| “已经发生了 X，属于某组的概率是多少？” | **贝叶斯（Bayes）**：那条路 ÷ 全概率 | [看 5.7](#teorema-de-bayes) |
+| 三个事件和它们的交；“恰好两个（exactamente dos）”、“只有一个（solo uno）”、“最多一个（a lo sumo uno）” | **维恩图（Venn）**，从里往外填 | [看 5.8](#problemas-con-tres-sucesos-el-venn-paso-a-paso) |

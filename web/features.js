@@ -100,7 +100,7 @@ if(isA){lvl2.forEach(function(s){var h=s.querySelector('h2');if(!h||!/Comprueba 
     cb.addEventListener('change',function(){set(k,cb.checked);});while(li.firstChild)lab.appendChild(li.firstChild);li.appendChild(lab);li.classList.add('can-li');});});}
 
 /* medidores en el índice y en la portada */
-function groupKey(l1){return(l1.className.match(/\bt[0-4x]\b/)||['tx'])[0];}
+function groupKey(l1){return(l1.className.match(/\bt[0-5x]\b/)||['tx'])[0];}
 function paintProgress(){
   if(!isA)return;
   var byGroup={};
@@ -113,7 +113,7 @@ function paintProgress(){
       m.setAttribute('aria-label',done+' de '+subs.length+' hechos');a.classList.toggle('all-done',done===subs.length);}
     var g=groupKey(l1);byGroup[g]=byGroup[g]||[0,0];byGroup[g][0]+=done;byGroup[g][1]+=subs.length;
   });
-  [].slice.call(document.querySelectorAll('.divider')).forEach(function(d){var g=(d.className.match(/\bt[0-4]\b/)||[])[0];var v=byGroup[g];if(!v)return;
+  [].slice.call(document.querySelectorAll('.divider')).forEach(function(d){var g=(d.className.match(/\bt[0-5]\b/)||[])[0];var v=byGroup[g];if(!v)return;
     var p=d.querySelector('.dprog');if(!p){p=el('span','dprog');d.querySelector('.dt').appendChild(p);}
     p.innerHTML='<span class="mbar"><span style="width:'+(v[1]?v[0]/v[1]*100:0)+'%"></span></span><span class="mtxt">'+(v[0]===0?'Sin empezar':(v[0]===v[1]?'¡Completado!':v[0]+' de '+v[1]+' hechos'))+'</span>';});
 }

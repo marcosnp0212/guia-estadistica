@@ -1,0 +1,490 @@
+{
+ "experimentos-aleatorios-y-sucesos": [
+  {
+   "type": "mc",
+   "q": "¿Cuál de estos es un experimento aleatorio?",
+   "opts": [
+    "Soltar una piedra y ver si cae",
+    "Elegir un empleado al azar y mirar su contrato",
+    "Sumar 2 + 2"
+   ],
+   "ok": 1,
+   "explain": "No sabemos el resultado antes de hacerlo: es aleatorio.",
+   "why": {
+    "0": "Siempre cae: es determinista.",
+    "2": "Siempre da 4: es determinista."
+   },
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "Al lanzar un dado, el suceso «sale un 7» es…",
+   "opts": [
+    "Elemental",
+    "Seguro",
+    "Imposible"
+   ],
+   "ok": 2,
+   "explain": "No puede pasar nunca: es el suceso imposible, ∅.",
+   "why": {},
+   "data": null
+  }
+ ],
+ "operaciones-con-sucesos-y-diagramas-de-venn": [
+  {
+   "type": "mc",
+   "q": "«Ha recibido formación en liderazgo o en negociación» es…",
+   "opts": [
+    "A ∪ B",
+    "A ∩ B",
+    "Ā"
+   ],
+   "ok": 0,
+   "explain": "«O» (una, otra o las dos) es la unión.",
+   "why": {
+    "1": "La intersección es «las dos a la vez».",
+    "2": "Eso sería «no tiene liderazgo»."
+   },
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "Según De Morgan, «no tiene ninguna de las dos formaciones» es lo mismo que…",
+   "opts": [
+    "El complementario de A ∩ B",
+    "El complementario de A ∪ B",
+    "A ∩ B"
+   ],
+   "ok": 1,
+   "explain": "Ninguna = lo contrario de «alguna» (de la unión): Ā ∩ B̄ = complementario de A ∪ B.",
+   "why": {},
+   "data": null
+  }
+ ],
+ "la-probabilidad-y-sus-reglas-básicas": [
+  {
+   "type": "num",
+   "q": "P(A) = 0,5, P(B) = 0,4 y P(A ∩ B) = 0,1. ¿Cuánto vale P(A ∪ B)?",
+   "ans": 0.8,
+   "dec": 2,
+   "alts": [
+    [
+     0.9,
+     "Te falta restar la intersección: se ha contado dos veces."
+    ]
+   ],
+   "explain": "0,5 + 0,4 − 0,1 = 0,8.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Con esos mismos datos, ¿probabilidad de que no pase ninguno de los dos?",
+   "ans": 0.2,
+   "dec": 2,
+   "alts": [
+    [
+     0.8,
+     "Eso es «alguno». «Ninguno» es 1 − «alguno»."
+    ]
+   ],
+   "explain": "1 − 0,8 = 0,2 (De Morgan).",
+   "data": null
+  }
+ ],
+ "probabilidad-condicionada": [
+  {
+   "type": "num",
+   "q": "De 40 personas, 10 hablan alemán (B) y 4 de ellas también francés (A). ¿P(A | B)?",
+   "ans": 0.4,
+   "dec": 2,
+   "alts": [
+    [
+     0.1,
+     "Eso es P(A ∩ B) = 4/40. Al condicionar a B, divides solo entre los 10 de B."
+    ]
+   ],
+   "explain": "Zoom en los 10 que hablan alemán: 4 de 10 = 0,4.",
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "P(A | B) se lee…",
+   "opts": [
+    "La probabilidad de A sabiendo que ha pasado B",
+    "La probabilidad de B sabiendo que ha pasado A",
+    "La probabilidad de A y B a la vez"
+   ],
+   "ok": 0,
+   "explain": "Lo que va detrás de la barra (B) es lo que ya sabemos: el grupo.",
+   "why": {},
+   "data": null
+  }
+ ],
+ "sucesos-independientes": [
+  {
+   "type": "mc",
+   "q": "P(A) = 0,5, P(B) = 0,4 y P(A ∩ B) = 0,2. ¿Son independientes?",
+   "opts": [
+    "Sí, porque 0,5 · 0,4 = 0,2",
+    "No, porque P(A ∩ B) no es 0",
+    "No se puede saber"
+   ],
+   "ok": 0,
+   "explain": "P(A) · P(B) = 0,2 = P(A ∩ B): independientes.",
+   "why": {
+    "1": "Eso confunde independientes con incompatibles."
+   },
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "Si A y B son incompatibles (y con probabilidad positiva), entonces…",
+   "opts": [
+    "Son independientes",
+    "No son independientes",
+    "P(A ∩ B) = P(A) · P(B)"
+   ],
+   "ok": 1,
+   "explain": "Si son incompatibles, saber que pasó A te dice que B no pasó: sí se influyen. P(A ∩ B) = 0, que no es P(A) · P(B).",
+   "why": {},
+   "data": null
+  }
+ ],
+ "teorema-de-la-probabilidad-total": [
+  {
+   "type": "num",
+   "q": "El 70 % de los empleados es de oficina y el 30 % de planta. Se forman el 20 % de los de oficina y el 50 % de los de planta. ¿Probabilidad de que un empleado al azar se forme?",
+   "ans": 0.29,
+   "dec": 2,
+   "alts": [
+    [
+     0.35,
+     "Has hecho la media simple (0,2 + 0,5)/2. Cada grupo pesa según su tamaño: 0,7 · 0,2 + 0,3 · 0,5."
+    ],
+    [
+     0.7,
+     "Has sumado los porcentajes de formación. Hay que multiplicar cada uno por el tamaño de su grupo."
+    ]
+   ],
+   "explain": "0,7 · 0,2 + 0,3 · 0,5 = 0,14 + 0,15 = 0,29.",
+   "data": null
+  }
+ ],
+ "teorema-de-bayes": [
+  {
+   "type": "num",
+   "q": "Con los datos anteriores (0,29 se forma), si un empleado se ha formado, ¿probabilidad de que sea de planta?",
+   "ans": 0.5172,
+   "dec": 4,
+   "alts": [
+    [
+     0.15,
+     "Eso es el camino (planta y se forma). Falta dividir entre la total, 0,29."
+    ],
+    [
+     0.5,
+     "Esa es P(se forma | planta). Bayes pide al revés: P(planta | se forma)."
+    ]
+   ],
+   "explain": "0,15 / 0,29 = 0,5172.",
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "En el teorema de Bayes, el denominador es…",
+   "opts": [
+    "Siempre 1",
+    "La probabilidad total del resultado",
+    "La probabilidad del grupo"
+   ],
+   "ok": 1,
+   "explain": "Se divide entre la suma de todos los caminos que acaban en ese resultado: la probabilidad total.",
+   "why": {},
+   "data": null
+  }
+ ],
+ "problemas-con-tres-sucesos-el-venn-paso-a-paso": [
+  {
+   "type": "num",
+   "q": "P(A ∩ B) = 0,20 y P(A ∩ B ∩ C) = 0,05. ¿Probabilidad de A y B pero no C?",
+   "ans": 0.15,
+   "dec": 2,
+   "alts": [
+    [
+     0.25,
+     "Hay que restar el centro, no sumarlo."
+    ]
+   ],
+   "explain": "Zona de dos = intersección de dos − centro = 0,20 − 0,05 = 0,15.",
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "¿Por dónde se empieza a rellenar un Venn de tres sucesos?",
+   "opts": [
+    "Por fuera",
+    "Por las zonas de un solo suceso",
+    "Por el centro (A ∩ B ∩ C)"
+   ],
+   "ok": 2,
+   "explain": "Siempre de dentro afuera: centro, zonas de dos, zonas de uno y fuera.",
+   "why": {},
+   "data": null
+  }
+ ],
+ "comprueba-que-sabes-hacer-tema-5": [
+  {
+   "type": "num",
+   "q": "P(A) = 0,6. ¿P(Ā)?",
+   "ans": 0.4,
+   "dec": 2,
+   "alts": [],
+   "explain": "1 − 0,6 = 0,4.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "P(A ∩ B) = 0,12 y P(B) = 0,3. ¿P(A | B)?",
+   "ans": 0.4,
+   "dec": 2,
+   "alts": [
+    [
+     0.036,
+     "Has multiplicado. La condicionada divide: 0,12 / 0,3."
+    ]
+   ],
+   "explain": "0,12 / 0,3 = 0,4.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Dos grupos: 40 % y 60 %. Probabilidad de éxito: 0,5 en el primero y 0,2 en el segundo. ¿Probabilidad total de éxito?",
+   "ans": 0.32,
+   "dec": 2,
+   "alts": [
+    [
+     0.35,
+     "Media simple. Pondera: 0,4 · 0,5 + 0,6 · 0,2."
+    ]
+   ],
+   "explain": "0,20 + 0,12 = 0,32.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Con los datos anteriores, si hubo éxito, ¿probabilidad de que sea del primer grupo?",
+   "ans": 0.625,
+   "dec": 3,
+   "alts": [
+    [
+     0.2,
+     "Ese es el camino. Divide entre la total, 0,32."
+    ]
+   ],
+   "explain": "0,20 / 0,32 = 0,625.",
+   "data": null
+  }
+ ],
+ "práctica-9.-reglas-básicas-y-probabilidad-condicionada": [
+  {
+   "type": "num",
+   "q": "P(T): probabilidad de que teletrabaje.",
+   "ans": 0.6,
+   "dec": 2,
+   "alts": [
+    [
+     120,
+     "Escribe la probabilidad, no el número de personas: 120 de 200."
+    ]
+   ],
+   "explain": "120 / 200 = 0,6.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "P(T ∪ H): que teletrabaje o tenga hijos.",
+   "ans": 0.75,
+   "dec": 2,
+   "alts": [
+    [
+     1.0,
+     "Te falta restar los 50 que tienen las dos cosas."
+    ]
+   ],
+   "explain": "(120 + 80 − 50) / 200 = 150/200 = 0,75.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Que no cumpla ninguna de las dos.",
+   "ans": 0.25,
+   "dec": 2,
+   "alts": [],
+   "explain": "1 − 0,75 = 0,25 (50 personas fuera de los círculos).",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Que solo teletrabaje (sin hijos menores de 12).",
+   "ans": 0.35,
+   "dec": 2,
+   "alts": [
+    [
+     0.6,
+     "Eso es todo T. «Solo T» resta los 50 del centro."
+    ]
+   ],
+   "explain": "(120 − 50)/200 = 70/200 = 0,35.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "P(H | T): de los que teletrabajan, ¿qué parte tiene hijos?",
+   "ans": 0.4167,
+   "dec": 4,
+   "alts": [
+    [
+     0.25,
+     "Eso es P(T ∩ H) = 50/200. Al condicionar a T se divide entre los 120 de T."
+    ],
+    [
+     0.625,
+     "Eso es P(T | H) = 50/80. El grupo es T (detrás de la barra)."
+    ]
+   ],
+   "explain": "50 / 120 = 0,4167.",
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "¿Son independientes teletrabajar y tener hijos?",
+   "opts": [
+    "Sí",
+    "No"
+   ],
+   "ok": 1,
+   "explain": "P(T) · P(H) = 0,6 · 0,4 = 0,24, y P(T ∩ H) = 50/200 = 0,25. No coinciden: no son independientes (aunque por muy poco).",
+   "why": {},
+   "data": null
+  }
+ ],
+ "práctica-10.-probabilidad-total-y-bayes": [
+  {
+   "type": "num",
+   "q": "Probabilidad de que una pieza salga defectuosa.",
+   "ans": 0.035,
+   "dec": 3,
+   "alts": [
+    [
+     0.0433,
+     "Media simple de 0,02, 0,03 y 0,08. Cada turno pesa según su % de piezas."
+    ]
+   ],
+   "explain": "0,5 · 0,02 + 0,3 · 0,03 + 0,2 · 0,08 = 0,010 + 0,009 + 0,016 = 0,035.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Si una pieza es defectuosa, ¿probabilidad de que sea del turno de noche?",
+   "ans": 0.4571,
+   "dec": 4,
+   "alts": [
+    [
+     0.016,
+     "Ese es el camino (noche y defectuosa). Divide entre la total, 0,035."
+    ],
+    [
+     0.08,
+     "Esa es P(defectuosa | noche). Bayes pide al revés."
+    ]
+   ],
+   "explain": "0,016 / 0,035 = 0,4571.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Si una pieza es defectuosa, ¿probabilidad de que sea del turno de mañana?",
+   "ans": 0.2857,
+   "dec": 4,
+   "alts": [],
+   "explain": "0,010 / 0,035 = 0,2857.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Si una pieza NO es defectuosa, ¿probabilidad de que sea del turno de mañana?",
+   "ans": 0.5078,
+   "dec": 4,
+   "alts": [
+    [
+     0.5,
+     "Esa es la proporción del turno de mañana antes de saber nada. Con «no defectuosa»: 0,5 · 0,98 / 0,965."
+    ]
+   ],
+   "explain": "P(no defectuosa) = 1 − 0,035 = 0,965. Camino: 0,5 · 0,98 = 0,49. Bayes: 0,49 / 0,965 = 0,5078.",
+   "data": null
+  }
+ ],
+ "práctica-11.-tres-sucesos-con-diagrama-de-venn": [
+  {
+   "type": "num",
+   "q": "Probabilidad de que hable inglés y francés, pero no alemán.",
+   "ans": 0.12,
+   "dec": 2,
+   "alts": [
+    [
+     0.15,
+     "Eso es I ∩ F entero. Resta el centro (3 %)."
+    ]
+   ],
+   "explain": "15 − 3 = 12 % → 0,12.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Probabilidad de que solo hable inglés.",
+   "ans": 0.38,
+   "dec": 2,
+   "alts": [
+    [
+     0.45,
+     "Resta también la zona inglés-alemán (7 %)."
+    ]
+   ],
+   "explain": "60 − 12 − 7 − 3 = 38 % → 0,38.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Probabilidad de que hable algún idioma de los tres.",
+   "ans": 0.73,
+   "dec": 2,
+   "alts": [],
+   "explain": "Suma de los 7 trozos de dentro: 3 + 12 + 7 + 2 + 38 + 8 + 3 = 73 %. Con la fórmula: 60 + 25 + 15 − 15 − 10 − 5 + 3 = 73.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Probabilidad de que no hable ninguno.",
+   "ans": 0.27,
+   "dec": 2,
+   "alts": [],
+   "explain": "100 − 73 = 27 % → 0,27.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Probabilidad de que hable exactamente dos idiomas.",
+   "ans": 0.21,
+   "dec": 2,
+   "alts": [
+    [
+     0.24,
+     "Has sumado también el centro: eso son tres idiomas."
+    ]
+   ],
+   "explain": "12 + 7 + 2 = 21 % → 0,21.",
+   "data": null
+  }
+ ]
+}

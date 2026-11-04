@@ -51,7 +51,8 @@ var XID='repaso-exprés-el-examen-en-pocos-días';
 var XP={1:{vid:35,ej:['boletín-de-ejercicios-de-los-temas-1-y-2-resuelto',[[2,15],[5,15],[14,20],[22,15],[19,10]]],mod:['tipo-test-tema-1-preguntas-1-a-10','1 a 10',40]},
   2:{vid:10,rep:20,ej:['boletín-de-ejercicios-de-los-temas-1-y-2-resuelto',[[18,20]]],mod:['tipo-test-tema-2-preguntas-11-a-15','11 a 15',20]},
   3:{vid:15,rep:30,ej:['boletín-del-tema-3-resuelto',[[1,20],[6,15],[8,10]]],mod:['tipo-test-tema-3-preguntas-16-a-23','16 a 23',30]},
-  4:{vid:15,rep:30,ej:['boletín-del-tema-4-resuelto',[[1,15],[8,15],[9,20],[10,20]]],mod:['tipo-test-tema-4-preguntas-24-a-30','24 a 30',30]}};
+  4:{vid:15,rep:30,ej:['boletín-del-tema-4-resuelto',[[1,15],[8,15],[9,20],[10,20]]],mod:['tipo-test-tema-4-preguntas-24-a-30','24 a 30',30]},
+  5:{vid:0,rep:25,ej:['boletín-del-tema-5-resuelto',[[1,10],[4,20],[5,20],[7,15],[8,20],[9,25]]],mod:null}};
 function byId(id){return document.getElementById(id);}
 function ejOf(l1id,n){var l1=byId(l1id);if(!l1)return null;return [].slice.call(l1.querySelectorAll(':scope > section.level2')).filter(function(s){return s.id.indexOf('ejercicio-'+n+'.')===0;})[0]||null;}
 function canDone(s){var cs=s?s.querySelectorAll('label.can input'):[];return cs.length>0&&[].every.call(cs,function(x){return x.checked;});}
@@ -70,19 +71,22 @@ function xpBlocks(temas){
   function add(k,sec,title,min,auto){if(!sec)return;var id='xp:'+k;
     out.push({id:id,sec:sec,title:title,min:min,kind:'xp',auto:auto||null,done:function(){return !!get(id,false)||(!!auto&&auto());}});}
   function dn(s){return function(){return !!get('done:'+s.id,false);};}
-  var how=byId('cómo-es-el-examen');add('how',how,'Examen modelo · Cómo es el examen',5,how&&dn(how));
-  [1,2,3,4].filter(function(t){return !temas||temas.indexOf(t)>-1;}).forEach(function(t){
+  var p1=[1,2,3,4].some(function(t){return !temas||temas.indexOf(t)>-1;});
+  var how=byId('cómo-es-el-examen');if(p1)add('how',how,'Examen modelo · Cómo es el examen',5,how&&dn(how));
+  [1,2,3,4,5].filter(function(t){return !temas||temas.indexOf(t)>-1;}).forEach(function(t){
     var X=XP[t],r=rs[t-1],v=doc.querySelector('.video[data-v="t'+t+'"]'),T='Tema '+t+' · ';
     if(v&&!v.id)v.id='video-t'+t;
-    add('v'+t,v,T+'Vídeo (puedes ponerlo a 1,25×)',X.vid);
+    if(X.vid)add('v'+t,v,T+'Vídeo (puedes ponerlo a 1,25×)',X.vid);
     if(t===1&&r){var h3=r.querySelectorAll(':scope > section.level3');
       add('r1a',h3[0]||r,T+'Repaso: variables, centro y dispersión',25);
       add('r1b',h3[3]||r,T+'Repaso: cuartiles y caja, forma y grupos',20);}
     else add('r'+t,r,T+'Repaso: lo imprescindible',X.rep);
     var c=byId('comprueba-que-sabes-hacer-tema-'+t);add('c'+t,c,T+'¿Lo sé hacer? Marca lo que ya sabes',t===1?10:5,function(){return canDone(c);});
     X.ej[1].forEach(function(e){var s=ejOf(X.ej[0],e[0]);if(s)add('e'+t+'-'+e[0],s,T+A.secTitle(s).replace(/\s+/g,' ').trim(),e[1],dn(s));});
-    var m=byId(X.mod[0]);add('m'+t,m,T+'Examen modelo, preguntas '+X.mod[1],X.mod[2],m&&dn(m));
+    if(X.mod){var m=byId(X.mod[0]);add('m'+t,m,T+'Examen modelo, preguntas '+X.mod[1],X.mod[2],m&&dn(m));}
+    else{var pr=byId('prácticas-del-tema-'+t);if(pr)[].slice.call(pr.querySelectorAll(':scope > section.level2')).forEach(function(s,i){add('pr'+t+'-'+i,s,T+A.secTitle(s).replace(/\s+/g,' ').trim(),20,dn(s));});}
   });
+  if(!p1)return out;
   var P=byId('respuesta-corta-p1-a-p10');add('p',P,'Examen modelo · Respuesta corta, P1 a P10',35,P&&dn(P));
   var Q=byId('preguntas-de-excel-sin-ordenador');add('x',Q,'Preguntas de Excel sin ordenador',30,Q&&dn(Q));
   var S=byId('simulacro-tipo-test');

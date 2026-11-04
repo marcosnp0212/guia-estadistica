@@ -1,0 +1,613 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Diagramas de Venn</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: left column = data sheet (inputs + derivation), right column = the universe (diagram + answers). Stacks under 900px. */
+:root{
+  --bg:#f3f5f8;
+  --surface:#ffffff;
+  --ink:#1b2430;
+  --muted:#5b6778;
+  --line:#d5dbe4;
+  --accent:#2f5bd3;
+  --accent-soft:rgba(47,91,211,.16);
+  --setA:#2f6fd6;
+  --setB:#d28a1c;
+  --setC:#1f9a7a;
+  --setD:#8a4fc7;
+  --setE:#c9487a;
+  --bad:#c23a3a;
+  --bad-soft:rgba(194,58,58,.14);
+  --ok:#2c8a4f;
+  --font-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-math:"STIX Two Text","Cambria Math","Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11161d;--surface:#19202a;--ink:#e6ebf2;--muted:#9aa6b6;--line:#2c3542;
+    --accent:#7ea2ff;--accent-soft:rgba(126,162,255,.22);
+    --setA:#6b9dff;--setB:#f0aa45;--setC:#43c7a2;--setD:#b88bf0;--setE:#f07aa8;
+    --bad:#ff7a7a;--bad-soft:rgba(255,122,122,.16);--ok:#5fcf8a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11161d;--surface:#19202a;--ink:#e6ebf2;--muted:#9aa6b6;--line:#2c3542;
+  --accent:#7ea2ff;--accent-soft:rgba(126,162,255,.22);
+  --setA:#6b9dff;--setB:#f0aa45;--setC:#43c7a2;--setD:#b88bf0;--setE:#f07aa8;
+  --bad:#ff7a7a;--bad-soft:rgba(255,122,122,.16);--ok:#5fcf8a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1220px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header h1{font-family:var(--font-math);font-weight:600;font-size:1.9rem;margin:0;text-wrap:balance;letter-spacing:.01em}
+header p{margin:.3rem 0 0;color:var(--muted);max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel h2,.group h3{margin:0;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.group h3{font-size:.72rem;letter-spacing:.06em}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 90px}
+.field label{font-size:.82rem;color:var(--muted)}
+.field label .m{font-family:var(--font-math);font-size:.98rem;color:var(--ink);white-space:nowrap}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;min-width:0;width:100%;font-variant-numeric:tabular-nums}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input:disabled{opacity:.55}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--muted);padding:6px 12px;font:inherit;font-weight:500;cursor:pointer;font-variant-numeric:tabular-nums}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.names{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center}
+.swatch{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-math);font-weight:600;color:#fff;font-size:.95rem}
+.group{display:flex;flex-direction:column;gap:8px}
+.probs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:500;padding:7px 12px;border-radius:7px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.status{font-size:.88rem;border-radius:7px;padding:8px 10px}
+.status.ok{background:color-mix(in srgb,var(--ok) 13%,transparent);color:var(--ok)}
+.status.bad{background:var(--bad-soft);color:var(--bad)}
+.deriv{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.88rem}
+.deriv td{padding:5px 4px;border-top:1px solid var(--line);vertical-align:top}
+.deriv td.r{font-family:var(--font-math);font-size:.98rem;white-space:nowrap}
+.deriv td.v{text-align:right;font-weight:600;white-space:nowrap}
+.deriv tr.neg td{color:var(--bad)}
+.deriv tr.hl td{background:var(--accent-soft)}
+.deriv tfoot td{font-weight:700;border-top:2px solid var(--line)}
+.tablewrap{overflow-x:auto}
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0;display:flex;flex-direction:column;gap:8px}
+svg#venn{width:100%;height:auto;display:block;cursor:pointer;user-select:none;-webkit-user-select:none}
+svg text{font-variant-numeric:tabular-nums}
+.diagbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:0 6px 4px}
+.hint{font-size:.85rem;color:var(--muted);margin:0;flex:1 1 260px}
+.answers{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.ans{text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:10px 12px;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:2px}
+.ans:hover{border-color:var(--accent)}
+.ans[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
+.ans .t{font-size:.85rem;color:var(--muted)}
+.ans .e{font-family:var(--font-math);font-size:1rem;overflow-wrap:anywhere}
+.ans .val{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}
+.val small{font-size:.8rem;font-weight:500;color:var(--muted);margin-left:6px}
+.custom{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;border:1px dashed var(--line);border-radius:9px;padding:10px 12px}
+.custom .e{font-family:var(--font-math);font-size:1rem;min-width:0;overflow-wrap:anywhere;flex:1 1 240px}
+.custom .val{font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.toast{font-size:.85rem;color:var(--ok);min-height:1.2em}
+.toast:empty{display:none}
+.note{margin:-4px 0 0;font-size:.82rem;color:var(--muted)}
+.note .m{font-family:var(--font-math);color:var(--ink)}
+input[aria-invalid="true"]{border-color:var(--bad);background:var(--bad-soft)}
+@media (prefers-reduced-motion:no-preference){.reg{transition:fill-opacity .15s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Diagramas de Venn</h1>
+    <p>Introduce las probabilidades de los sucesos y de sus intersecciones (de 2 a 5 sucesos) como enteros, decimales o fracciones; los cálculos son exactos. La herramienta calcula cada elemento de la partición del espacio muestral, comprueba que suman el total y marca en el diagrama la región de cada pregunta.</p>
+  </header>
+
+  <div class="grid">
+    <section class="panel" aria-label="Datos">
+      <div class="row" style="justify-content:space-between">
+        <h2>Datos</h2>
+        <div class="seg" role="group" aria-label="Número de sucesos" id="kseg"></div>
+      </div>
+
+      <div class="row">
+        <div class="field" style="flex:2 1 180px">
+          <label for="units">Unidades</label>
+          <select id="units">
+            <option value="pct">Porcentajes (total 100)</option>
+            <option value="prob">Probabilidades (total 1)</option>
+            <option value="freq">Frecuencias (total N)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="total">Total</label>
+          <input id="total" type="text" value="100" autocomplete="off" disabled>
+        </div>
+        <div class="field" style="flex:1 1 130px">
+          <label for="fmtsel">Resultados</label>
+          <select id="fmtsel">
+            <option value="auto" title="Fracciones si alguna entrada es una fracción o algún resultado no tiene decimal finito">Automático</option>
+            <option value="dec">Decimales</option>
+            <option value="frac">Fracciones</option>
+          </select>
+        </div>
+      </div>
+      <p class="note">Admite enteros, decimales (<span class="m">0,25</span>), fracciones (<span class="m">1/4</span>) y porcentajes (<span class="m">25%</span>, en cualquier unidad). Al cambiar de unidades, los valores se convierten.</p>
+
+      <div class="names" id="names"></div>
+      <div id="probs" style="display:flex;flex-direction:column;gap:14px"></div>
+
+      <div class="btns">
+        <button type="button" class="btn" id="example">Cargar ejemplo de este tamaño</button>
+        <button type="button" class="btn" id="random">Ejemplo aleatorio</button>
+        <button type="button" class="btn" id="zeros">Rellenar vacíos con 0</button>
+        <button type="button" class="btn" id="clear">Vaciar</button>
+      </div>
+      <div class="toast" id="toast" aria-live="polite"></div>
+
+      <div id="status" class="status ok" role="status"></div>
+
+      <h2>Cálculo de la partición</h2>
+      <div class="tablewrap"><table class="deriv" id="deriv"></table></div>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:16px;min-width:0" aria-label="Diagrama y respuestas">
+      <div class="diagram">
+        <svg id="venn" viewBox="0 0 520 400" role="img" aria-label="Diagrama de Venn con el valor de cada región"></svg>
+        <div class="diagbar">
+          <p class="hint">Pulsa sobre las regiones para construir tu propio suceso, o elige una pregunta de abajo.</p>
+        </div>
+      </div>
+      <div class="custom" id="custom"></div>
+      <div class="answers" id="answers"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+const SVGNS="http://www.w3.org/2000/svg";
+const VB={w:520,h:400};
+const U={x:10,y:10,w:500,h:380};
+const LET=["A","B","C","D","E"];
+
+/* ---------- fixed Venn layouts in unit coordinates (y downwards) ---------- */
+function vennShapes(k){
+  if(k===2) return [[-0.5,0,1.18,1.18,0],[0.5,0,1.18,1.18,0]].map(toShape);
+  if(k===3) return [[-0.45,-0.28,1.05,1.05,0],[0.45,-0.28,1.05,1.05,0],[0,0.5,1.05,1.05,0]].map(toShape);
+  if(k===4){ // four congruent ellipses (numerically checked: all 16 regions non-empty)
+    const a=0.9,b=0.3246,dx=0.1,dy=0.2687,t=0.0628,q=Math.PI/4;
+    return [[-dx,dy,a,b,-(q+t)],[-dx/3,-dy,a,b,-(q+t)],[dx/3,-dy,a,b,q+t],[dx,dy,a,b,q+t]].map(toShape);
+  }
+  // k=5: five congruent ellipses with rotational symmetry (all 32 regions non-empty)
+  const a=0.9,b=0.5034,d=0.2233,psi=0.3200, S=[];
+  for(let j=0;j<5;j++){const th=-Math.PI/2+2*Math.PI*j/5; S.push(toShape([d*Math.cos(th),d*Math.sin(th),a,b,th+psi]));}
+  return S;
+}
+function toShape(p){return {cx:p[0],cy:p[1],rx:p[2],ry:p[3],rot:p[4]};}
+function insideShape(s,x,y){
+  const c=Math.cos(s.rot),sn=Math.sin(s.rot),dx=x-s.cx,dy=y-s.cy;
+  const u=dx*c+dy*sn, v=-dx*sn+dy*c; return (u*u)/(s.rx*s.rx)+(v*v)/(s.ry*s.ry)<=1;
+}
+function extent(s){const c=Math.cos(s.rot),sn=Math.sin(s.rot);
+  return [Math.sqrt(s.rx*s.rx*c*c+s.ry*s.ry*sn*sn),Math.sqrt(s.rx*s.rx*sn*sn+s.ry*s.ry*c*c)];}
+function labelPoint(s,cx0,cy0){
+  if(Math.abs(s.rx-s.ry)<1e-9){
+    let dx=s.cx-cx0,dy=s.cy-cy0,n=Math.hypot(dx,dy); if(n<1e-9){dx=-1;dy=-1;n=Math.SQRT2;}
+    const f=(s.rx*1.13)/n; return [s.cx+dx*f,s.cy+dy*f];
+  }
+  const c=Math.cos(s.rot),sn=Math.sin(s.rot);
+  const t1=[s.cx+s.rx*1.1*c,s.cy+s.rx*1.1*sn], t2=[s.cx-s.rx*1.1*c,s.cy-s.rx*1.1*sn];
+  return Math.hypot(t1[0]-cx0,t1[1]-cy0)>Math.hypot(t2[0]-cx0,t2[1]-cy0)?t1:t2;
+}
+
+/* ---------- state ---------- */
+const EXAMPLES={
+  2:{units:"pct",total:"100",names:["Aprueba Matemáticas","Aprueba Física","","",""],
+     v:{1:"70",2:"55",3:"45"}},
+  3:{units:"pct",total:"100",names:["Formación universitaria","Personal fijo","Entre 40 y 50 años","",""],
+     v:{1:"62",2:"92",4:"11",3:"60",5:"6",6:"11",7:"6"}},
+  4:{units:"freq",total:"200",names:["Practica deporte","Toca un instrumento","Habla inglés","Hace voluntariado",""],
+     v:{1:"93",2:"47",3:"20",4:"74",5:"37",6:"19",7:"9",8:"32",9:"16",10:"10",11:"5",12:"14",13:"7",14:"5",15:"3"}},
+  5:{units:"freq",total:"500",names:["Plataforma 1","Plataforma 2","Plataforma 3","Plataforma 4","Plataforma 5"],
+     v:{1:"233",2:"169",3:"98",4:"119",5:"67",6:"44",7:"29",8:"91",9:"48",10:"30",11:"19",12:"25",13:"17",14:"12",15:"9",16:"37",17:"20",18:"13",19:"10",20:"10",21:"8",22:"5",23:"5",24:"8",25:"6",26:"4",27:"4",28:"4",29:"4",30:"3",31:"3"}}
+};
+let K=3, selected=new Set(), activePreset=null;
+let state={units:"pct",total:"100",names:["","","","",""],v:{}};
+let layout=null;     // {shapes (svg coords), labels, rect, mode}
+let lastRes=null, fmtMode="auto";
+
+const $=id=>document.getElementById(id);
+const fmtF=x=>{ if(!isFinite(x)) return "—"; const y=Math.round(x*1e9)/1e9; return (Object.is(y,-0)?0:y).toLocaleString("es-ES",{maximumFractionDigits:6}); };
+const num=s=>{ const q=parseQ(s); return q&&q.q?qf(q.q):NaN; };
+
+/* ---------- exact rational arithmetic (BigInt) ---------- */
+function bgcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b];}return a;}
+function Q(n,d=1n){ if(d===0n) return null; if(d<0n){n=-n;d=-d;} const g=bgcd(n,d)||1n; return {n:n/g,d:d/g}; }
+const qadd=(a,b)=>(a&&b)?Q(a.n*b.d+b.n*a.d,a.d*b.d):null;
+const qsub=(a,b)=>(a&&b)?Q(a.n*b.d-b.n*a.d,a.d*b.d):null;
+const qmul=(a,b)=>(a&&b)?Q(a.n*b.n,a.d*b.d):null;
+const qdiv=(a,b)=>(a&&b&&b.n!==0n)?Q(a.n*b.d,a.d*b.n):null;
+const qf=a=>a?Number(a.n)/Number(a.d):NaN;
+const ZERO=Q(0n), ONE=Q(1n), HUNDRED=Q(100n);
+function terminating(q){let d=q.d;while(d%2n===0n)d/=2n;while(d%5n===0n)d/=5n;return d===1n;}
+function parseDec(s){
+  const m=/^([+-]?)(\d*)(?:[.,](\d*))?$/.exec(s); if(!m) return null;
+  const ip=m[2]||"", fp=m[3]||""; if(ip===""&&fp==="") return null;
+  return Q(BigInt((ip||"0")+fp)*(m[1]==="-"?-1n:1n),10n**BigInt(fp.length));
+}
+/* returns null if empty, {bad:true} if not a number, else {q, pct} (pct: written with a % sign) */
+function parseQ(s){
+  if(s==null) return null;
+  s=String(s).replace(/\s+/g,"").replace(/[−–]/g,"-"); if(s==="") return null;
+  let pct=false; if(s.endsWith("%")){pct=true;s=s.slice(0,-1);}
+  const parts=s.split("/"); if(parts.length>2) return {bad:true};
+  const a=parseDec(parts[0]); if(!a) return {bad:true};
+  if(parts.length===1) return {q:a,pct};
+  const b=parseDec(parts[1]); if(!b||b.n===0n) return {bad:true};
+  return {q:qdiv(a,b),pct};
+}
+/* text for an input box: exact decimal if it terminates, otherwise a/b */
+function inputStr(q){
+  if(q.d===1n) return String(q.n);
+  if(terminating(q)){const s=qstr(q,"dec"); return s.replace("−","-").replace(",",".");}
+  return (q.n<0n?"-":"")+(q.n<0n?-q.n:q.n)+"/"+q.d;
+}
+/* display: "frac" → a/b; "dec" → exact decimal, or truncated with … when it does not terminate */
+function qstr(q,mode){
+  if(!q) return "—";
+  const neg=q.n<0n, n=neg?-q.n:q.n, sg=neg?"−":"";
+  if(q.d===1n) return sg+n;
+  if(mode==="frac") return sg+n+"/"+q.d;
+  let d=q.d,k2=0,k5=0; while(d%2n===0n){d/=2n;k2++;} while(d%5n===0n){d/=5n;k5++;}
+  let exact=d===1n, digits=exact?Math.max(k2,k5):6; if(digits>12){digits=12;exact=false;}
+  const sc=10n**BigInt(digits), ip=n/q.d, fp=((n%q.d)*sc)/q.d;
+  let fs=fp.toString().padStart(digits,"0"); if(exact) fs=fs.replace(/0+$/,"");
+  return sg+ip+(fs?","+fs:"")+(exact?"":"…");
+}
+let FRAC=false;              // current display mode, decided in update()
+const fmt=q=>qstr(q,FRAC?"frac":"dec");
+const pop=m=>{let c=0;while(m){c+=m&1;m>>=1;}return c;};
+const inSet=(m,i)=>((m>>i)&1)===1;
+const FULL=()=>(1<<K)-1;
+const unitSuffix=()=>state.units==="pct"?"%":"";
+
+function setsOf(m){const a=[];for(let i=0;i<K;i++) if(inSet(m,i)) a.push(LET[i]);return a;}
+function interName(m){return "P("+setsOf(m).join("∩")+")";}
+function regionName(m){const p=[];for(let i=0;i<K;i++) p.push(inSet(m,i)?LET[i]:LET[i]+"ᶜ");return p.join(" ∩ ");}
+function masksByOrder(){const L=[];for(let o=1;o<=K;o++){const g=[];for(let m=1;m<=FULL();m++) if(pop(m)===o) g.push(m);L.push(g);}return L;}
+const regions=()=>{const a=[];for(let m=0;m<=FULL();m++) a.push(m);return a;};
+const order=()=>{const a=[];masksByOrder().forEach(g=>a.push(...g));a.push(0);return a;};
+
+/* ---------- inputs ---------- */
+function buildKSeg(){
+  const seg=$("kseg"); seg.innerHTML="";
+  for(let k=2;k<=5;k++){
+    const b=document.createElement("button"); b.type="button"; b.id="k"+k; b.textContent=k+" sucesos";
+    b.setAttribute("aria-pressed",k===K?"true":"false"); b.addEventListener("click",()=>setK(k)); seg.append(b);
+  }
+}
+function buildInputs(){
+  const nm=$("names"); nm.innerHTML="";
+  for(let i=0;i<K;i++){
+    const sw=document.createElement("span"); sw.className="swatch"; sw.textContent=LET[i]; sw.style.background=`var(--set${LET[i]})`;
+    const inp=document.createElement("input"); inp.id="name"+LET[i]; inp.type="text";
+    inp.placeholder="Descripción de "+LET[i]+" (opcional)"; inp.value=state.names[i]||"";
+    inp.setAttribute("aria-label","Descripción del suceso "+LET[i]);
+    inp.addEventListener("input",()=>{state.names[i]=inp.value;});
+    nm.append(sw,inp);
+  }
+  const pr=$("probs"); pr.innerHTML="";
+  const titles=["Sucesos","Intersecciones de dos","Intersecciones de tres","Intersecciones de cuatro","Intersección de los cinco"];
+  masksByOrder().forEach((g,o)=>{
+    const grp=document.createElement("div"); grp.className="group";
+    const h=document.createElement("h3"); h.textContent=(o===K-1&&K>1)?(K===2?"Intersección":"Intersección de todos"):titles[o]; grp.append(h);
+    const box=document.createElement("div"); box.className="probs";
+    for(const m of g){
+      const f=document.createElement("div"); f.className="field";
+      const l=document.createElement("label"); l.htmlFor="p"+m; l.innerHTML=`<span class="m">${interName(m)}</span>`;
+      const inp=document.createElement("input"); inp.id="p"+m; inp.type="text"; inp.autocomplete="off"; inp.spellcheck=false;
+      inp.value=state.v[m]??""; inp.addEventListener("input",()=>{state.v[m]=inp.value; update();});
+      f.append(l,inp); box.append(f);
+    }
+    grp.append(box); pr.append(grp);
+  });
+}
+
+/* ---------- computation: regions by Möbius inversion ---------- */
+function compute(){
+  const F=FULL(), bad=[];
+  const tp=parseQ(state.total); let T=null;
+  if(state.units==="pct") T=HUNDRED; else if(state.units==="prob") T=ONE;
+  else if(tp&&!tp.bad) T=tp.q; else if(tp&&tp.bad) bad.push("total");
+  const toUnits=p=>!p.pct?p.q:(state.units==="pct"?p.q:(state.units==="prob"?qdiv(p.q,HUNDRED):qmul(qdiv(p.q,HUNDRED),T)));
+  const r=new Array(F+1).fill(null), why={}, inp=new Array(F+1).fill(null);
+  for(let o=K;o>=1;o--){
+    for(let m=1;m<=F;m++){ if(pop(m)!==o) continue;
+      const pp=parseQ(state.v[m]); let p=null;
+      if(pp&&pp.bad) bad.push(m); else if(pp) p=toUnits(pp);
+      inp[m]=p;
+      const sup=[]; for(let J=1;J<=F;J++) if(J!==m && (J&m)===m) sup.push(J);
+      const s=sup.reduce((a,J)=>qadd(a,r[J]),ZERO);
+      r[m]=qsub(p,s);
+      why[m]={m,sup,p,s};
+    }
+  }
+  let un=ZERO; for(let m=1;m<=F;m++) un=qadd(un,r[m]);
+  r[0]=qsub(T,un); why[0]={m:0,T,un};
+  const rf=r.map(qf), pf=inp.map(qf);
+  return {r,rf,pf,why,T,Tf:qf(T),bad};
+}
+function whyText(res,m){
+  const w=res.why[m]; if(!w) return "";
+  if(m===0) return `Total − P(${LET.slice(0,K).join("∪")}) = ${fmt(w.T)} − ${fmt(w.un)}`;
+  if(w.sup.length===0) return `${interName(m)} = ${fmt(w.p)}`;
+  if(w.sup.length<=3) return `${interName(m)} − ${w.sup.map(J=>fmt(res.r[J])).join(" − ")} = ${fmt(w.p)} − ${fmt(w.s)}`;
+  return `${interName(m)} − (regiones interiores) = ${fmt(w.p)} − ${fmt(w.s)}`;
+}
+const isNeg=q=>!!q&&q.n<0n;
+function coherent(res){return regions().every(m=>res.r[m]&&res.r[m].n>=0n);}
+
+/* ---------- layouts ---------- */
+function fitToBox(shapes,labels,extraPts){
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+  shapes.forEach(s=>{const e=extent(s);x0=Math.min(x0,s.cx-e[0]);x1=Math.max(x1,s.cx+e[0]);y0=Math.min(y0,s.cy-e[1]);y1=Math.max(y1,s.cy+e[1]);});
+  (labels.concat(extraPts||[])).forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);});
+  const pad=26, sc=Math.min((U.w-2*pad)/(x1-x0),(U.h-2*pad)/(y1-y0));
+  const ox=U.x+U.w/2-sc*(x0+x1)/2, oy=U.y+U.h/2-sc*(y0+y1)/2;
+  const T=(x,y)=>[ox+sc*x,oy+sc*y];
+  return {shapes:shapes.map(s=>{const c=T(s.cx,s.cy);return {cx:c[0],cy:c[1],rx:s.rx*sc,ry:s.ry*sc,rot:s.rot};}),
+          labels:labels.map(p=>T(p[0],p[1])),rect:{...U},scale:sc};
+}
+function vennLayout(){
+  const S=vennShapes(K); let cx=0,cy=0; S.forEach(s=>{cx+=s.cx;cy+=s.cy;}); cx/=K;cy/=K;
+  const L=S.map(s=>labelPoint(s,cx,cy));
+  const lay=fitToBox(S,L); lay.mode="venn"; return lay;
+}
+
+/* region of a point, and label anchors via a distance transform on a grid */
+function regionOf(x,y){let m=0; layout.shapes.forEach((s,i)=>{ if(insideShape(s,x,y)) m|=1<<i; }); return m;}
+function computeAnchors(){
+  const st=2, nx=Math.floor(U.w/st), ny=Math.floor(U.h/st);
+  const lab=new Int16Array(nx*ny), D=new Float32Array(nx*ny);
+  for(let j=0;j<ny;j++) for(let i=0;i<nx;i++) lab[j*nx+i]=regionOf(U.x+(i+.5)*st,U.y+(j+.5)*st);
+  const INF=1e9;
+  for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){
+    const k=j*nx+i, l=lab[k];
+    const edge=i===0||j===0||i===nx-1||j===ny-1||lab[k-1]!==l||lab[k+1]!==l||lab[k-nx]!==l||lab[k+nx]!==l;
+    D[k]=edge?0:INF;
+  }
+  const s2=Math.SQRT2;
+  for(let j=1;j<ny;j++) for(let i=1;i<nx-1;i++){const k=j*nx+i;
+    D[k]=Math.min(D[k],D[k-1]+1,D[k-nx]+1,D[k-nx-1]+s2,D[k-nx+1]+s2);}
+  for(let j=ny-2;j>=0;j--) for(let i=nx-2;i>0;i--){const k=j*nx+i;
+    D[k]=Math.min(D[k],D[k+1]+1,D[k+nx]+1,D[k+nx+1]+s2,D[k+nx-1]+s2);}
+  const best={};
+  for(let k=0;k<nx*ny;k++){const l=lab[k]; if(!best[l]||D[k]>best[l].d) best[l]={d:D[k],i:k%nx,j:Math.floor(k/nx)};}
+  layout.anchors={};
+  for(const l in best){const b=best[l]; layout.anchors[l]={x:U.x+(b.i+.5)*st,y:U.y+(b.j+.5)*st,room:b.d*st};}
+}
+
+/* ---------- drawing ---------- */
+function el(tag,attrs,parent){const e=document.createElementNS(SVGNS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e;}
+function shapeEl(tag,s,attrs,parent){
+  return el("ellipse",Object.assign({cx:s.cx,cy:s.cy,rx:s.rx,ry:s.ry,transform:`rotate(${s.rot*180/Math.PI} ${s.cx} ${s.cy})`},attrs),parent);
+}
+function drawSVG(res){
+  const svg=$("venn"); svg.innerHTML="";
+  const S=layout.shapes;
+  const defs=el("defs",{},svg);
+  S.forEach((s,i)=>{const cp=el("clipPath",{id:"cp"+i},defs); shapeEl("ellipse",s,{},cp);});
+  for(const m of regions()){
+    const mk=el("mask",{id:"mk"+m,maskUnits:"userSpaceOnUse",x:0,y:0,width:VB.w,height:VB.h},defs);
+    el("rect",{x:U.x,y:U.y,width:U.w,height:U.h,fill:"#fff"},mk);
+    S.forEach((s,i)=>{ if(!inSet(m,i)) shapeEl("ellipse",s,{fill:"#000"},mk); });
+  }
+  const pat=el("pattern",{id:"hatch",width:7,height:7,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);
+  el("rect",{width:7,height:7,fill:"var(--bad-soft)"},pat); el("line",{x1:0,y1:0,x2:0,y2:7,stroke:"var(--bad)","stroke-width":1.4,"stroke-opacity":.5},pat);
+
+  el("rect",{x:U.x,y:U.y,width:U.w,height:U.h,rx:6,fill:"var(--surface)",stroke:"var(--muted)","stroke-width":1.2,
+    "stroke-dasharray":"none"},svg);
+  el("text",{x:U.x+U.w-10,y:U.y+20,"text-anchor":"end","font-family":"var(--font-math)","font-style":"italic","font-size":17,fill:"var(--muted)"},svg).textContent="Ω";
+  const op=K>=4?.10:.13;
+  S.forEach((s,i)=>shapeEl("ellipse",s,{fill:`var(--set${LET[i]})`,"fill-opacity":op},svg));
+
+  for(const m of regions()){
+    const g=el("g",{mask:`url(#mk${m})`},svg);
+    let inner=g;
+    S.forEach((s,i)=>{ if(inSet(m,i)) inner=el("g",{"clip-path":`url(#cp${i})`},inner); });
+    const neg=isNeg(res.r[m]);
+    el("rect",{class:"reg",x:U.x,y:U.y,width:U.w,height:U.h,rx:6,
+      fill:neg?"url(#hatch)":(selected.has(m)?"var(--accent)":"var(--surface)"),
+      "fill-opacity":neg?1:(selected.size===0?0:(selected.has(m)?.24:.72))},inner);
+  }
+  S.forEach((s,i)=>shapeEl("ellipse",s,{fill:"none",stroke:`var(--set${LET[i]})`,"stroke-width":K>=4?1.8:2.2},svg));
+  S.forEach((s,i)=>{
+    const p=layout.labels[i];
+    el("text",{x:p[0],y:p[1]+7,"text-anchor":"middle","font-family":"var(--font-math)","font-size":K>=4?21:24,"font-weight":600,fill:`var(--set${LET[i]})`},svg).textContent=LET[i];
+  });
+  const A=layout.anchors||{};
+  for(const m of regions()){
+    const a=A[m]; if(!a) continue;
+    const q=res.r[m]; const neg=isNeg(q);
+    const txt=q?fmt(q)+unitSuffix():"?";
+    const fs=Math.max(9,Math.min(15,a.room*0.85, a.room*2.6/Math.max(2,txt.length)*1.0+6));
+    el("text",{x:a.x,y:a.y+fs*0.35,"text-anchor":"middle","font-family":"var(--font-body)","font-size":fs.toFixed(1),
+      "font-weight":selected.has(m)?700:600,fill:neg?"var(--bad)":"var(--ink)"},svg).textContent=txt;
+  }
+}
+
+function clickSVG(ev){
+  const svg=$("venn"); const pt=svg.createSVGPoint(); pt.x=ev.clientX; pt.y=ev.clientY;
+  const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+  if(p.x<U.x||p.x>U.x+U.w||p.y<U.y||p.y>U.y+U.h) return;
+  const m=regionOf(p.x,p.y);
+  if(selected.has(m)) selected.delete(m); else selected.add(m);
+  activePreset=null; update(true);
+}
+
+/* ---------- presets & answers ---------- */
+function presets(){
+  const all=regions(), F=FULL(), U_=LET.slice(0,K);
+  const P=[
+    {id:"any",t:K===2?"Alguno de los dos":"Alguno",e:"P("+U_.join(" ∪ ")+")",f:m=>m!==0},
+    {id:"none",t:K===2?"Ninguno de los dos":"Ninguno",e:"P("+U_.map(x=>x+"ᶜ").join(" ∩ ")+")",f:m=>m===0}
+  ];
+  const words=["","uno","dos","tres","cuatro","cinco"];
+  for(let j=1;j<K;j++) P.push({id:"ex"+j,t:"Exactamente "+words[j],e:`regiones en ${j===1?"un solo suceso":j+" sucesos exactamente"}`,f:m=>pop(m)===j});
+  P.push({id:"all",t:K===2?"Los dos":"Todos",e:"P("+U_.join(" ∩ ")+")",f:m=>m===F});
+  if(K>=3) P.push({id:"ge2",t:"Al menos dos",e:"regiones en dos o más sucesos",f:m=>pop(m)>=2});
+  P.push({id:"le1",t:"Como mucho uno",e:"ninguno + exactamente uno",f:m=>pop(m)<=1});
+  P.push({id:"onlyA",t:"Solo A",e:"P("+regionName(1)+")",f:m=>m===1});
+  P.forEach(p=>p.regs=all.filter(p.f));
+  return P;
+}
+function sumRegs(res,regs){return regs.reduce((s,m)=>qadd(s,res.r[m]),ZERO);}
+function valueHTML(res,v){
+  if(!v) return "—";
+  const T=res.T; let main=fmt(v)+(state.units==="pct"?" %":""), sub="";
+  if(state.units!=="prob" && T && T.n>0n) sub=`<small>P = ${fmt(qdiv(v,T))}</small>`;
+  return main+sub;
+}
+function renderAnswers(){
+  const res=lastRes; if(!res) return;
+  const box=$("answers"); box.innerHTML="";
+  for(const p of presets()){
+    const b=document.createElement("button"); b.type="button"; b.className="ans";
+    b.setAttribute("aria-pressed",activePreset===p.id?"true":"false");
+    b.innerHTML=`<span class="t">${p.t}</span><span class="e">${p.e}</span><span class="val">${valueHTML(res,sumRegs(res,p.regs))}</span>`;
+    b.addEventListener("click",()=>{
+      if(activePreset===p.id){activePreset=null;selected.clear();}
+      else{activePreset=p.id;selected=new Set(p.regs);}
+      update(true);
+    });
+    box.append(b);
+  }
+  const c=$("custom");
+  if(selected.size===0){
+    c.innerHTML=`<span class="e" style="color:var(--muted);font-family:var(--font-body)">Suceso seleccionado: ninguna región. Pulsa en el diagrama para añadir regiones.</span>`;
+  } else {
+    const ordr=order(); const regs=[...selected].sort((a,b)=>ordr.indexOf(a)-ordr.indexOf(b));
+    const txt=regs.length<=4?regs.map(m=>"("+regionName(m)+")").join(" ∪ "):`${regs.length} regiones seleccionadas`;
+    c.innerHTML=`<span class="e">${txt}</span><span class="val">${valueHTML(res,sumRegs(res,regs))}</span>`;
+  }
+}
+function renderDeriv(res){
+  const tb=$("deriv"); tb.innerHTML="";
+  const body=document.createElement("tbody");
+  for(const m of order()){
+    const tr=document.createElement("tr"); const v=res.r[m];
+    if(isNeg(v)) tr.className="neg";
+    if(selected.has(m)) tr.classList.add("hl");
+    tr.innerHTML=`<td class="r">${regionName(m)}</td><td>${whyText(res,m)}</td><td class="v">${fmt(v)}</td>`;
+    body.append(tr);
+  }
+  const tot=regions().reduce((s,m)=>qadd(s,res.r[m]),ZERO);
+  const tf=document.createElement("tfoot");
+  tf.innerHTML=`<tr><td class="r">Suma</td><td></td><td class="v">${fmt(tot)}</td></tr>`;
+  tb.append(body,tf);
+}
+function renderStatus(res){
+  const st=$("status");
+  if(res.bad.length){st.className="status bad";st.textContent="Valor no válido en "+res.bad.map(m=>m==="total"?"el total":interName(m)).join(", ")+". Escribe un entero, un decimal (0,25), una fracción (1/4) o un porcentaje (25%).";return;}
+  if(regions().some(m=>!res.r[m])){st.className="status bad";st.textContent="Faltan datos: completa todos los campos (o usa «Rellenar vacíos con 0») para calcular la partición.";return;}
+  const negs=regions().filter(m=>isNeg(res.r[m]));
+  if(negs.length){
+    st.className="status bad";
+    st.textContent="Datos incoherentes: "+negs.slice(0,4).map(regionName).join("; ")+(negs.length>4?" y otras":"")+(negs.length>1?" tienen":" tiene")+" probabilidad negativa. Revisa los valores introducidos.";
+    return;
+  }
+  st.className="status ok";
+  st.textContent=`Datos coherentes: las ${regions().length} regiones son no negativas y suman ${fmt(res.T)}.`;
+}
+/* ---------- main update ---------- */
+function update(selectionOnly){
+  const res=compute(); lastRes=res;
+  const anySlash=[state.total,...Object.keys(state.v).filter(m=>+m<=FULL()).map(m=>state.v[m])].some(x=>String(x??"").includes("/"));
+  FRAC=fmtMode==="frac"||(fmtMode==="auto"&&(anySlash||res.r.some(q=>q&&!terminating(q))));
+  for(let m=1;m<=FULL();m++){const i=$("p"+m); if(i) i.setAttribute("aria-invalid",res.bad.includes(m)?"true":"false");}
+  $("total").setAttribute("aria-invalid",res.bad.includes("total")?"true":"false");
+  if(!selectionOnly) chooseLayout(res);
+  drawSVG(res); renderDeriv(res); renderStatus(res); renderAnswers();
+}
+function chooseLayout(res){
+  if(!layout||layout.mode!=="venn"||layout.k!==K){layout=vennLayout();layout.k=K;computeAnchors();}
+}
+
+/* ---------- controls ---------- */
+function setK(k){
+  K=k; selected.clear(); activePreset=null; layout=null;
+  buildKSeg(); buildInputs(); update();
+}
+let toastTimer=null;
+function toast(msg){const t=$("toast"); t.textContent=msg; clearTimeout(toastTimer); toastTimer=setTimeout(()=>{t.textContent="";},6000);}
+$("units").addEventListener("change",e=>{
+  const old=state.units, nu=e.target.value, t=$("total");
+  const tp=parseQ(state.total), oldN=(old==="freq"&&tp&&tp.q&&tp.q.n>0n)?tp.q:null;
+  const toProb={pct:Q(1n,100n),prob:ONE,freq:oldN?qdiv(ONE,oldN):null}[old];
+  const newN=nu==="freq"?(old==="freq"?oldN:HUNDRED):null;
+  const fromProb={pct:HUNDRED,prob:ONE,freq:newN}[nu];
+  const fac=qmul(toProb,fromProb);
+  let conv=0, skip=0;
+  if(fac){
+    for(let m=1;m<=FULL();m++){
+      const p=parseQ(state.v[m]); if(!p) continue;
+      if(p.bad){skip++;continue;}
+      if(p.pct) continue;             // "25%" keeps its meaning in any unit
+      state.v[m]=inputStr(qmul(p.q,fac)); conv++;
+    }
+  }
+  state.units=nu;
+  if(nu==="pct"){t.value="100";t.disabled=true;}
+  else if(nu==="prob"){t.value="1";t.disabled=true;}
+  else {t.disabled=false; t.value=newN?inputStr(newN):"";}
+  state.total=t.value;
+  const names={pct:"porcentajes",prob:"probabilidades",freq:"frecuencias"};
+  if(conv&&fac) toast(`Valores convertidos de ${names[old]} a ${names[nu]}`+(nu==="freq"?` sobre N = ${state.total} (si cambias N, los valores no se reescalan).`:"."));
+  else if(!fac&&Object.keys(state.v).some(m=>state.v[m]!=="")) toast("Sin un total N válido no se pueden convertir las frecuencias; revisa los valores.");
+  buildInputs(); update();
+});
+$("fmtsel").addEventListener("change",e=>{fmtMode=e.target.value; update(true);});
+$("total").addEventListener("input",e=>{state.total=e.target.value; update();});
+$("venn").addEventListener("click",clickSVG);
+function loadExample(k){
+  const E=EXAMPLES[k];
+  state={units:E.units,total:E.total,names:E.names.slice(),v:{...E.v}};
+  $("units").value=state.units; $("total").value=state.total; $("total").disabled=state.units!=="freq";
+  setK(k);
+}
+$("example").addEventListener("click",()=>loadExample(K));
+$("random").addEventListener("click",()=>{
+  const F=FULL(), T=state.units==="freq"?(num(state.total)>0?Math.round(num(state.total)):200):(state.units==="pct"?100:1);
+  const base=state.units==="prob"?100:T;
+  const w=[]; for(let m=0;m<=F;m++) w.push(Math.random()<(K>=4?0.25:0.12)&&m!==0?0:-Math.log(Math.random()));
+  const s=w.reduce((a,b)=>a+b,0); let r=w.map(x=>Math.floor(x/s*base)); let rest=base-r.reduce((a,b)=>a+b,0);
+  while(rest>0){r[Math.floor(Math.random()*(F+1))]++;rest--;}
+  if(state.units==="prob") r=r.map(x=>x/100);
+  state.v={}; for(let m=1;m<=F;m++){let p=0;for(let J=1;J<=F;J++) if((J&m)===m) p+=r[J]; state.v[m]=String(Math.round(p*1e6)/1e6);}
+  if(state.units==="freq"){state.total=String(T);$("total").value=state.total;}
+  state.names=["","","","",""]; selected.clear(); activePreset=null;
+  buildInputs(); update();
+});
+$("zeros").addEventListener("click",()=>{
+  for(let m=1;m<=FULL();m++) if(state.v[m]===undefined||state.v[m]==="") state.v[m]="0";
+  buildInputs(); update();
+});
+$("clear").addEventListener("click",()=>{
+  state.v={}; state.names=["","","","",""]; selected.clear(); activePreset=null; buildInputs(); update();
+});
+
+buildKSeg();
+loadExample(3);
+})();
+</script>
+
+</body></html>

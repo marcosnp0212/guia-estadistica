@@ -865,3 +865,5 @@ details[open]{padding-bottom:.4rem}
 .ztable td.zx{background:#F4B400 !important;color:#1F2A30;font-weight:800}
 .ztip{font-size:.92rem;color:var(--ink-2);margin-top:-.6em}
 label.can{overflow-wrap:anywhere}
+.cq-op{overflow-wrap:anywhere;white-space:normal;max-width:100%}
+.cq-q,.check-data,.cq-fb{overflow-wrap:anywhere}

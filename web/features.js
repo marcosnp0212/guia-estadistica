@@ -100,7 +100,7 @@ if(isA){lvl2.forEach(function(s){var h=s.querySelector('h2');if(!h||!/Comprueba 
     cb.addEventListener('change',function(){set(k,cb.checked);});while(li.firstChild)lab.appendChild(li.firstChild);li.appendChild(lab);li.classList.add('can-li');});});}
 
 /* medidores en el índice y en la portada */
-function groupKey(l1){return(l1.className.match(/\bt[0-5x]\b/)||['tx'])[0];}
+function groupKey(l1){return(l1.className.match(/\bt[0-6x]\b/)||['tx'])[0];}
 function paintProgress(){
   if(!isA)return;
   var byGroup={};
@@ -113,7 +113,7 @@ function paintProgress(){
       m.setAttribute('aria-label',done+' de '+subs.length+' hechos');a.classList.toggle('all-done',done===subs.length);}
     var g=groupKey(l1);byGroup[g]=byGroup[g]||[0,0];byGroup[g][0]+=done;byGroup[g][1]+=subs.length;
   });
-  [].slice.call(document.querySelectorAll('.divider')).forEach(function(d){var g=(d.className.match(/\bt[0-5]\b/)||[])[0];var v=byGroup[g];if(!v)return;
+  [].slice.call(document.querySelectorAll('.divider')).forEach(function(d){var g=(d.className.match(/\bt[0-6]\b/)||[])[0];var v=byGroup[g];if(!v)return;
     var p=d.querySelector('.dprog');if(!p){p=el('span','dprog');d.querySelector('.dt').appendChild(p);}
     p.innerHTML='<span class="mbar"><span style="width:'+(v[1]?v[0]/v[1]*100:0)+'%"></span></span><span class="mtxt">'+(v[0]===0?'Sin empezar':(v[0]===v[1]?'¡Completado!':v[0]+' de '+v[1]+' hechos'))+'</span>';});
 }
@@ -178,5 +178,23 @@ window.GuiaAPI={get:get,set:set,paint:paintProgress,goTo:goTo,secTitle:secTitle,
 var st;si.addEventListener('input',function(){clearTimeout(st);st=setTimeout(search,120);});
 si.addEventListener('keydown',function(e){if(e.key==='Escape'){si.value='';search();si.blur();}if(e.key==='Enter'){var f=res.querySelector('a.sr');if(f)f.click();}});
 document.addEventListener('keydown',function(e){if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();if(window.GuiaNav)window.GuiaNav.openSearch();else if(window.innerWidth<=1020)document.querySelector('.nav-toggle').click();si.focus();}});
+})();
+/* Tabla de la normal (Tema 6): al tocar una casilla se marcan su fila y su columna */
+(function(){
+  [].forEach.call(document.querySelectorAll('.ztable table'),function(t){
+    var tip=document.createElement('p');tip.className='ztip';tip.textContent='Toca un número de la tabla para ver qué z le corresponde.';
+    var w=t.closest('.tw')||t;w.parentNode.insertBefore(tip,w.nextSibling);
+    t.addEventListener('click',function(e){
+      var td=e.target.closest('td');if(!td||td.cellIndex===0)return;
+      var tr=td.parentNode,ci=td.cellIndex;
+      [].forEach.call(t.querySelectorAll('.zx,.zrc'),function(x){x.classList.remove('zx','zrc');});
+      [].forEach.call(tr.children,function(x){x.classList.add('zrc');});
+      [].forEach.call(t.rows,function(r){if(r.cells[ci])r.cells[ci].classList.add('zrc');});
+      td.classList.add('zx');
+      var row=tr.cells[0].textContent.trim(),col=t.rows[0].cells[ci].textContent.trim();
+      var z=(parseFloat(row.replace(',','.'))+parseFloat(col.replace(',','.'))).toFixed(2).replace('.',',');
+      tip.innerHTML='Fila <b>'+row+'</b> + columna <b>'+col+'</b> → z = <b>'+z+'</b>. Área a la izquierda: P(Z ≤ '+z+') = <b>'+td.textContent.trim()+'</b>.';
+    });
+  });
 })();
 </script>

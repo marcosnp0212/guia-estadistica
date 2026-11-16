@@ -103,3 +103,19 @@ Recuerda: las dos rectas se cortan en (x̄, ȳ). r está entre −1 y 1, no tien
 | Bayes | P(Bⱼ \| A) = P(Bⱼ) · P(A \| Bⱼ) / P(A) | `=D2/$D$5` |
 
 Venn de tres sucesos: de dentro afuera (centro, zonas de dos, zonas de uno, fuera). Los 8 trozos suman 1.
+
+## Tema 6. Variables aleatorias
+
+| Modelo | P(X = x) | Media | Varianza | Excel |
+|:---|:---|:---|:---|:---|
+| Discreta con tabla | la tabla | Σ x·p | Σ x²·p − μ² | `=SUMAPRODUCTO(x;p)` |
+| Uniforme (a, b) | P(entre c y d) = (d − c)/(b − a) | (a + b)/2 | (b − a)²/12 | |
+| Binomial Bi(n, p) | C(n, x) · pˣ · qⁿ⁻ˣ | n·p | n·p·q | `=DISTR.BINOM.N(x;n;p;FALSO)` |
+| Hipergeométrica | C(D, x) · C(N−D, n−x) / C(N, n) | n·p | n·p·q·(N−n)/(N−1) | `=DISTR.HIPERGEOM.N(x;n;D;N;FALSO)` |
+| Geométrica G(p) | qˣ · p (x = fracasos) | q/p | q/p² | `=(1-p)^x*p` |
+| Poisson(λ) | e⁻λ · λˣ / x! | λ | λ | `=POISSON.DIST(x;λ;FALSO)` |
+| Normal N(μ, σ) | z = (x − μ)/σ y tabla | μ | σ² | `=DISTR.NORM.N(x;μ;σ;VERDADERO)` |
+
+- Combinatorio: C(n, k) = n! / (k! · (n − k)!). En Excel, `=COMBINAT(n;k)`.
+- Hipergeométrica ≈ binomial si N ≥ 50 y N ≥ 10·n. Binomial ≈ normal si n > 30. Poisson ≈ normal si λ > 10.
+- Tabla: z = 1,28 (90 %), 1,645 (95 %), 2,33 (99 %). μ ± 2σ = 95,45 %; μ ± 3σ = 99,73 %. Valor a partir de un %: `=INV.NORM(prob;μ;σ)`.

@@ -85,3 +85,19 @@
 | 几个组各占百分之几，每组里又有百分之几……；“随机选一个……的概率” | **全概率（probabilidad total）**：P(组) · P(事件 \| 组) 之和 | 树形图或表格。[看 5.6](#teorema-de-la-probabilidad-total) |
 | “已经发生了 X，属于某组的概率是多少？” | **贝叶斯（Bayes）**：那条路 ÷ 全概率 | [看 5.7](#teorema-de-bayes) |
 | 三个事件和它们的交；“恰好两个（exactamente dos）”、“只有一个（solo uno）”、“最多一个（a lo sumo uno）” | **维恩图（Venn）**，从里往外填 | [看 5.8](#problemas-con-tres-sucesos-el-venn-paso-a-paso) |
+
+## Tema 6：随机变量（variables aleatorias）
+
+| 题目里说…… | 要你求的是…… | 怎么做 / 在哪里 |
+|:---|:---|:---|
+| "al menos", "más de", "como mucho", "menos de" | Pasar a ≥, >, ≤ o < sin equivocarte con el número que entra | [Ver 6.1](#qué-es-una-variable-aleatoria) |
+| Una tabla de valores y probabilidades; "número medio", "variabilidad" | **Media** Σ x·p y **varianza** Σ x²·p − μ² | [Ver 6.2](#variables-discretas-tabla-media-y-varianza) |
+| "todos los valores igual de probables entre a y b" | **Uniforme**: trozo ÷ total | [Ver 6.3](#variables-continuas-la-probabilidad-es-un-área) |
+| "¿cuántos grupos de k…?" | **Combinatorio** C(n, k) | Tecla nCr. [Ver 6.4](#contar-grupos-factorial-y-número-combinatorio) |
+| "el p % de…", "se eligen n", "exactamente x" | **Binomial** Bi(n, p) | [Ver 6.5](#bernoulli-y-binomial) |
+| "de N, D tienen…; se eligen n sin reemplazamiento" | **Hipergeométrica** | [Ver 6.6](#hipergeométrica-elegir-sin-devolver) |
+| "aprueba en el k-ésimo intento", "hasta el primer…" | **Geométrica**: q^(k−1) · p | [Ver 6.7](#geométrica-fracasos-hasta-el-primer-éxito) |
+| "de media, λ por semana / mes / hora" | **Poisson** (ajusta λ al intervalo) | [Ver 6.8](#poisson-sucesos-en-un-intervalo-de-tiempo) |
+| "se distribuye normalmente con media… y desviación…" | **Normal**: tipificar y tabla | [Ver 6.11](#la-tabla-de-la-normal-paso-a-paso) |
+| "¿qué valor…?", "el 5 % que más…", "el 70 % central" | **Al revés en la tabla** y x = μ + z·σ | [Ver 6.11](#la-tabla-de-la-normal-paso-a-paso) |
+| Binomial con n grande (más de 30) o Poisson con λ grande (más de 10) | **Aproximar por la normal** | [Ver 6.13](#teorema-central-del-límite-y-aproximaciones-a-la-normal) |

@@ -31,6 +31,7 @@ local function tema_class(s)
   if s:match("^Tema 3") or s:match("Tema 3") then return "t3" end
   if s:match("^Tema 4") or s:match("Tema 4") then return "t4" end
   if s:match("^Tema 5") or s:match("Tema 5") then return "t5" end
+  if s:match("^Tema 6") or s:match("Tema 6") then return "t6" end
   if s:match("^Parte 0") or s:match("^Antes de empezar") then return "t0" end
   return "tx"
 end
@@ -63,7 +64,7 @@ function Header(h)
       return h
     end
     if s:match("^Boletín") then
-      local nice = s:match("Temas 1 y 2") and "Ejercicios de los Temas 1 y 2" or (s:match("Tema 3") and "Ejercicios del Tema 3" or (s:match("Tema 5") and "Ejercicios del Tema 5" or "Ejercicios del Tema 4"))
+      local nice = s:match("Temas 1 y 2") and "Ejercicios de los Temas 1 y 2" or (s:match("Tema 3") and "Ejercicios del Tema 3" or (s:match("Tema 5") and "Ejercicios del Tema 5" or (s:match("Tema 6") and "Ejercicios del Tema 6" or "Ejercicios del Tema 4")))
       h.content = { pandoc.Span({pandoc.Str("Boletín")}, {class = "tab"}), pandoc.Span(pandoc.Inlines(nice), {class = "ht"}) }
       return h
     end

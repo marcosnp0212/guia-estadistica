@@ -1,6 +1,6 @@
 # Guía de Estadística (Excel) — proyecto
 
-Guía de estudio de Estadística (RRLL y RRHH, UVigo, Temas 1 a 5) para una alumna que parte de cero, con TDAH y ansiedad. El tutor es Marcos (dueño del repositorio).
+Guía de estudio de Estadística (RRLL y RRHH, UVigo, Temas 1 a 6) para una alumna que parte de cero, con TDAH y ansiedad. El tutor es Marcos (dueño del repositorio).
 
 ## Cómo trabajar con Marcos
 - Español, de **tú**. Pregunta antes de suponer. Propuestas antes del resultado final.
@@ -28,6 +28,7 @@ Todos los scripts usan rutas absolutas bajo `/home/claude/`.
 - `entrega/*.xlsx` — los Excel descargables que van dentro de la guía.
 - `video/` — motor de los vídeos: `content/*.py` (guiones por escena: t1–t4 temas, b12/b3/b4 boletines), `engine.py` (estático) y `engine_anim.py` (animado, el que se usa: `python3 run_anim.py t1 b12 ...`). `audio_opus/` son las voces (Google Chirp 3 HD, voz es-ES Iapetus, velocidad 1); cada fragmento se llama `f` + sha1(texto hablado)[:12]. Si cambias un texto, ese fragmento necesita voz nueva: `nuevos.py` genera el guion de lo que falta y `voz_parte2/` es el kit de Windows que lo locuta (el usuario pone su clave de API en `clave.txt`; **nunca** la subas al repo).
 - **Tema 5 (probabilidad)**, añadido el 04/11: `build/alumna/05pt_tema5.md` (teoría 5.1–5.8 + boletín resuelto, ejercicios 1–9) y `05pu_practicas5.md` (prácticas 9–11, se corrigen con comprobaciones). Figuras: `build/t5_figs.py` → `web/img/t5_*.svg` (Venn y árbol). Comprobaciones: `xl3/mk_checks_t5.py` → `xl3/checks_t5.json` (se fusiona en `build_web.py`). Calculadora de Venn de clase: `web/tools/venn.html` → `assets/venn.html`. Color `--t5` (morado). En el plan exprés, `XP[5]` no tiene vídeo ni preguntas del modelo (usa las prácticas); P1–P10/S4 solo salen si se elige algún tema del 1 al 4. Repaso: «Tema 5: lo imprescindible» en `05q_repaso.md`. Sin vídeo todavía; en chino solo están traducidos el repaso, la chuleta, el traductor y la tarjeta de portada (la teoría sale en español).
+- **Tema 6 (variables aleatorias)**, añadido el 16/11: `build/alumna/05pv_tema6.md` (teoría 6.1–6.13 con la tabla de la N(0,1) en `::: {.ztable}`, + boletín resuelto, ejercicios 1–25) y `05pw_practicas6.md` (prácticas 12–14). Figuras: `build/t6_figs.py` → `web/img/t6_*.svg`. Comprobaciones: `xl3/mk_checks_t6.py` (comprueba sus cuentas con assert) → `xl3/checks_t6.json`. Color `--t6` (turquesa). La tabla de la normal es interactiva (al tocar una casilla marca fila y columna; código al final de `features.js`). Erratas de los apuntes avisadas en recuadros Ojo: P(Z ≤ 2) = 0,9772 (no 0,9722) y el Ejemplo 12 se refiere al 11. En el plan exprés, las 15 trampas (Temas 1–4) solo salen si se elige algún tema del 1 al 4. En móvil, las pestañas de tema muestran solo el número salvo la activa.
 - `docs/index.html` — la guía publicada (GitHub Pages).
 
 ## Construir y publicar
@@ -50,6 +51,6 @@ t1 qFxCvatJA7s · b12 rRuCQaWuUSg · t2 bZ2RDTQ483I · t3 HULRqZML5gU · b3 XRN-
 - Marcos prefiere ver un boceto o propuesta antes de cambios grandes.
 
 ## Pendiente / ideas
-- Tema 5: vídeo, traducción al chino de la teoría, guía del tutor.
+- Temas 5 y 6: vídeo, traducción al chino de la teoría y del boletín, guía del tutor.
 - Los vídeos no incluyen todavía lo añadido el 21/10: extrapolación, rectas con S_XY = 0, r y unidades, mosaico, tanto por uno.
 - Los .docx de la guía están desactualizados (el usuario dijo que los dejáramos).

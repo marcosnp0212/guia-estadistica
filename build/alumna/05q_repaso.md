@@ -215,6 +215,49 @@ Se rellena **de dentro afuera**: el centro, las zonas de dos (restando el centro
 
 [Ver el Tema 5 completo](#tema-5.-introducción-al-cálculo-de-probabilidades)
 
+## Tema 6: lo imprescindible
+
+Una **variable aleatoria** es un número que depende del azar: cuántos aprueban, cuántas quejas llegan, cuántos minutos se tarda. Primer paso de cualquier ejercicio: **escribir qué cuenta X y qué modelo sigue**, con sus números.
+
+### Las palabras y los símbolos
+
+- "**al menos** 2", "2 o más" → **P(X ≥ 2)**: el 2 entra.
+- "**más de** 2" → **P(X > 2)**: el 2 no entra. En las discretas es P(X ≥ 3).
+- "**como mucho** 2", "a lo sumo", "hasta" → **P(X ≤ 2)**: 0, 1 o 2.
+- "**menos de** 2" → **P(X < 2)**: 0 o 1.
+- "**al menos uno**" → casi siempre al revés: **1 − P(X = 0)**.
+
+### Qué modelo es
+
+| Pista en el enunciado | Modelo | Fórmula | Media · Varianza |
+|:---|:---|:---|:---|
+| n pruebas, misma p ("el 10 % de…") | **Binomial** Bi(n, p) | C(n, x) · pˣ · qⁿ⁻ˣ | n·p · n·p·q |
+| De un grupo pequeño, sin devolver ("de 20, 12 son…") | **Hipergeométrica** | C(D, x) · C(N−D, n−x) / C(N, n) | n·p · n·p·q·(N−n)/(N−1) |
+| "En qué intento", "hasta el primer…" | **Geométrica** G(p) | qˣ · p (x = fracasos = intentos − 1) | q/p · q/p² |
+| Media por unidad de tiempo ("3 al mes") | **Poisson**(λ) | e⁻λ · λˣ / x! | λ · λ |
+| Algo que se mide, con media y desviación | **Normal** N(μ, σ) | tipificar y tabla | μ · σ² |
+
+**Ejemplo.** El 5 % de las nóminas se retrasa; con 40 nóminas, ¿al menos 2? Bi(40; 0,05): 1 − 0,95⁴⁰ − 40 · 0,05 · 0,95³⁹ = **0,6009**.
+
+### La normal y su tabla
+
+- **Tipificar:** z = (x − μ) / σ. La tabla da **el área a la izquierda**, P(Z ≤ z).
+- **A la derecha:** 1 − tabla. **Negativo:** P(Z ≤ −a) = 1 − P(Z ≤ a). **Entre dos:** resta de las dos.
+- **Al revés** (te dan el %): busca la probabilidad dentro de la tabla, lee z y **destipifica**: x = μ + z · σ. Para el 90 %, 95 % y 99 %: z = 1,28; 1,645 y 2,33.
+- **Regla:** μ ± 2σ tiene el 95,45 %; μ ± 3σ, el 99,73 %.
+
+**Ejemplo.** N(20, 5): P(X < 15) = P(Z < −1) = 1 − 0,8413 = **0,1587**.
+
+### Aproximar por la normal
+
+Binomial con **n > 30** → N(n·p, √(n·p·q)). Poisson con **λ > 10** → N(λ, √λ). Se tipifica con esa media y esa desviación y se usa la tabla.
+
+::: {custom-style="Ojo"}
+**⚠️ Las trampas del Tema 6.** "**Más de** 3" no incluye el 3. En la geométrica, **fracasos = intentos − 1**. En la Poisson, si cambia el intervalo **cambia λ** (3 al mes son 6 en dos meses). En la normal, **dibuja la campana** antes de mirar la tabla y comprueba si te dan σ o σ².
+:::
+
+[Ver el Tema 6 completo](#tema-6.-variables-aleatorias)
+
 ## Las 15 trampas del test
 
 Cada una es un error que se repite mucho. Están en forma de pregunta para que **te las preguntes tú**: lee la pregunta, contesta en voz alta o en un papel y después ábrela para ver si acertaste.

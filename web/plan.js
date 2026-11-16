@@ -24,7 +24,7 @@ function buildUnits(){
     var us=[];
     secs.forEach(function(s){
       var title=(A.tabOf(s).replace(/^Parte 0 bis/,'Excel desde cero').replace(/^Parte 0/,'Repaso de números').replace(/^Boletín/,'Ejercicios resueltos').replace(/^Prácticas/,'Practica')+A.secTitle(s)).replace(/\s+/g,' ').trim();
-      if(kind==='prac'){var box=s.querySelector('.practica');if(!box)return;var tipo=box.getAttribute('data-tipo');
+      if(kind==='prac'){var box=s.querySelector('.practica');if(!box){us.push({id:s.id,sec:s,title:title,min:20,kind:'prac',done:function(){return !!get('done:'+s.id,false);}});return;}var tipo=box.getAttribute('data-tipo');
         [1,2,3].forEach(function(l){us.push({id:s.id+'#'+l,sec:s,lvl:l,title:title+' · nivel '+l,min:l===1?25:20,kind:'prac',done:function(){return !!get('pr-done:'+tipo+':'+l,false);}});});return;}
       if(kind==='exam'){var sim=s.querySelector('.simulacro');
         if(sim){var sid=sim.getAttribute('data-sim');us.push({id:s.id,sec:s,title:title,min:100,kind:'sim',big:true,paper:/papel/i.test(title),done:function(){return !!get('sim-res:'+sid,null);}});}
@@ -52,7 +52,8 @@ var XP={1:{vid:35,ej:['boletín-de-ejercicios-de-los-temas-1-y-2-resuelto',[[2,1
   2:{vid:10,rep:20,ej:['boletín-de-ejercicios-de-los-temas-1-y-2-resuelto',[[18,20]]],mod:['tipo-test-tema-2-preguntas-11-a-15','11 a 15',20]},
   3:{vid:15,rep:30,ej:['boletín-del-tema-3-resuelto',[[1,20],[6,15],[8,10]]],mod:['tipo-test-tema-3-preguntas-16-a-23','16 a 23',30]},
   4:{vid:15,rep:30,ej:['boletín-del-tema-4-resuelto',[[1,15],[8,15],[9,20],[10,20]]],mod:['tipo-test-tema-4-preguntas-24-a-30','24 a 30',30]},
-  5:{vid:0,rep:25,ej:['boletín-del-tema-5-resuelto',[[1,10],[4,20],[5,20],[7,15],[8,20],[9,25]]],mod:null}};
+  5:{vid:0,rep:25,ej:['boletín-del-tema-5-resuelto',[[1,10],[4,20],[5,20],[7,15],[8,20],[9,25]]],mod:null},
+  6:{vid:0,rep:30,ej:['boletín-del-tema-6-resuelto',[[1,10],[2,20],[7,15],[11,15],[13,15],[14,20],[15,20],[21,25],[25,20]]],mod:null}};
 function byId(id){return document.getElementById(id);}
 function ejOf(l1id,n){var l1=byId(l1id);if(!l1)return null;return [].slice.call(l1.querySelectorAll(':scope > section.level2')).filter(function(s){return s.id.indexOf('ejercicio-'+n+'.')===0;})[0]||null;}
 function canDone(s){var cs=s?s.querySelectorAll('label.can input'):[];return cs.length>0&&[].every.call(cs,function(x){return x.checked;});}
@@ -73,7 +74,7 @@ function xpBlocks(temas){
   function dn(s){return function(){return !!get('done:'+s.id,false);};}
   var p1=[1,2,3,4].some(function(t){return !temas||temas.indexOf(t)>-1;});
   var how=byId('cómo-es-el-examen');if(p1)add('how',how,'Examen modelo · Cómo es el examen',5,how&&dn(how));
-  [1,2,3,4,5].filter(function(t){return !temas||temas.indexOf(t)>-1;}).forEach(function(t){
+  [1,2,3,4,5,6].filter(function(t){return !temas||temas.indexOf(t)>-1;}).forEach(function(t){
     var X=XP[t],r=rs[t-1],v=doc.querySelector('.video[data-v="t'+t+'"]'),T='Tema '+t+' · ';
     if(v&&!v.id)v.id='video-t'+t;
     if(X.vid)add('v'+t,v,T+'Vídeo (puedes ponerlo a 1,25×)',X.vid);
@@ -124,13 +125,14 @@ function xpSchedule(seq,days,E,S,info){
   var res={days:[],seq:seq,pend:pend,doneN:seq.length-pend.length,E:E,S:S,repaso:null,perDay:0,extra:[],expres:true,info:info};
   if(!days.length)return res;
   var isT=+days[0]===+t0,snap=get('xp:hoy',null),fixed=[];
+  var p1=seq.some(function(u){return /^Tema [1-4] /.test(u.title)||u.id==='xp:how';}); /* las 15 trampas son de los Temas 1 a 4 */
   if(isT&&snap&&snap.d===iso(t0))fixed=seq.filter(function(u){return snap.k.indexOf(u.id)>-1;});
   else if(isT){snap=null;}
   var rest=pend.filter(function(u){return fixed.indexOf(u)<0;}),plan;
   if(fixed.length)plan=days.length>1?[fixed].concat(xpSplit(rest,days.length-1)):[fixed.concat(rest)];
   else{plan=xpSplit(rest,days.length);if(isT){snap={d:iso(t0),k:plan[0].map(function(u){return u.id;}),tr:res.doneN>0};set('xp:hoy',snap);}}
   res.days=plan.map(function(items,i){
-    var tr=(i>0||(isT&&snap&&snap.tr))&&items.length?trapItem(iso(days[i])):null;if(tr)items=[tr].concat(items);
+    var tr=p1&&(i>0||(isT&&snap&&snap.tr))&&items.length?trapItem(iso(days[i])):null;if(tr)items=[tr].concat(items);
     return{date:days[i],items:items,min:items.reduce(function(a,u){return a+u.min;},0)};});
   var left=res.days.reduce(function(a,d){return a+d.items.filter(function(u){return !u.done();}).reduce(function(b,u){return b+u.min;},0);},0);
   res.perDay=Math.round(left/days.length);

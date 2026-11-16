@@ -105,3 +105,19 @@ Excel：数据透视表（tabla dinámica；行、列、值 = 计数）；“值
 | 贝叶斯（Bayes） | P(Bⱼ \| A) = P(Bⱼ) · P(A \| Bⱼ) / P(A) | `=D2/$D$5` |
 
 三个事件的维恩图：从里往外（中心、两两相交、只属于一个、外面）。8 块加起来等于 1。
+
+## Tema 6. 随机变量（Variables aleatorias）
+
+| 模型 | P(X = x) | 均值 | 方差 | Excel |
+|:---|:---|:---|:---|:---|
+| 有表的离散变量 | 表 | Σ x·p | Σ x²·p − μ² | `=SUMAPRODUCTO(x;p)`（SUMPRODUCT） |
+| 均匀分布（uniforme）(a, b) | P(c 到 d 之间) = (d − c)/(b − a) | (a + b)/2 | (b − a)²/12 | |
+| 二项分布（binomial）Bi(n, p) | C(n, x) · pˣ · qⁿ⁻ˣ | n·p | n·p·q | `=DISTR.BINOM.N(x;n;p;FALSO)`（BINOM.DIST） |
+| 超几何分布（hipergeométrica） | C(D, x) · C(N−D, n−x) / C(N, n) | n·p | n·p·q·(N−n)/(N−1) | `=DISTR.HIPERGEOM.N(x;n;D;N;FALSO)`（HYPGEOM.DIST） |
+| 几何分布（geométrica）G(p) | qˣ · p（x = 失败次数） | q/p | q/p² | `=(1-p)^x*p` |
+| 泊松分布（Poisson）(λ) | e⁻λ · λˣ / x! | λ | λ | `=POISSON.DIST(x;λ;FALSO)` |
+| 正态分布（normal）N(μ, σ) | z = (x − μ)/σ 后查表 | μ | σ² | `=DISTR.NORM.N(x;μ;σ;VERDADERO)`（NORM.DIST） |
+
+- 组合数：C(n, k) = n! / (k! · (n − k)!)。Excel：`=COMBINAT(n;k)`（COMBIN）。
+- N ≥ 50 且 N ≥ 10·n 时，超几何 ≈ 二项。n > 30 时，二项 ≈ 正态。λ > 10 时，泊松 ≈ 正态。
+- 查表：z = 1,28（90 %）、1,645（95 %）、2,33（99 %）。μ ± 2σ = 95,45 %；μ ± 3σ = 99,73 %。由百分比求值：`=INV.NORM(prob;μ;σ)`（NORM.INV）。

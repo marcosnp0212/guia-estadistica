@@ -13,7 +13,8 @@ var TEMAS=[
   {n:2,t:'Dos variables',a:'tema-2.-análisis-descriptivo-de-dos-variables',e:'boletín-de-ejercicios-de-los-temas-1-y-2-resuelto',p:'prácticas-de-los-temas-1-y-2',c:'comprueba-que-sabes-hacer-tema-2'},
   {n:3,t:'Regresión y correlación',a:'tema-3.-regresión-y-correlación',e:'boletín-del-tema-3-resuelto',p:'prácticas-del-tema-3',c:'comprueba-que-sabes-hacer-tema-3'},
   {n:4,t:'Números índices',a:'tema-4.-números-índices',e:'boletín-del-tema-4-resuelto',p:'prácticas-del-tema-4',c:'comprueba-que-sabes-hacer-tema-4'},
-  {n:5,t:'Probabilidad',a:'tema-5.-introducción-al-cálculo-de-probabilidades',e:'boletín-del-tema-5-resuelto',p:'prácticas-del-tema-5',c:'comprueba-que-sabes-hacer-tema-5'}];
+  {n:5,t:'Probabilidad',a:'tema-5.-introducción-al-cálculo-de-probabilidades',e:'boletín-del-tema-5-resuelto',p:'prácticas-del-tema-5',c:'comprueba-que-sabes-hacer-tema-5'},
+  {n:6,t:'Variables aleatorias',a:'tema-6.-variables-aleatorias',e:'boletín-del-tema-6-resuelto',p:'prácticas-del-tema-6',c:'comprueba-que-sabes-hacer-tema-6'}];
 var EXAM=[['Repaso exprés','repaso-exprés-el-examen-en-pocos-días'],['Examen modelo','examen-modelo-de-la-profesora'],['Simulacros','simulacros-de-examen']];
 var TOOLS=[
   ['Índice completo','indice','Todos los apartados de la guía, para ir directamente a cualquiera.','M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01'],
@@ -124,7 +125,7 @@ function paintHead(l1,page){
   var z=zoneOf(l1).k,h='';
   if(z==='tema'){var t=curTema(l1),isC=page.id===t.c;
     var tab=isC?t.c:(l1.id===t.a?t.a:l1.id);
-    h='<div class="pg-temas">'+TEMAS.map(function(x){return'<a class="ptm t'+x.n+(x.n===t.n?' on':'')+'" href="#tema:'+x.n+'"'+(x.n===t.n?' aria-current="true"':'')+'>Tema '+x.n+'</a>';}).join('')+'</div>'+
+    h='<div class="pg-temas">'+TEMAS.map(function(x){return'<a class="ptm t'+x.n+(x.n===t.n?' on':'')+'" href="#tema:'+x.n+'"'+(x.n===t.n?' aria-current="true"':'')+'><span class="pw">Tema </span>'+x.n+'</a>';}).join('')+'</div>'+
       '<h1 class="pg-h1">'+esc(t.t)+'</h1>'+
       tabsHtml([['Aprender',t.a],['Ejercicios resueltos',t.e],['Practica',t.p],['¿Lo sé hacer?',t.c]],tab)+jumpHtml(l1,page);
     head.style.setProperty('--c','var(--t'+t.n+')');}
@@ -200,7 +201,7 @@ function paintResume(){var r=hero&&hero.querySelector('.resume');if(!r)return;va
   [].forEach.call(doc.querySelectorAll('.co-truco,.co-ojo,.co-excel,.co-idea'),function(e){if(!ok(e)||ok(e.previousElementSibling))return;
     var run=[e],n=e.nextElementSibling;while(ok(n)){run.push(n);n=n.nextElementSibling;}if(run.length<2)return;
     var row=el('div','co-row');e.parentNode.insertBefore(row,e);run.forEach(function(x){row.appendChild(x);});});})();
-if(hero)[].forEach.call(hero.querySelectorAll('.divider'),function(d){var m=d.className.match(/\bt([1-5])\b/);if(m)d.addEventListener('click',function(){set('nav:tema',+m[1]);},true);});
+if(hero)[].forEach.call(hero.querySelectorAll('.divider'),function(d){var m=d.className.match(/\bt([1-6])\b/);if(m)d.addEventListener('click',function(){set('nav:tema',+m[1]);},true);});
 fromHash();document.documentElement.classList.remove('pre-route');
 })();
 </script>

@@ -864,3 +864,4 @@ details[open]{padding-bottom:.4rem}
 .ztable td.zrc{background:color-mix(in srgb,#F4B400 18%,transparent)}
 .ztable td.zx{background:#F4B400 !important;color:#1F2A30;font-weight:800}
 .ztip{font-size:.92rem;color:var(--ink-2);margin-top:-.6em}
+label.can{overflow-wrap:anywhere}

@@ -1,6 +1,6 @@
 ---
 title: "Estadística"
-subtitle: "Guía de estudio · Temas 1 a 6 · Grado en RRLL y RRHH (UVigo, curso 2026/27)"
+subtitle: "Guía de estudio · Temas 1 a 7 · Grado en RRLL y RRHH (UVigo, curso 2026/27)"
 lang: es
 ---
 

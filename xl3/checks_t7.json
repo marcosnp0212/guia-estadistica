@@ -1,0 +1,971 @@
+{
+ "de-la-muestra-a-la-población": [
+  {
+   "type": "mc",
+   "q": "«La media de edad de todos los trabajadores del sector» es…",
+   "opts": [
+    "Un parámetro",
+    "Una estimación"
+   ],
+   "ok": 0,
+   "explain": "Es de la población entera y no la conocemos: parámetro (μ).",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "«De 200 encuestados, el 35 % está satisfecho». Ese 35 % es…",
+   "opts": [
+    "Un parámetro",
+    "Una estimación"
+   ],
+   "ok": 1,
+   "explain": "Sale de una muestra: es una estimación (p̂).",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "Dar un rango de valores con un nivel de confianza es…",
+   "opts": [
+    "Estimación puntual",
+    "Intervalo de confianza",
+    "Contraste de hipótesis"
+   ],
+   "ok": 1,
+   "explain": "Un rango con su confianza es un intervalo de confianza.",
+   "why": {},
+   "data": null
+  }
+ ],
+ "estimadores-puntuales-media-varianza-y-proporción": [
+  {
+   "type": "num",
+   "q": "Datos 3, 5, 7. ¿Cuasivarianza?",
+   "ans": 4,
+   "dec": 2,
+   "alts": [
+    [
+     2.67,
+     "Has dividido entre n = 3. La cuasivarianza divide entre n − 1 = 2."
+    ]
+   ],
+   "explain": "Media 5. Desviaciones al cuadrado: 4, 0, 4 → 8. 8 / 2 = 4.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "De 80 empleados, 28 tienen hijos. ¿Proporción muestral p̂?",
+   "ans": 0.35,
+   "dec": 2,
+   "alts": [
+    [
+     28,
+     "Divide entre n: 28 / 80."
+    ]
+   ],
+   "explain": "28 / 80 = 0,35.",
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "En Excel, ¿qué función da la cuasidesviación típica?",
+   "opts": [
+    "DESVEST.P",
+    "DESVEST.M",
+    "VAR.P"
+   ],
+   "ok": 1,
+   "explain": "DESVEST.M divide entre n − 1 (M de muestra).",
+   "why": {
+    "0": "DESVEST.P divide entre n.",
+    "2": "VAR.P es la varianza, y además divide entre n."
+   },
+   "data": null
+  }
+ ],
+ "qué-es-un-intervalo-de-confianza": [
+  {
+   "type": "num",
+   "q": "Para un intervalo al 90 %, ¿qué probabilidad buscas en la tabla (1 − α/2)?",
+   "ans": 0.95,
+   "dec": 2,
+   "alts": [
+    [
+     0.9,
+     "Esa es la confianza. Lo que sobra (0,10) se reparte en dos colas: 1 − 0,05."
+    ],
+    [
+     0.1,
+     "Eso es α."
+    ]
+   ],
+   "explain": "α = 0,10; α/2 = 0,05; 1 − α/2 = 0,95.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "¿Qué z corresponde a un 95 % de confianza?",
+   "ans": 1.96,
+   "dec": 2,
+   "alts": [
+    [
+     1.645,
+     "Ese es el del 90 %."
+    ],
+    [
+     2.575,
+     "Ese es el del 99 %."
+    ]
+   ],
+   "explain": "1 − α/2 = 0,975 → z = 1,96.",
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "Si pasamos de un 95 % a un 99 % de confianza, con la misma muestra, el intervalo…",
+   "opts": [
+    "Se estrecha",
+    "Se ensancha",
+    "No cambia"
+   ],
+   "ok": 1,
+   "explain": "Más confianza = más margen = más ancho.",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "Si cuadruplicamos el tamaño de la muestra, el margen de error…",
+   "opts": [
+    "Se reduce a la mitad",
+    "Se reduce a la cuarta parte",
+    "No cambia"
+   ],
+   "ok": 0,
+   "explain": "n está dentro de una raíz: √4 = 2, así que el margen se divide entre 2.",
+   "why": {
+    "1": "n va dentro de la raíz: el margen se divide entre √4 = 2, no entre 4."
+   },
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "«IC al 95 % para la media = (7,2; 8,1)» quiere decir…",
+   "opts": [
+    "El 95 % de los empleados tiene un valor entre 7,2 y 8,1",
+    "Con un 95 % de confianza, la media de la población está entre 7,2 y 8,1",
+    "La media de la muestra está entre 7,2 y 8,1 con un 95 % de probabilidad"
+   ],
+   "ok": 1,
+   "explain": "El intervalo es para la media de la población, no para cada persona.",
+   "why": {
+    "0": "El intervalo habla de la media, no de los valores de cada persona.",
+    "2": "La media de la muestra la conocemos: es el centro del intervalo."
+   },
+   "data": null
+  }
+ ],
+ "la-tabla-de-la-t-de-student": [
+  {
+   "type": "num",
+   "q": "t con 12 grados de libertad que deja 0,975 a su izquierda.",
+   "ans": 2.179,
+   "dec": 3,
+   "alts": [
+    [
+     2.16,
+     "Esa es la fila 13."
+    ],
+    [
+     1.782,
+     "Esa es la columna 0,95."
+    ]
+   ],
+   "explain": "Fila 12, columna 0,975: 2,179.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Muestra de 16 datos, IC al 99 %. ¿Qué t usas?",
+   "ans": 2.947,
+   "dec": 3,
+   "alts": [
+    [
+     2.921,
+     "Esa es la fila 16. Los grados de libertad son n − 1 = 15."
+    ],
+    [
+     2.602,
+     "Esa es la columna 0,99. Para el 99 % buscas 1 − α/2 = 0,995."
+    ]
+   ],
+   "explain": "Fila 15, columna 0,995: 2,947.",
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "Con muchísimos datos (fila ∞), la t…",
+   "opts": [
+    "Es igual que la normal",
+    "Vale siempre 2",
+    "No se puede usar"
+   ],
+   "ok": 0,
+   "explain": "La última fila coincide con los valores de la normal: 1,645; 1,96; 2,576.",
+   "why": {},
+   "data": null
+  }
+ ],
+ "intervalo-para-la-media-con-σ-conocida": [
+  {
+   "type": "num",
+   "q": "σ = 10, n = 25. ¿Error típico de la media?",
+   "ans": 2,
+   "dec": 2,
+   "alts": [
+    [
+     0.4,
+     "Has dividido entre n. Es σ / √n = 10 / 5."
+    ]
+   ],
+   "explain": "10 / √25 = 10 / 5 = 2.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Con x̄ = 6, σ = 6 y n = 16, ¿límite superior del IC al 95 %?",
+   "ans": 8.94,
+   "dec": 2,
+   "alts": [
+    [
+     7.5,
+     "Te falta multiplicar el error típico (1,5) por z = 1,96."
+    ],
+    [
+     8.47,
+     "Has usado z = 1,645, que es del 90 %."
+    ]
+   ],
+   "explain": "Error típico 6 / 4 = 1,5. Margen 1,96 · 1,5 = 2,94. 6 + 2,94 = 8,94.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "σ = 4. ¿Cuántos datos hacen falta para un margen de 1 al 95 %?",
+   "ans": 62,
+   "dec": 0,
+   "alts": [
+    [
+     61,
+     "Sale 61,47: hay que redondear siempre hacia arriba."
+    ]
+   ],
+   "explain": "(1,96 · 4 / 1)² = 7,84² = 61,47 → 62.",
+   "data": null
+  }
+ ],
+ "intervalo-para-la-media-con-σ-desconocida": [
+  {
+   "type": "mc",
+   "q": "Te dan 12 datos de una muestra y nada más. Para el intervalo de la media usas…",
+   "opts": [
+    "z de la normal",
+    "t con 11 grados de libertad",
+    "t con 12 grados de libertad"
+   ],
+   "ok": 1,
+   "explain": "No conoces σ: t con n − 1 = 11 g.l.",
+   "why": {
+    "2": "Los grados de libertad son n − 1."
+   },
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "n = 9, x̄ = 20, s = 3. ¿Límite inferior del IC al 95 %?",
+   "ans": 17.69,
+   "dec": 2,
+   "alts": [
+    [
+     18.04,
+     "Has usado z = 1,96. Sin σ de la población es t con 8 g.l. = 2,306."
+    ],
+    [
+     17.0,
+     "Te falta dividir s entre √n."
+    ]
+   ],
+   "explain": "Error típico 3 / 3 = 1. t(8; 0,975) = 2,306. 20 − 2,306 = 17,69.",
+   "data": null
+  }
+ ],
+ "intervalo-para-la-diferencia-de-dos-medias": [
+  {
+   "type": "mc",
+   "q": "IC al 95 % para μ₁ − μ₂ = (−2,1; 4,5). ¿Qué se concluye?",
+   "opts": [
+    "La media 1 es mayor",
+    "La media 2 es mayor",
+    "No hay pruebas de que sean distintas"
+   ],
+   "ok": 2,
+   "explain": "El 0 está dentro del intervalo.",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "IC al 95 % para μ₁ − μ₂ = (−6,3; −1,2). ¿Qué se concluye?",
+   "opts": [
+    "La media 1 es mayor",
+    "La media 2 es mayor",
+    "No hay pruebas de que sean distintas"
+   ],
+   "ok": 1,
+   "explain": "Todo el intervalo es negativo: μ₁ − μ₂ menor que 0, así que μ₂ es mayor.",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "n₁ = 6, s₁² = 10; n₂ = 6, s₂² = 14 (cuasivarianzas). ¿Varianza combinada S_p²?",
+   "ans": 12,
+   "dec": 2,
+   "alts": [
+    [
+     148,
+     "No eleves las cuasivarianzas al cuadrado."
+    ]
+   ],
+   "explain": "(5 · 10 + 5 · 14) / 10 = 120 / 10 = 12.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Con n₁ = 6 y n₂ = 6, ¿cuántos grados de libertad tiene la t?",
+   "ans": 10,
+   "dec": 0,
+   "alts": [
+    [
+     11,
+     "Son n₁ + n₂ − 2."
+    ],
+    [
+     12,
+     "Son n₁ + n₂ − 2."
+    ]
+   ],
+   "explain": "6 + 6 − 2 = 10.",
+   "data": null
+  }
+ ],
+ "intervalo-para-una-proporción": [
+  {
+   "type": "num",
+   "q": "p̂ = 0,36 con n = 100. ¿Error típico? (3 decimales)",
+   "ans": 0.048,
+   "dec": 3,
+   "alts": [
+    [
+     0.0023,
+     "Te falta la raíz: √(0,36 · 0,64 / 100)."
+    ]
+   ],
+   "explain": "√(0,36 · 0,64 / 100) = √0,002304 = 0,048.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Con eso, ¿límite superior del IC al 95 %? (4 decimales)",
+   "ans": 0.4541,
+   "dec": 4,
+   "alts": [
+    [
+     0.439,
+     "Has usado 1,645 (90 %)."
+    ]
+   ],
+   "explain": "0,36 + 1,96 · 0,048 = 0,36 + 0,0941 = 0,4541.",
+   "data": null,
+   "tol": 0.0002
+  }
+ ],
+ "qué-es-un-contraste-de-hipótesis": [
+  {
+   "type": "mc",
+   "q": "«¿Hay evidencia de que el absentismo medio es superior a 5 días?» H₁ es…",
+   "opts": [
+    "μ ≠ 5",
+    "μ > 5 (mayor que 5)",
+    "μ < 5 (menor que 5)"
+   ],
+   "ok": 1,
+   "explain": "«Superior» → mayor que → unilateral.",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "«¿Difiere la satisfacción entre hombres y mujeres?» El contraste es…",
+   "opts": [
+    "Bilateral",
+    "Unilateral"
+   ],
+   "ok": 0,
+   "explain": "«Difiere» = distinto → bilateral.",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "¿Dónde va el signo igual?",
+   "opts": [
+    "En H₀",
+    "En H₁",
+    "En las dos"
+   ],
+   "ok": 0,
+   "explain": "H₀ es la posición de partida y siempre lleva el igual.",
+   "why": {},
+   "data": null
+  }
+ ],
+ "los-dos-errores-α-y-el-p-valor": [
+  {
+   "type": "mc",
+   "q": "p-valor = 0,02 y α = 0,05. Decisión:",
+   "opts": [
+    "Se rechaza H₀",
+    "No se rechaza H₀"
+   ],
+   "ok": 0,
+   "explain": "0,02 es menor que 0,05: si el p es bajo, H₀ abajo.",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "p-valor = 0,12 y α = 0,05. Decisión:",
+   "opts": [
+    "Se rechaza H₀",
+    "No se rechaza H₀"
+   ],
+   "ok": 1,
+   "explain": "0,12 es mayor que 0,05: no hay pruebas suficientes.",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "Condenar a un inocente equivale a…",
+   "opts": [
+    "Error tipo I",
+    "Error tipo II",
+    "Una decisión correcta"
+   ],
+   "ok": 0,
+   "explain": "Rechazar H₀ (inocente) cuando es verdad: tipo I.",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "α es…",
+   "opts": [
+    "La probabilidad de Error tipo I que aceptamos",
+    "La probabilidad de que H₀ sea verdad",
+    "El p-valor"
+   ],
+   "ok": 0,
+   "explain": "α = P(Error tipo I), y se fija antes de ver los datos.",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "Si no se rechaza H₀…",
+   "opts": [
+    "Queda demostrado que H₀ es verdad",
+    "No hay pruebas suficientes contra H₀",
+    "Se demuestra H₁"
+   ],
+   "ok": 1,
+   "explain": "No rechazar no es demostrar: como un «no culpable».",
+   "why": {},
+   "data": null
+  }
+ ],
+ "contrastar-con-un-intervalo-de-confianza": [
+  {
+   "type": "mc",
+   "q": "H₀: μ = 50 frente a H₁: μ ≠ 50. IC al 95 % = (46,2; 49,1). Con α = 0,05…",
+   "opts": [
+    "Se rechaza H₀",
+    "No se rechaza H₀"
+   ],
+   "ok": 0,
+   "explain": "El 50 queda fuera del intervalo.",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "¿Se puede usar el IC bilateral para decidir H₁: μ > 50?",
+   "opts": [
+    "Sí",
+    "No"
+   ],
+   "ok": 1,
+   "explain": "Solo sirve para contrastes bilaterales. Para «mayor que» hace falta el p-valor.",
+   "why": {},
+   "data": null
+  }
+ ],
+ "los-contrastes-de-clase-uno-a-uno": [
+  {
+   "type": "mc",
+   "q": "p-valor = 0,045. ¿Con qué α se rechaza H₀?",
+   "opts": [
+    "Con 0,05 pero no con 0,01",
+    "Con 0,01 pero no con 0,05",
+    "Con los dos"
+   ],
+   "ok": 0,
+   "explain": "0,045 es menor que 0,05 pero mayor que 0,01.",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "Para comparar dos varianzas, el estadístico sigue una…",
+   "opts": [
+    "Normal",
+    "t de Student",
+    "F de Fisher-Snedecor"
+   ],
+   "ok": 2,
+   "explain": "Igualdad de varianzas → F, con n₁ − 1 y n₂ − 1 grados de libertad.",
+   "why": {},
+   "data": null
+  }
+ ],
+ "qué-intervalo-uso": [
+  {
+   "type": "mc",
+   "q": "Media, y te dicen «la desviación típica histórica es 4». Usas…",
+   "opts": [
+    "z",
+    "t"
+   ],
+   "ok": 0,
+   "explain": "σ de la población conocida → z.",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "Diferencia de medias con «varianzas desconocidas pero iguales». Usas…",
+   "opts": [
+    "z",
+    "t con n₁ + n₂ − 2 g.l.",
+    "t con n − 1 g.l."
+   ],
+   "ok": 1,
+   "explain": "Varianza combinada y t con n₁ + n₂ − 2.",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "Proporción de empleados que fuma. Usas…",
+   "opts": [
+    "z",
+    "t"
+   ],
+   "ok": 0,
+   "explain": "Las proporciones van siempre con z.",
+   "why": {},
+   "data": null
+  }
+ ],
+ "comprueba-que-sabes-hacer-tema-7": [
+  {
+   "type": "num",
+   "q": "IC al 99 %: ¿qué z?",
+   "ans": 2.575,
+   "dec": 3,
+   "alts": [
+    [
+     1.96,
+     "Ese es el del 95 %."
+    ]
+   ],
+   "explain": "1 − α/2 = 0,995 → 2,575 (2,576 con Excel).",
+   "data": null,
+   "tol": 0.0011
+  },
+  {
+   "type": "mc",
+   "q": "p-valor = 0,003, α = 0,01. Decisión:",
+   "opts": [
+    "Se rechaza H₀",
+    "No se rechaza H₀"
+   ],
+   "ok": 0,
+   "explain": "0,003 es menor que 0,01.",
+   "why": {},
+   "data": null
+  }
+ ],
+ "práctica-15.-intervalos-para-una-media": [
+  {
+   "type": "num",
+   "q": "Primera parte. Error típico de la media.",
+   "ans": 2,
+   "dec": 2,
+   "alts": [
+    [
+     0.33,
+     "Has dividido entre n = 36. Es σ / √n = 12 / 6."
+    ]
+   ],
+   "explain": "12 / √36 = 12 / 6 = 2.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Primera parte. Límite inferior del IC al 95 %.",
+   "ans": 81.08,
+   "dec": 2,
+   "alts": [
+    [
+     81.71,
+     "Has usado 1,645 (90 %)."
+    ]
+   ],
+   "explain": "85 − 1,96 · 2 = 85 − 3,92 = 81,08.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Primera parte. Límite superior del IC al 95 %.",
+   "ans": 88.92,
+   "dec": 2,
+   "alts": [],
+   "explain": "85 + 3,92 = 88,92.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Primera parte. Límite superior del IC al 99 %.",
+   "ans": 90.15,
+   "dec": 2,
+   "alts": [
+    [
+     88.92,
+     "Ese es el del 95 %. Al 99 %, z = 2,575."
+    ]
+   ],
+   "explain": "85 + 2,575 · 2 = 90,15.",
+   "data": null,
+   "tol": 0.01
+  },
+  {
+   "type": "num",
+   "q": "Primera parte. ¿Cuántos empleados harían falta para un margen de 2 minutos al 95 %?",
+   "ans": 139,
+   "dec": 0,
+   "alts": [
+    [
+     138,
+     "Sale 138,3: hay que redondear hacia arriba."
+    ]
+   ],
+   "explain": "(1,96 · 12 / 2)² = 11,76² = 138,3 → 139.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Segunda parte. Media de la muestra.",
+   "ans": 12,
+   "dec": 2,
+   "alts": [],
+   "explain": "96 / 8 = 12.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Segunda parte. Cuasidesviación típica s.",
+   "ans": 2,
+   "dec": 2,
+   "alts": [
+    [
+     1.87,
+     "Has dividido entre n. La cuasi divide entre n − 1 = 7."
+    ],
+    [
+     4,
+     "Eso es la cuasivarianza. s es su raíz."
+    ]
+   ],
+   "explain": "Desviaciones al cuadrado suman 28. 28 / 7 = 4. s = √4 = 2.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Segunda parte. Valor de t para el IC al 95 %.",
+   "ans": 2.365,
+   "dec": 3,
+   "alts": [
+    [
+     2.306,
+     "Esa es la fila 8. Los grados de libertad son n − 1 = 7."
+    ],
+    [
+     1.96,
+     "Sin σ de la población se usa la t, no la z."
+    ]
+   ],
+   "explain": "t con 7 g.l. y 0,975: 2,365.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Segunda parte. Límite inferior del IC al 95 %.",
+   "ans": 10.33,
+   "dec": 2,
+   "alts": [
+    [
+     10.61,
+     "Has usado z = 1,96. Va con t = 2,365."
+    ]
+   ],
+   "explain": "Error típico 2 / √8 = 0,7071. Margen 2,365 · 0,7071 = 1,672. 12 − 1,672 = 10,33.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Segunda parte. Límite superior del IC al 95 %.",
+   "ans": 13.67,
+   "dec": 2,
+   "alts": [],
+   "explain": "12 + 1,672 = 13,67.",
+   "data": null
+  }
+ ],
+ "práctica-16.-una-proporción-y-una-diferencia-de-medias": [
+  {
+   "type": "num",
+   "q": "Primera parte. Proporción muestral.",
+   "ans": 0.3,
+   "dec": 2,
+   "alts": [],
+   "explain": "120 / 400 = 0,3.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Primera parte. Límite inferior del IC al 95 % (4 decimales).",
+   "ans": 0.2551,
+   "dec": 4,
+   "alts": [
+    [
+     0.2623,
+     "Has usado 1,645 (90 %)."
+    ]
+   ],
+   "explain": "Error típico √(0,3 · 0,7 / 400) = 0,0229. Margen 1,96 · 0,0229 = 0,0449. 0,3 − 0,0449 = 0,2551.",
+   "data": null,
+   "tol": 0.0002
+  },
+  {
+   "type": "num",
+   "q": "Primera parte. Límite superior del IC al 95 % (4 decimales).",
+   "ans": 0.3449,
+   "dec": 4,
+   "alts": [],
+   "explain": "0,3 + 0,0449 = 0,3449.",
+   "data": null,
+   "tol": 0.0002
+  },
+  {
+   "type": "num",
+   "q": "Primera parte. Límite superior del IC al 90 % (4 decimales).",
+   "ans": 0.3377,
+   "dec": 4,
+   "alts": [
+    [
+     0.3449,
+     "Ese es el del 95 %."
+    ]
+   ],
+   "explain": "0,3 + 1,645 · 0,0229 = 0,3377.",
+   "data": null,
+   "tol": 0.0002
+  },
+  {
+   "type": "num",
+   "q": "Segunda parte. Varianza combinada S_p².",
+   "ans": 18.2,
+   "dec": 2,
+   "alts": [
+    [
+     18,
+     "Es una media ponderada con n − 1: (9 · 16 + 11 · 20) / 20."
+    ],
+    [
+     335.2,
+     "Las cuasivarianzas no se elevan al cuadrado."
+    ]
+   ],
+   "explain": "(9 · 16 + 11 · 20) / (10 + 12 − 2) = 364 / 20 = 18,2.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Segunda parte. Grados de libertad de la t.",
+   "ans": 20,
+   "dec": 0,
+   "alts": [
+    [
+     22,
+     "Son n₁ + n₂ − 2."
+    ],
+    [
+     21,
+     "Son n₁ + n₂ − 2."
+    ]
+   ],
+   "explain": "10 + 12 − 2 = 20.",
+   "data": null
+  },
+  {
+   "type": "num",
+   "q": "Segunda parte. Límite inferior del IC al 95 % para μ_mañana − μ_tarde.",
+   "ans": 1.19,
+   "dec": 2,
+   "alts": [],
+   "explain": "Error típico √18,2 · √(1/10 + 1/12) = 4,266 · 0,4282 = 1,827. Margen 2,086 · 1,827 = 3,81. 5 − 3,81 = 1,19.",
+   "data": null,
+   "tol": 0.01
+  },
+  {
+   "type": "num",
+   "q": "Segunda parte. Límite superior.",
+   "ans": 8.81,
+   "dec": 2,
+   "alts": [],
+   "explain": "5 + 3,81 = 8,81.",
+   "data": null,
+   "tol": 0.01
+  },
+  {
+   "type": "mc",
+   "q": "Segunda parte. ¿Hay diferencia de productividad entre turnos?",
+   "opts": [
+    "Sí: el de mañana tiene más productividad media",
+    "No hay pruebas de diferencia",
+    "Sí: el de tarde tiene más"
+   ],
+   "ok": 0,
+   "explain": "El intervalo es todo positivo: el 0 no está dentro y μ_mañana − μ_tarde es mayor que 0.",
+   "why": {},
+   "data": null
+  }
+ ],
+ "práctica-17.-contrastes-de-hipótesis": [
+  {
+   "type": "mc",
+   "q": "Una consultora quiere probar que el salario medio del sector es superior a 1800 €. H₁ es…",
+   "opts": [
+    "μ ≠ 1800",
+    "μ > 1800 (mayor que)",
+    "μ < 1800 (menor que)"
+   ],
+   "ok": 1,
+   "explain": "«Superior» → mayor que → unilateral.",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "Para ese contraste sale un p-valor de 0,03. Con α = 0,05…",
+   "opts": [
+    "Se rechaza H₀: hay evidencia de que el salario medio es mayor que 1800 €",
+    "No se rechaza H₀",
+    "Se demuestra que el salario medio es 1800 €"
+   ],
+   "ok": 0,
+   "explain": "0,03 es menor que 0,05.",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "Con el mismo p-valor (0,03) pero α = 0,01…",
+   "opts": [
+    "Se rechaza H₀",
+    "No se rechaza H₀"
+   ],
+   "ok": 1,
+   "explain": "0,03 es mayor que 0,01: con un α más exigente no hay pruebas suficientes.",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "Se quiere saber si el porcentaje de bajas difiere entre dos fábricas. H₁ es…",
+   "opts": [
+    "p₁ − p₂ ≠ 0",
+    "p₁ − p₂ > 0",
+    "p₁ − p₂ = 0"
+   ],
+   "ok": 0,
+   "explain": "«Difiere» = distinto → bilateral.",
+   "why": {
+    "2": "El igual va siempre en H₀."
+   },
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "Para comparar el salario medio de dos departamentos sale un IC al 95 % para la diferencia de (−1,4; 3,2). Con α = 0,05…",
+   "opts": [
+    "Se rechaza H₀: los salarios medios son distintos",
+    "No se rechaza H₀: no hay pruebas de diferencia"
+   ],
+   "ok": 1,
+   "explain": "El 0 está dentro del intervalo.",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "H₀: «el curso no mejora la productividad». Concluir que la mejora cuando en realidad no lo hace es…",
+   "opts": [
+    "Error tipo I",
+    "Error tipo II"
+   ],
+   "ok": 0,
+   "explain": "Se rechaza H₀ siendo verdad: tipo I (condenar a un inocente).",
+   "why": {},
+   "data": null
+  },
+  {
+   "type": "mc",
+   "q": "¿Qué se puede hacer para que bajen a la vez la probabilidad de Error tipo I y la de tipo II?",
+   "opts": [
+    "Bajar α",
+    "Tomar una muestra más grande",
+    "Usar un contraste unilateral"
+   ],
+   "ok": 1,
+   "explain": "Con la muestra fija, si baja uno sube el otro. Solo una muestra más grande baja los dos.",
+   "why": {
+    "0": "Si bajas α, baja el tipo I pero sube el tipo II."
+   },
+   "data": null
+  }
+ ]
+}

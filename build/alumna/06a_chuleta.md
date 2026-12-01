@@ -119,3 +119,18 @@ Venn de tres sucesos: de dentro afuera (centro, zonas de dos, zonas de uno, fuer
 - Combinatorio: C(n, k) = n! / (k! · (n − k)!). En Excel, `=COMBINAT(n;k)`.
 - Hipergeométrica ≈ binomial si N ≥ 50 y N ≥ 10·n. Binomial ≈ normal si n > 30. Poisson ≈ normal si λ > 10.
 - Tabla: z = 1,28 (90 %), 1,645 (95 %), 2,33 (99 %). μ ± 2σ = 95,45 %; μ ± 3σ = 99,73 %. Valor a partir de un %: `=INV.NORM(prob;μ;σ)`.
+
+## Tema 7. Inferencia
+
+| Intervalo para... | Fórmula | Tabla | Excel |
+|:---|:---|:---|:---|
+| Media, σ conocida | x̄ ± z · σ/√n | z: 1,645 · 1,96 · 2,575 | `=INTERVALO.CONFIANZA.NORM(α;σ;n)` (margen) |
+| Media, σ desconocida | x̄ ± t · s/√n | t con n − 1 g.l. | `=INTERVALO.CONFIANZA.T(α;s;n)` (margen) |
+| Proporción | p̂ ± z · √(p̂(1 − p̂)/n) | z | `=INV.NORM.ESTAND(1-α/2)` |
+| Diferencia, σ conocidas | (x̄₁ − x̄₂) ± z · √(σ₁²/n₁ + σ₂²/n₂) | z | |
+| Diferencia, varianzas iguales | (x̄₁ − x̄₂) ± t · S_p · √(1/n₁ + 1/n₂) | t con n₁ + n₂ − 2 g.l. | `=INV.T(1-α/2;g.l.)` |
+
+- S_p² = ((n₁ − 1)s₁² + (n₂ − 1)s₂²) / (n₁ + n₂ − 2). Tamaño de muestra: n mayor o igual que (z · σ / E)², hacia arriba.
+- Cuasidesviación típica (divide entre n − 1): `=DESVEST.M`. Cuasivarianza: `=VAR.S`.
+- Contraste: H₀ lleva el igual. **p-valor menor o igual que α → se rechaza H₀.** Error tipo I = rechazar H₀ verdadera (probabilidad α). Error tipo II = no rechazar H₀ falsa.
+- Con un IC (solo bilateral): valor de H₀ fuera del intervalo → se rechaza. p-valores: `=PRUEBA.T(r1;r2;colas;tipo)` y `=PRUEBA.F.N(r1;r2)`.

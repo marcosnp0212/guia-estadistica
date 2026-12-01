@@ -100,7 +100,7 @@ if(isA){lvl2.forEach(function(s){var h=s.querySelector('h2');if(!h||!/Comprueba 
     cb.addEventListener('change',function(){set(k,cb.checked);});while(li.firstChild)lab.appendChild(li.firstChild);li.appendChild(lab);li.classList.add('can-li');});});}
 
 /* medidores en el índice y en la portada */
-function groupKey(l1){return(l1.className.match(/\bt[0-6x]\b/)||['tx'])[0];}
+function groupKey(l1){return(l1.className.match(/\bt[0-7x]\b/)||['tx'])[0];}
 function paintProgress(){
   if(!isA)return;
   var byGroup={};
@@ -113,7 +113,7 @@ function paintProgress(){
       m.setAttribute('aria-label',done+' de '+subs.length+' hechos');a.classList.toggle('all-done',done===subs.length);}
     var g=groupKey(l1);byGroup[g]=byGroup[g]||[0,0];byGroup[g][0]+=done;byGroup[g][1]+=subs.length;
   });
-  [].slice.call(document.querySelectorAll('.divider')).forEach(function(d){var g=(d.className.match(/\bt[0-6]\b/)||[])[0];var v=byGroup[g];if(!v)return;
+  [].slice.call(document.querySelectorAll('.divider')).forEach(function(d){var g=(d.className.match(/\bt[0-7]\b/)||[])[0];var v=byGroup[g];if(!v)return;
     var p=d.querySelector('.dprog');if(!p){p=el('span','dprog');d.querySelector('.dt').appendChild(p);}
     p.innerHTML='<span class="mbar"><span style="width:'+(v[1]?v[0]/v[1]*100:0)+'%"></span></span><span class="mtxt">'+(v[0]===0?'Sin empezar':(v[0]===v[1]?'¡Completado!':v[0]+' de '+v[1]+' hechos'))+'</span>';});
 }
@@ -194,6 +194,25 @@ document.addEventListener('keydown',function(e){if(e.key==='/'&&!/INPUT|TEXTAREA
       var row=tr.cells[0].textContent.trim(),col=t.rows[0].cells[ci].textContent.trim();
       var z=(parseFloat(row.replace(',','.'))+parseFloat(col.replace(',','.'))).toFixed(2).replace('.',',');
       tip.innerHTML='Fila <b>'+row+'</b> + columna <b>'+col+'</b> → z = <b>'+z+'</b>. Área a la izquierda: P(Z ≤ '+z+') = <b>'+td.textContent.trim()+'</b>.';
+    });
+  });
+})();
+/* Tabla de la t (Tema 7): al tocar una casilla se marcan su fila y su columna */
+(function(){
+  [].forEach.call(document.querySelectorAll('.ttable table'),function(t){
+    var tip=document.createElement('p');tip.className='ztip';tip.textContent='Toca un número de la tabla para ver cómo se lee.';
+    var w=t.closest('.tw')||t;w.parentNode.insertBefore(tip,w.nextSibling);
+    t.addEventListener('click',function(e){
+      var td=e.target.closest('td');if(!td||td.cellIndex===0)return;
+      var tr=td.parentNode,ci=td.cellIndex;
+      [].forEach.call(t.querySelectorAll('.zx,.zrc'),function(x){x.classList.remove('zx','zrc');});
+      [].forEach.call(tr.children,function(x){x.classList.add('zrc');});
+      [].forEach.call(t.rows,function(r){if(r.cells[ci])r.cells[ci].classList.add('zrc');});
+      td.classList.add('zx');
+      var gl=tr.cells[0].textContent.trim(),pr=t.rows[0].cells[ci].textContent.trim();
+      var pct=(parseFloat(pr.replace(',','.'))*100).toFixed(1).replace(/\.0$/,'').replace('.',',');
+      var conf={'0,95':'90 %','0,975':'95 %','0,995':'99 %'}[pr];
+      tip.innerHTML='Con <b>'+gl+'</b> grados de libertad, t = <b>'+td.textContent.trim()+'</b> deja el <b>'+pct+' %</b> a su izquierda.'+(conf?' Es el que se usa para un intervalo al <b>'+conf+'</b>.':'');
     });
   });
 })();

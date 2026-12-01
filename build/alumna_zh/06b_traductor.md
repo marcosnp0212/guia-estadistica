@@ -101,3 +101,18 @@
 | "se distribuye normalmente con media… y desviación…" | **Normal**: tipificar y tabla | [Ver 6.11](#la-tabla-de-la-normal-paso-a-paso) |
 | "¿qué valor…?", "el 5 % que más…", "el 70 % central" | **Al revés en la tabla** y x = μ + z·σ | [Ver 6.11](#la-tabla-de-la-normal-paso-a-paso) |
 | Binomial con n grande (más de 30) o Poisson con λ grande (más de 10) | **Aproximar por la normal** | [Ver 6.13](#teorema-central-del-límite-y-aproximaciones-a-la-normal) |
+
+## Tema 7：统计推断（inferencia）
+
+| 题目里说…… | 要你求的是…… | 怎么做 / 在哪里 |
+|:---|:---|:---|
+| "estima", "estimación puntual" | La media, la cuasivarianza o la proporción de la muestra | [Ver 7.2](#estimadores-puntuales-media-varianza-y-proporción) |
+| "intervalo de confianza para la media", "se sabe que la desviación típica es…" | **IC con z**: x̄ ± z · σ/√n | [Ver 7.5](#intervalo-para-la-media-con-σ-conocida) |
+| "intervalo para la media" con los datos o con s | **IC con t** y n − 1 g.l. | [Ver 7.6](#intervalo-para-la-media-con-σ-desconocida) |
+| "compara dos grupos", "diferencia de medias", "varianzas iguales" | **IC para μ₁ − μ₂** y mirar si contiene el 0 | [Ver 7.7](#intervalo-para-la-diferencia-de-dos-medias) |
+| "proporción", "porcentaje de…" | **IC para p** con z | [Ver 7.8](#intervalo-para-una-proporción) |
+| "¿cuántos datos hacen falta?", "amplitud máxima" | **Tamaño de muestra**: (z · σ / E)², hacia arriba | [Ver 7.5](#intervalo-para-la-media-con-σ-conocida) |
+| "¿qué nivel de confianza tiene este intervalo?" | Margen ÷ error típico = z → tabla | [Ver Ejercicio 4](#ejercicio-4.-latas-de-cerveza) |
+| "plantea el contraste", "¿hay evidencia de que…?" | **H₀ con el igual y H₁** con distinto, mayor o menor | [Ver 7.9](#qué-es-un-contraste-de-hipótesis) |
+| "interpreta el p-valor" | p-valor frente a α y conclusión en palabras | [Ver 7.10](#los-dos-errores-α-y-el-p-valor) |
+| "error de tipo I / tipo II" | Rechazar H₀ verdadera / no rechazar H₀ falsa | [Ver 7.10](#los-dos-errores-α-y-el-p-valor) |

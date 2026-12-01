@@ -14,7 +14,8 @@ var TEMAS=[
   {n:3,t:'Regresión y correlación',a:'tema-3.-regresión-y-correlación',e:'boletín-del-tema-3-resuelto',p:'prácticas-del-tema-3',c:'comprueba-que-sabes-hacer-tema-3'},
   {n:4,t:'Números índices',a:'tema-4.-números-índices',e:'boletín-del-tema-4-resuelto',p:'prácticas-del-tema-4',c:'comprueba-que-sabes-hacer-tema-4'},
   {n:5,t:'Probabilidad',a:'tema-5.-introducción-al-cálculo-de-probabilidades',e:'boletín-del-tema-5-resuelto',p:'prácticas-del-tema-5',c:'comprueba-que-sabes-hacer-tema-5'},
-  {n:6,t:'Variables aleatorias',a:'tema-6.-variables-aleatorias',e:'boletín-del-tema-6-resuelto',p:'prácticas-del-tema-6',c:'comprueba-que-sabes-hacer-tema-6'}];
+  {n:6,t:'Variables aleatorias',a:'tema-6.-variables-aleatorias',e:'boletín-del-tema-6-resuelto',p:'prácticas-del-tema-6',c:'comprueba-que-sabes-hacer-tema-6'},
+  {n:7,t:'Inferencia',a:'tema-7.-introducción-a-la-inferencia-estadística',e:'boletín-del-tema-7-resuelto',p:'prácticas-del-tema-7',c:'comprueba-que-sabes-hacer-tema-7'}];
 var EXAM=[['Repaso exprés','repaso-exprés-el-examen-en-pocos-días'],['Examen modelo','examen-modelo-de-la-profesora'],['Simulacros','simulacros-de-examen']];
 var TOOLS=[
   ['Índice completo','indice','Todos los apartados de la guía, para ir directamente a cualquiera.','M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01'],
@@ -201,7 +202,7 @@ function paintResume(){var r=hero&&hero.querySelector('.resume');if(!r)return;va
   [].forEach.call(doc.querySelectorAll('.co-truco,.co-ojo,.co-excel,.co-idea'),function(e){if(!ok(e)||ok(e.previousElementSibling))return;
     var run=[e],n=e.nextElementSibling;while(ok(n)){run.push(n);n=n.nextElementSibling;}if(run.length<2)return;
     var row=el('div','co-row');e.parentNode.insertBefore(row,e);run.forEach(function(x){row.appendChild(x);});});})();
-if(hero)[].forEach.call(hero.querySelectorAll('.divider'),function(d){var m=d.className.match(/\bt([1-6])\b/);if(m)d.addEventListener('click',function(){set('nav:tema',+m[1]);},true);});
+if(hero)[].forEach.call(hero.querySelectorAll('.divider'),function(d){var m=d.className.match(/\bt([1-7])\b/);if(m)d.addEventListener('click',function(){set('nav:tema',+m[1]);},true);});
 fromHash();document.documentElement.classList.remove('pre-route');
 })();
 </script>

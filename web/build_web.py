@@ -11,7 +11,7 @@ def sheet_lib():
             "var e=document.createElement('script');e.src='assets/sheet.js';function done(){q.splice(0).forEach(function(f){f();});}e.onload=done;e.onerror=function(){window._shl=0;done();};document.head.appendChild(e);};")
     open('/home/claude/web/sheetlib.html','w').write('<style>'+open(d+'hot.css').read()+'</style><script>'+loader+'</script>')
 def data_script(lang='es'):
-    d={'practicas':json.load(open(X+'practicas.json')),'simulacros':json.load(open(X+'simulacros.json'))+json.load(open('/home/claude/xl3/sim_papel.json')),'checks':{**json.load(open(X+'checks.json')),**json.load(open('/home/claude/xl3/checks_papel.json')),**json.load(open('/home/claude/xl3/checks_t5.json')),**json.load(open('/home/claude/xl3/checks_t6.json'))},'tests':json.load(open('/home/claude/xl3/sim_test.json'))}
+    d={'practicas':json.load(open(X+'practicas.json')),'simulacros':json.load(open(X+'simulacros.json'))+json.load(open('/home/claude/xl3/sim_papel.json')),'checks':{**json.load(open(X+'checks.json')),**json.load(open('/home/claude/xl3/checks_papel.json')),**json.load(open('/home/claude/xl3/checks_t5.json')),**json.load(open('/home/claude/xl3/checks_t6.json')),**json.load(open('/home/claude/xl3/checks_t7.json'))},'tests':json.load(open('/home/claude/xl3/sim_test.json'))}
     if lang=='zh':
         # traducciones: cada archivo de web/zh/ sustituye por completo al original; checks se mezcla por apartado
         Z='/home/claude/web/zh/'
@@ -77,7 +77,7 @@ def build_zh():
     tmp='/home/claude/web/alumna_zh.json';open(tmp,'w',encoding='utf-8').write(json.dumps(A_zh,ensure_ascii=False))
     data_script('zh')
     tb=open('/home/claude/web/tbar_alumna.html',encoding='utf-8').read()
-    for a,b in [('Estadística<small>Temas 1 a 6</small>','统计学<small>Tema 1 到 6</small>'),('aria-label="Secciones"','aria-label="栏目"'),('>Inicio<','>首页<'),('>Mi plan<','>我的计划<'),
+    for a,b in [('Estadística<small>Temas 1 a 7</small>','统计学<small>Tema 1 到 7</small>'),('aria-label="Secciones"','aria-label="栏目"'),('>Inicio<','>首页<'),('>Mi plan<','>我的计划<'),
                 ('>Temas<span','>Tema<span'),('>Examen<','>考试<'),('<span class="lg">Herramientas</span><span class="sh">Más</span>','<span class="lg">工具</span><span class="sh">更多</span>'),
                 ('aria-label="Índice completo"','aria-label="完整目录"'),('<span>Índice</span>','<span>目录</span>'),('aria-label="Buscar en la guía"','aria-label="在指南中搜索"'),
                 ('aria-label="Mis notas"','aria-label="我的笔记"'),('aria-label="Cambiar entre modo claro y oscuro"','aria-label="切换浅色或深色模式"'),
@@ -97,6 +97,6 @@ def build_zh():
 if __name__=='__main__':
     data_script()
     sheet_lib()
-    build('/home/claude/build/alumna','alumna','Estadística (Temas 1 a 6)','Estadística','hero_alumna.html','Guía de estudio de Estadística, Temas 1 a 6 (RRLL y RRHH, UVigo). Material de estudio no oficial.')
+    build('/home/claude/build/alumna','alumna','Estadística (Temas 1 a 7)','Estadística','hero_alumna.html','Guía de estudio de Estadística, Temas 1 a 7 (RRLL y RRHH, UVigo). Material de estudio no oficial.')
     build_zh()
     build('/home/claude/build/tutor','tutor','Guía del tutor · Estadística con Excel','Guía del tutor','hero_tutor.html','Guía del tutor · Estadística con Excel',guide='tutor')

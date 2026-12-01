@@ -121,3 +121,18 @@ Excel：数据透视表（tabla dinámica；行、列、值 = 计数）；“值
 - 组合数：C(n, k) = n! / (k! · (n − k)!)。Excel：`=COMBINAT(n;k)`（COMBIN）。
 - N ≥ 50 且 N ≥ 10·n 时，超几何 ≈ 二项。n > 30 时，二项 ≈ 正态。λ > 10 时，泊松 ≈ 正态。
 - 查表：z = 1,28（90 %）、1,645（95 %）、2,33（99 %）。μ ± 2σ = 95,45 %；μ ± 3σ = 99,73 %。由百分比求值：`=INV.NORM(prob;μ;σ)`（NORM.INV）。
+
+## Tema 7. 统计推断（Inferencia）
+
+| 置信区间 | 公式 | 用哪张表 | Excel |
+|:---|:---|:---|:---|
+| 均值，σ 已知 | x̄ ± z · σ/√n | z：1,645 · 1,96 · 2,575 | `=INTERVALO.CONFIANZA.NORM(α;σ;n)`（CONFIDENCE.NORM，求误差范围） |
+| 均值，σ 未知 | x̄ ± t · s/√n | t，自由度 n − 1 | `=INTERVALO.CONFIANZA.T(α;s;n)`（CONFIDENCE.T） |
+| 比例 | p̂ ± z · √(p̂(1 − p̂)/n) | z | `=INV.NORM.ESTAND(1-α/2)`（NORM.S.INV） |
+| 均值之差，σ 已知 | (x̄₁ − x̄₂) ± z · √(σ₁²/n₁ + σ₂²/n₂) | z | |
+| 均值之差，方差相等 | (x̄₁ − x̄₂) ± t · S_p · √(1/n₁ + 1/n₂) | t，自由度 n₁ + n₂ − 2 | `=INV.T(1-α/2;g.l.)`（T.INV） |
+
+- S_p² = ((n₁ − 1)s₁² + (n₂ − 1)s₂²) / (n₁ + n₂ − 2)。样本量：n 大于或等于 (z · σ / E)²，向上取整。
+- 修正标准差（除以 n − 1）：`=DESVEST.M`（STDEV.S）。修正方差：`=VAR.S`。
+- 检验：H₀ 带等号。**p 值小于或等于 α → 拒绝 H₀。** 第一类错误＝拒绝真的 H₀（概率 α）。第二类错误＝不拒绝假的 H₀。
+- 用置信区间（只限双侧）：H₀ 的值在区间外 → 拒绝。p 值：`=PRUEBA.T(r1;r2;colas;tipo)`（T.TEST）和 `=PRUEBA.F.N(r1;r2)`（F.TEST）。

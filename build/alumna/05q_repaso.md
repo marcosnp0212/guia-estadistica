@@ -258,6 +258,44 @@ Binomial con **n > 30** → N(n·p, √(n·p·q)). Poisson con **λ > 10** → N
 
 [Ver el Tema 6 completo](#tema-6.-variables-aleatorias)
 
+## Tema 7: lo imprescindible
+
+**Inferencia** = decir algo de la **población** con los datos de una **muestra**. Dos herramientas: el **intervalo de confianza** y el **contraste de hipótesis**.
+
+### Los intervalos de confianza
+
+Todos tienen la misma forma: **estimación ± (valor de la tabla) × (error típico)**.
+
+| Para... | Te dan... | Fórmula | Tabla |
+|:---|:---|:---|:---|
+| Una media | σ de la población | x̄ ± z · σ/√n | z |
+| Una media | solo la muestra (s) | x̄ ± t · s/√n | t con n − 1 g.l. |
+| Una proporción | "sí" y n | p̂ ± z · √(p̂(1 − p̂)/n) | z |
+| Diferencia de medias | σ₁ y σ₂ | (x̄₁ − x̄₂) ± z · √(σ₁²/n₁ + σ₂²/n₂) | z |
+| Diferencia de medias | s₁, s₂ y "varianzas iguales" | (x̄₁ − x̄₂) ± t · S_p · √(1/n₁ + 1/n₂) | t con n₁ + n₂ − 2 g.l. |
+
+- **El valor de la tabla:** se busca 1 − α/2. Para 90 %, 95 % y 99 %: **z = 1,645; 1,96 y 2,575**. Con la t, la fila es los grados de libertad.
+- **Más confianza → más ancho. Más datos → más estrecho.**
+- **Tamaño de muestra:** n mayor o igual que (z · σ / E)², y **siempre hacia arriba**.
+- **s** es la cuasidesviación típica (divide entre n − 1). En Excel, `DESVEST.M`.
+
+**Ejemplo.** σ = 3, n = 50, x̄ = 8,4, al 95 %: 8,4 ± 1,96 · 3/√50 = 8,4 ± 0,83 → **(7,57; 9,23)**.
+
+### Los contrastes de hipótesis
+
+- **H₀** lleva el igual ("no pasa nada"). **H₁** es lo que se quiere probar: "distinto" (bilateral), "mayor que" o "menor que" (unilateral).
+- **Si el p-valor es menor o igual que α, se rechaza H₀.** Si es mayor, no se rechaza. Si no dicen nada, α = 0,05.
+- **Error tipo I** = rechazar H₀ siendo verdad (condenar a un inocente). Su probabilidad máxima es α. **Error tipo II** = no rechazarla siendo falsa (absolver a un culpable).
+- **Con un intervalo** (solo bilateral): si el valor de H₀ (o el 0, al comparar dos medias) está **dentro**, no se rechaza; si está **fuera**, se rechaza.
+
+**Conclusión en tres frases:** comparo ("0,021 es menor que 0,05"), decido ("se rechaza H₀") y lo explico con las palabras del enunciado.
+
+::: {custom-style="Ojo"}
+**⚠️ Las trampas del Tema 7.** Los grados de libertad de una media son **n − 1**, no n. Para un 95 % se busca **0,975**, no 0,95. Si te dan **cuasivarianzas**, en $S_p^2$ no se elevan al cuadrado; si te dan **desviaciones**, sí. "No se rechaza H₀" **no** demuestra que H₀ sea verdad.
+:::
+
+[Ver el Tema 7 completo](#tema-7.-introducción-a-la-inferencia-estadística)
+
 ## Las 15 trampas del test
 
 Cada una es un error que se repite mucho. Están en forma de pregunta para que **te las preguntes tú**: lee la pregunta, contesta en voz alta o en un papel y después ábrela para ver si acertaste.

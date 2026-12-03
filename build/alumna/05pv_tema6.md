@@ -170,7 +170,7 @@ Media: μ = n · p. Varianza: σ² = n · p · q · (N − n)/(N − 1). El últ
 
 $$P(X=2)=\frac{\binom{8}{2}\binom{12}{3}}{\binom{20}{5}}=\frac{28\cdot 220}{15\,504}=\mathbf{0{,}397}$$
 
-**Comprobación.** Los números de arriba deben sumar los de abajo: 8 + 12 = 20 (población) y 2 + 3 = 5 (muestra).
+**Comprobación.** Los números de los combinatorios del numerador deben sumar los del denominador: 8 + 12 = 20 (población) y 2 + 3 = 5 (muestra).
 
 **Aproximación por la binomial.** Si la población **N es al menos 50 y al menos diez veces la muestra** (N ≥ 50 y N ≥ 10 · n), extraer un elemento apenas cambia la proporción y puede usarse Bi(n, p).
 
@@ -667,7 +667,7 @@ a) 10 puntos o más: z = (10 − 8,5)/1,25 = 1,2. Área a la derecha de 1,2 = 1 
 
 b) El 5 % más bajo está a la izquierda: z = −1,645. x = 8,5 − 1,645 · 1,25 = **6,44** puntos.
 
-c) Si el 70 % está en el centro, quedan 15 % a cada lado. El valor de arriba deja el 85 % a su izquierda: en la tabla, lo más cercano a 0,85 es 0,8508 → z = 1,04. Entonces 8,5 ± 1,04 · 1,25 = 8,5 ± 1,3 → entre **7,2 y 9,8** puntos.
+c) Si el 70 % está en el centro, quedan 15 % a cada lado. El valor superior deja el 85 % a su izquierda: en la tabla, lo más cercano a 0,85 es 0,8508 → z = 1,04. Entonces 8,5 ± 1,04 · 1,25 = 8,5 ± 1,3 → entre **7,2 y 9,8** puntos.
 
 **Resultado.** El 11,5 % saca 10 o más. Solo el 5 % saca menos de 6,44. El 70 % central está entre 7,2 y 9,8.
 

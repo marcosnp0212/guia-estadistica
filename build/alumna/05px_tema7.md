@@ -494,7 +494,7 @@ Una denuncia dice que las botellas de 1 litro de una marca no tienen un litro. S
 
 El intervalo **contiene el 1000**: con 25 botellas no se puede afirmar que la media sea menor que un litro.
 
-**b)** El denunciante tendría razón si **todo** el intervalo quedara por debajo de 1000, es decir, si el límite de arriba fuera menor que 1000. Con media 995, esto ocurre cuando el margen es menor que 5:
+**b)** El denunciante tendría razón si **todo** el intervalo quedara por debajo de 1000, es decir, si el límite superior fuera menor que 1000. Con media 995, esto ocurre cuando el margen es menor que 5:
 
 $$2{,}575\cdot\frac{19}{\sqrt{n}} < 5 \;\Rightarrow\; \sqrt{n} > \frac{2{,}575\cdot 19}{5}=9{,}785 \;\Rightarrow\; n > 95{,}75$$
 

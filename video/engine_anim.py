@@ -119,6 +119,9 @@ def build_anim(tema, scenes, name=None, render=True):
                     new = range(0, k) if enter else range(prev[1], k)
                     cls, inner = body_anim(tema, scenes[sc], k, sub, (fr['t'] + fr['dur']) / total, new, enter, subnew, prev[1])
                 pg.evaluate(FIT_JS, [cls.replace(' anim', '').replace(' enter', ''), inner.replace(' new', ' ')])
+                if enter and '<img' in inner:  # recalcular el zoom con las imágenes ya cargadas
+                    pg.evaluate('()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})))')
+                    pg.evaluate(FIT_JS, [cls.replace(' anim', '').replace(' enter', ''), inner.replace(' new', ' ')])
                 pg.evaluate('([c,h])=>{const z=document.querySelector("main .inner").style.zoom;document.body.className=c;document.body.innerHTML=h;const i=document.querySelector("main .inner");if(i)i.style.zoom=z;}', [cls, inner])
                 if enter: pg.evaluate('()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})))')
                 end = min(pg.evaluate(PREP_JS), MAXT)

@@ -1,0 +1,302 @@
+[
+ {
+  "id": "f4db143c46852",
+  "texto": "Tema 6: las variables aleatorias. Ahora no hablamos de sucesos, sino de números que dependen del azar: cuántos candidatos aprueban, cuántas reclamaciones llegan en un mes, cuántos minutos tarda una solicitud. La buena noticia: casi todos los ejercicios encajan en unos pocos modelos. El trabajo es reconocer el modelo y meter los números.",
+  "subtitulo": "Tema 6: las variables aleatorias. Ahora no hablamos de sucesos, sino de números que dependen del azar: cuántos candidatos aprueban, cuántas reclamaciones llegan en un mes, cuántos minutos tarda una solicitud. La buena noticia: casi todos los ejercicios encajan en unos pocos modelos. El trabajo es reconocer el modelo y meter los números."
+ },
+ {
+  "id": "fe5eab7cc7e4a",
+  "texto": "Este es el recorrido. La parte más importante es la del medio: los cuatro modelos discretos, cómo distinguirlos, y la normal con su tabla.",
+  "subtitulo": "Este es el recorrido. La parte más importante es la del medio: los cuatro modelos discretos, cómo distinguirlos, y la normal con su tabla."
+ },
+ {
+  "id": "f3440a5e67fe8",
+  "texto": "Apartado 6.1. Una variable aleatoria es un número que depende del azar. Se escribe con una letra mayúscula.",
+  "subtitulo": "Apartado 6.1. Una variable aleatoria es un número que depende del azar. Se escribe con una letra mayúscula."
+ },
+ {
+  "id": "fc3106b3312ac",
+  "texto": "La pregunta que lo decide todo: ¿se cuenta o se mide? Si se cuenta, como las reclamaciones de un mes, es discreta. Si se mide, como el tiempo, es continua.",
+  "subtitulo": "La pregunta que lo decide todo: ¿se cuenta o se mide? Si se cuenta, como las reclamaciones de un mes, es discreta. Si se mide, como el tiempo, es continua."
+ },
+ {
+  "id": "f55d4faca30dc",
+  "texto": "Y antes de calcular nada, hay que pasar las palabras a símbolos sin equivocarse. Al menos 2, o 2 o más, es mayor o igual que 2: el 2 entra. Más de 2 es mayor que 2: el 2 no entra, empieza en el 3. Como mucho 2 es menor o igual que 2: 0, 1 o 2. Y menos de 2 es menor que 2: 0 o 1.",
+  "subtitulo": "Y antes de calcular nada, hay que pasar las palabras a símbolos sin equivocarse. Al menos 2, o 2 o más, es mayor o igual que 2: el 2 entra. Más de 2 es mayor que 2: el 2 no entra, empieza en el 3. Como mucho 2 es menor o igual que 2: 0, 1 o 2. Y menos de 2 es menor que 2: 0 o 1."
+ },
+ {
+  "id": "f7b9648286d58",
+  "texto": "El truco para leer los símbolos: si llevan la rayita debajo, el número entra. Sin rayita, se queda fuera.",
+  "subtitulo": "El truco para leer los símbolos: si llevan la rayita debajo, el número entra. Sin rayita, se queda fuera."
+ },
+ {
+  "id": "faae4b338a5d8",
+  "texto": "Apartado 6.2. Una variable discreta se describe con una tabla: cada valor y su probabilidad. El ejemplo de clase: candidatos que aprueban un proceso, de 0 a 3. Las probabilidades suman 1. Debajo, añade dos filas: x por p, y x al cuadrado por p.",
+  "subtitulo": "Apartado 6.2. Una variable discreta se describe con una tabla: cada valor y su probabilidad. El ejemplo de clase: candidatos que aprueban un proceso, de 0 a 3. Las probabilidades suman 1. Debajo, añade dos filas: x por p, y x al cuadrado por p."
+ },
+ {
+  "id": "f85516b89732b",
+  "texto": "Que aprueben al menos dos: el 2 o el 3. 0,3 más 0,1: 0,4.",
+  "subtitulo": "Que aprueben al menos dos: el 2 o el 3. 0,3 más 0,1: 0,4."
+ },
+ {
+  "id": "f57616f78e681",
+  "texto": "La media es la suma de la fila x por p: 1,3 candidatos. Es la misma media ponderada del Tema 1, con probabilidades en vez de frecuencias.",
+  "subtitulo": "La media es la suma de la fila x por p: 1,3 candidatos. Es la misma media ponderada del Tema 1, con probabilidades en vez de frecuencias."
+ },
+ {
+  "id": "f500759166f1f",
+  "texto": "Y la varianza: la suma de la fila de los cuadrados, 2,5, menos la media al cuadrado, 1,69. Da 0,81. La desviación típica es la raíz: 0,9.",
+  "subtitulo": "Y la varianza: la suma de la fila de los cuadrados, 2,5, menos la media al cuadrado, 1,69. Da 0,81. La desviación típica es la raíz: 0,9."
+ },
+ {
+  "id": "f4b5cdd1d99c6",
+  "texto": "En Excel, la media sale con SUMAPRODUCTO de los valores y las probabilidades.",
+  "subtitulo": "En Excel, la media sale con SUMAPRODUCTO de los valores y las probabilidades."
+ },
+ {
+  "id": "f0804da678a79",
+  "texto": "Apartado 6.3: las variables continuas. Aquí no hay tabla, hay una curva. Y la regla es una sola: la probabilidad es el área bajo la curva. El área total es 1.",
+  "subtitulo": "Apartado 6.3: las variables continuas. Aquí no hay tabla, hay una curva. Y la regla es una sola: la probabilidad es el área bajo la curva. El área total es 1."
+ },
+ {
+  "id": "fc05abcf92080",
+  "texto": "Lo ves con la uniforme. Si el retraso del profesor puede ser cualquier valor entre 0 y 5 minutos, todos igual de probables, la curva es un rectángulo de altura un quinto, 0,2.",
+  "subtitulo": "Lo ves con la uniforme. Si el retraso del profesor puede ser cualquier valor entre 0 y 5 minutos, todos igual de probables, la curva es un rectángulo de altura un quinto, 0,2."
+ },
+ {
+  "id": "f302a5ba91a6c",
+  "texto": "Probabilidad de que el retraso esté entre 0 y 2 minutos: base por altura, 2 por 0,2, 0,4. O, más rápido: el trozo que te piden entre el total, 2 entre 5.",
+  "subtitulo": "Probabilidad de que el retraso esté entre 0 y 2 minutos: base por altura, 2 por 0,2, 0,4. O, más rápido: el trozo que te piden entre el total, 2 entre 5."
+ },
+ {
+  "id": "f3ece8d04b2f2",
+  "texto": "Y un detalle: en una continua, un punto no tiene área, así que la probabilidad de un valor exacto es 0. Por eso aquí da igual que el símbolo lleve rayita o no.",
+  "subtitulo": "Y un detalle: en una continua, un punto no tiene área, así que la probabilidad de un valor exacto es 0. Por eso aquí da igual que el símbolo lleve rayita o no."
+ },
+ {
+  "id": "f8b5a70ef0cb0",
+  "texto": "Apartado 6.4: dos herramientas para contar. El factorial, n con exclamación, es multiplicar desde n hasta 1. 4 factorial es 24, y cuenta de cuántas formas se pueden ordenar 4 cosas.",
+  "subtitulo": "Apartado 6.4: dos herramientas para contar. El factorial, n con exclamación, es multiplicar desde n hasta 1. 4 factorial es 24, y cuenta de cuántas formas se pueden ordenar 4 cosas."
+ },
+ {
+  "id": "fa92b6c375582",
+  "texto": "Y el número combinatorio, n sobre k: cuántos grupos de k se pueden hacer con n personas, sin importar el orden.",
+  "subtitulo": "Y el número combinatorio, n sobre k: cuántos grupos de k se pueden hacer con n personas, sin importar el orden."
+ },
+ {
+  "id": "fff9e7bb97ea4",
+  "texto": "Grupos de 4 con 10 personas: arriba, 10 por 9 por 8 por 7; abajo, 4 factorial. 5040 entre 24: 210 grupos.",
+  "subtitulo": "Grupos de 4 con 10 personas: arriba, 10 por 9 por 8 por 7; abajo, 4 factorial. 5040 entre 24: 210 grupos."
+ },
+ {
+  "id": "fac67358c4e67",
+  "texto": "En la calculadora científica es la tecla nCr: 10, nCr, 4. Y en Excel, COMBINAT.",
+  "subtitulo": "En la calculadora científica es la tecla nCr: 10, nCr, 4. Y en Excel, COMBINAT."
+ },
+ {
+  "id": "ff57013a8a7c4",
+  "texto": "Apartado 6.5: la binomial. Hay n pruebas independientes, cada una con la misma probabilidad de éxito, p. Y X cuenta cuántos éxitos hay.",
+  "subtitulo": "Apartado 6.5: la binomial. Hay n pruebas independientes, cada una con la misma probabilidad de éxito, p. Y X cuenta cuántos éxitos hay."
+ },
+ {
+  "id": "f0403505b4a04",
+  "texto": "La fórmula tiene tres trozos: el combinatorio, que cuenta en qué pruebas caen los éxitos; p elevado a x, los éxitos; y 1 menos p elevado a n menos x, los fracasos.",
+  "subtitulo": "La fórmula tiene tres trozos: el combinatorio, que cuenta en qué pruebas caen los éxitos; p elevado a x, los éxitos; y 1 menos p elevado a n menos x, los fracasos."
+ },
+ {
+  "id": "f00ec3cf77414",
+  "texto": "La media es n por p, y la varianza, n por p por 1 menos p.",
+  "subtitulo": "La media es n por p, y la varianza, n por p por 1 menos p."
+ },
+ {
+  "id": "f928281441cdc",
+  "texto": "Ejemplo de clase: 10 trabajadores se presentan a una promoción y cada uno la supera con 0,7. De media la superan 7. Que la superen al menos 8 es el 8, el 9 o el 10: sumando las tres, 0,383.",
+  "subtitulo": "Ejemplo de clase: 10 trabajadores se presentan a una promoción y cada uno la supera con 0,7. De media la superan 7. Que la superen al menos 8 es el 8, el 9 o el 10: sumando las tres, 0,383."
+ },
+ {
+  "id": "fb423f512267d",
+  "texto": "El truco más útil: al menos uno es 1 menos ninguno. Y ninguno en una binomial es muy fácil: todos fracasan, 1 menos p elevado a n.",
+  "subtitulo": "El truco más útil: al menos uno es 1 menos ninguno. Y ninguno en una binomial es muy fácil: todos fracasan, 1 menos p elevado a n."
+ },
+ {
+  "id": "fb83aa3af57dd",
+  "texto": "En Excel, DISTR.BINOM.N. Con FALSO da la probabilidad de un valor exacto; con VERDADERO, la acumulada.",
+  "subtitulo": "En Excel, DISTR.BINOM.N. Con FALSO da la probabilidad de un valor exacto; con VERDADERO, la acumulada."
+ },
+ {
+  "id": "f469066c1e924",
+  "texto": "Apartado 6.6: la hipergeométrica. Se usa cuando se eligen n personas sin devolverlas, de un grupo pequeño. Te dan el total, N, y cuántos tienen la característica, D.",
+  "subtitulo": "Apartado 6.6: la hipergeométrica. Se usa cuando se eligen n personas sin devolverlas, de un grupo pequeño. Te dan el total, N, y cuántos tienen la característica, D."
+ },
+ {
+  "id": "f0449c5204d1e",
+  "texto": "Arriba, de cuántas formas eliges x de los D buenos y el resto de los otros. Abajo, de cuántas formas eliges n de todos. Es casos favorables entre casos posibles.",
+  "subtitulo": "Arriba, de cuántas formas eliges x de los D buenos y el resto de los otros. Abajo, de cuántas formas eliges n de todos. Es casos favorables entre casos posibles."
+ },
+ {
+  "id": "ff15b520a59a5",
+  "texto": "Ejemplo de clase: una bolsa con 8 bolas rojas y 12 negras, y sacamos 5 sin devolver. Exactamente 2 rojas: 28 por 220, entre 15 504. Da 0,397.",
+  "subtitulo": "Ejemplo de clase: una bolsa con 8 bolas rojas y 12 negras, y sacamos 5 sin devolver. Exactamente 2 rojas: 28 por 220, entre 15 504. Da 0,397."
+ },
+ {
+  "id": "f8ba3d20309c3",
+  "texto": "Un truco para no equivocarte: los números de arriba tienen que sumar los de abajo. 8 más 12 es 20, y 2 más 3 es 5.",
+  "subtitulo": "Un truco para no equivocarte: los números de arriba tienen que sumar los de abajo. 8 más 12 es 20, y 2 más 3 es 5."
+ },
+ {
+  "id": "f0530ad62f0fb",
+  "texto": "Y si la población es grande comparada con la muestra, sacar a una persona casi no cambia nada, y se puede usar la binomial, que es más fácil.",
+  "subtitulo": "Y si la población es grande comparada con la muestra, sacar a una persona casi no cambia nada, y se puede usar la binomial, que es más fácil."
+ },
+ {
+  "id": "faef1e964e418",
+  "texto": "Apartado 6.7: la geométrica. Cuenta cuántos fracasos hay antes del primer éxito.",
+  "subtitulo": "Apartado 6.7: la geométrica. Cuenta cuántos fracasos hay antes del primer éxito."
+ },
+ {
+  "id": "f46c9ded6d9ef",
+  "texto": "La fórmula se entiende sola: x fracasos seguidos, y luego un éxito.",
+  "subtitulo": "La fórmula se entiende sola: x fracasos seguidos, y luego un éxito."
+ },
+ {
+  "id": "f7efc3c7db6f8",
+  "texto": "El ejemplo del carné de conducir, con probabilidad de aprobar 0,4. Aprobar a la primera, 0,4. A la segunda, un suspenso y un aprobado: 0,24. A la tercera, dos suspensos y un aprobado: 0,144.",
+  "subtitulo": "El ejemplo del carné de conducir, con probabilidad de aprobar 0,4. Aprobar a la primera, 0,4. A la segunda, un suspenso y un aprobado: 0,24. A la tercera, dos suspensos y un aprobado: 0,144."
+ },
+ {
+  "id": "fed055ae1def1",
+  "texto": "El error más típico: los fracasos son los intentos menos uno. Aprobar en el cuarto intento son tres suspensos y luego el aprobado.",
+  "subtitulo": "El error más típico: los fracasos son los intentos menos uno. Aprobar en el cuarto intento son tres suspensos y luego el aprobado."
+ },
+ {
+  "id": "f477c3543a82f",
+  "texto": "Y necesitar más de k intentos es suspender los k primeros: 1 menos p, elevado a k.",
+  "subtitulo": "Y necesitar más de k intentos es suspender los k primeros: 1 menos p, elevado a k."
+ },
+ {
+  "id": "f71d6dc02204a",
+  "texto": "Apartado 6.8: la Poisson. Cuenta cuántas veces pasa algo en un intervalo: pedidos por minuto, accidentes por semana. Solo necesita un número, lambda, la media en ese intervalo.",
+  "subtitulo": "Apartado 6.8: la Poisson. Cuenta cuántas veces pasa algo en un intervalo: pedidos por minuto, accidentes por semana. Solo necesita un número, lambda, la media en ese intervalo."
+ },
+ {
+  "id": "fd6547760872d",
+  "texto": "La fórmula usa el número e, que en la calculadora es la tecla e elevado a x. Y una curiosidad: en la Poisson la media y la varianza son iguales, las dos valen lambda.",
+  "subtitulo": "La fórmula usa el número e, que en la calculadora es la tecla e elevado a x. Y una curiosidad: en la Poisson la media y la varianza son iguales, las dos valen lambda."
+ },
+ {
+  "id": "fb2589e7094e7",
+  "texto": "Ejemplo de clase: 3 pedidos por minuto de media. Ningún pedido: e elevado a menos 3, 0,0498. Exactamente 2: e elevado a menos 3, por 9, entre 2: 0,2240.",
+  "subtitulo": "Ejemplo de clase: 3 pedidos por minuto de media. Ningún pedido: e elevado a menos 3, 0,0498. Exactamente 2: e elevado a menos 3, por 9, entre 2: 0,2240."
+ },
+ {
+  "id": "f9a77fe0a2895",
+  "texto": "Y cuidado: lambda es la media en el intervalo que te preguntan. Si son 3 por minuto y preguntan por 3 minutos, lambda es 9.",
+  "subtitulo": "Y cuidado: lambda es la media en el intervalo que te preguntan. Si son 3 por minuto y preguntan por 3 minutos, lambda es 9."
+ },
+ {
+  "id": "f9d9563906eb3",
+  "texto": "En Excel, POISSON.DIST.",
+  "subtitulo": "En Excel, POISSON.DIST."
+ },
+ {
+  "id": "ffcab9f4e48c6",
+  "texto": "Apartado 6.9, el más importante para el examen: qué modelo es. Si te dan una tabla, es una discreta con tabla. Si hay un número fijo de pruebas con la misma probabilidad, binomial. Si eliges de un grupo pequeño sin devolver, y te dicen cuántos hay de cada, hipergeométrica. Si preguntan en qué intento, geométrica. Si te dan una media por unidad de tiempo, Poisson. Y si es algo que se mide, con media y desviación típica, la normal. Practica reconocerlo sin calcular nada.",
+  "subtitulo": "Apartado 6.9, el más importante para el examen: qué modelo es. Si te dan una tabla, es una discreta con tabla. Si hay un número fijo de pruebas con la misma probabilidad, binomial. Si eliges de un grupo pequeño sin devolver, y te dicen cuántos hay de cada, hipergeométrica. Si preguntan en qué intento, geométrica. Si te dan una media por unidad de tiempo, Poisson. Y si es algo que se mide, con media y desviación típica, la normal. Practica reconocerlo sin calcular nada."
+ },
+ {
+  "id": "fe93d574f9ead",
+  "texto": "Apartado 6.10: la normal, la campana de Gauss. Es simétrica: la mayoría de los valores están cerca de la media, y cuanto más te alejas, menos hay.",
+  "subtitulo": "Apartado 6.10: la normal, la campana de Gauss. Es simétrica: la mayoría de los valores están cerca de la media, y cuanto más te alejas, menos hay."
+ },
+ {
+  "id": "f2bb9f6a9a613",
+  "texto": "Se escribe N de mu y sigma. Mu, la media, dice dónde está el centro. Sigma, la desviación típica, dice lo ancha que es: más sigma, campana más baja y más ancha.",
+  "subtitulo": "Se escribe N de mu y sigma. Mu, la media, dice dónde está el centro. Sigma, la desviación típica, dice lo ancha que es: más sigma, campana más baja y más ancha."
+ },
+ {
+  "id": "f331ed8006457",
+  "texto": "Hay infinitas normales, pero solo una tabla, la de la normal estándar, con media 0 y desviación 1. Para usarla se tipifica: al valor se le resta la media y se divide entre la desviación típica.",
+  "subtitulo": "Hay infinitas normales, pero solo una tabla, la de la normal estándar, con media 0 y desviación 1. Para usarla se tipifica: al valor se le resta la media y se divide entre la desviación típica."
+ },
+ {
+  "id": "f542db5b2c4a1",
+  "texto": "Z dice a cuántas desviaciones típicas está el valor de la media. Z igual a 1 es una desviación por encima.",
+  "subtitulo": "Z dice a cuántas desviaciones típicas está el valor de la media. Z igual a 1 es una desviación por encima."
+ },
+ {
+  "id": "fbfb642895dab",
+  "texto": "Apartado 6.11: la tabla. Da siempre lo mismo: el área a la izquierda de z. La fila es el número con un decimal, y la columna, el segundo decimal.",
+  "subtitulo": "Apartado 6.11: la tabla. Da siempre lo mismo: el área a la izquierda de z. La fila es el número con un decimal, y la columna, el segundo decimal."
+ },
+ {
+  "id": "fb902dfba8d3b",
+  "texto": "A la derecha de 1,5: 1 menos la tabla, 1 menos 0,9332, 0,0668. Y la tabla no tiene negativos, pero la campana es simétrica: la cola de menos 1,6 es igual que la de más 1,6.",
+  "subtitulo": "A la derecha de 1,5: 1 menos la tabla, 1 menos 0,9332, 0,0668. Y la tabla no tiene negativos, pero la campana es simétrica: la cola de menos 1,6 es igual que la de más 1,6."
+ },
+ {
+  "id": "f5a8823f5b194",
+  "texto": "Así salen todos los casos. A la izquierda, directo. A la derecha, 1 menos la tabla. Un z negativo, dándole la vuelta. Y entre dos valores, la tabla del grande menos la del pequeño.",
+  "subtitulo": "Así salen todos los casos. A la izquierda, directo. A la derecha, 1 menos la tabla. Un z negativo, dándole la vuelta. Y entre dos valores, la tabla del grande menos la del pequeño."
+ },
+ {
+  "id": "fd9e0cc151c25",
+  "texto": "El mejor consejo: dibuja siempre la campana y sombrea lo que te piden. Si sombreas a la derecha, sabes que toca 1 menos.",
+  "subtitulo": "El mejor consejo: dibuja siempre la campana y sombrea lo que te piden. Si sombreas a la derecha, sabes que toca 1 menos."
+ },
+ {
+  "id": "f225514bd0b78",
+  "texto": "A veces te dan el porcentaje y piden el valor. Se busca la probabilidad dentro de la tabla y se lee el z. Tres que conviene saberse: 1,28 para el 90 por ciento, 1,645 para el 95, y 2,33 para el 99.",
+  "subtitulo": "A veces te dan el porcentaje y piden el valor. Se busca la probabilidad dentro de la tabla y se lee el z. Tres que conviene saberse: 1,28 para el 90 por ciento, 1,645 para el 95, y 2,33 para el 99."
+ },
+ {
+  "id": "f3ad47541ae23",
+  "texto": "Y después se destipifica: el valor es la media más z por la desviación típica.",
+  "subtitulo": "Y después se destipifica: el valor es la media más z por la desviación típica."
+ },
+ {
+  "id": "f658a1a3efeeb",
+  "texto": "Un ejemplo del boletín: el tiempo de una solicitud es normal con media 20 y desviación 5. ¿A partir de qué tiempo está el 5 por ciento que más tarda?",
+  "subtitulo": "Un ejemplo del boletín: el tiempo de una solicitud es normal con media 20 y desviación 5. ¿A partir de qué tiempo está el 5 por ciento que más tarda?"
+ },
+ {
+  "id": "f0a4ac6a84185",
+  "texto": "Si arriba queda el 5 por ciento, a la izquierda queda el 95: z igual a 1,645.",
+  "subtitulo": "Si arriba queda el 5 por ciento, a la izquierda queda el 95: z igual a 1,645."
+ },
+ {
+  "id": "fc3b64f0f94fb",
+  "texto": "Y destipificando: 20 más 1,645 por 5, 28,2 minutos.",
+  "subtitulo": "Y destipificando: 20 más 1,645 por 5, 28,2 minutos."
+ },
+ {
+  "id": "fc2f4f2c16a51",
+  "texto": "Una regla para cualquier normal: entre la media menos dos desviaciones y la media más dos está el 95,45 por ciento de los datos. Con tres desviaciones, el 99,73.",
+  "subtitulo": "Una regla para cualquier normal: entre la media menos dos desviaciones y la media más dos está el 95,45 por ciento de los datos. Con tres desviaciones, el 99,73."
+ },
+ {
+  "id": "f95d755481714",
+  "texto": "Apartado 6.13. Cuando los números son grandes, la binomial y la Poisson se parecen a la normal y se pueden aproximar por ella. La binomial, si n es mayor que 30. La Poisson, si lambda es mayor que 10. La normal se construye con la media y la desviación típica del modelo original.",
+  "subtitulo": "Apartado 6.13. Cuando los números son grandes, la binomial y la Poisson se parecen a la normal y se pueden aproximar por ella. La binomial, si n es mayor que 30. La Poisson, si lambda es mayor que 10. La normal se construye con la media y la desviación típica del modelo original."
+ },
+ {
+  "id": "fc94f14ecf51a",
+  "texto": "Ejemplo de clase: una binomial de 50 y 0,6. Media 30. Desviación típica, raíz de 50 por 0,6 por 0,4, raíz de 12: 3,46.",
+  "subtitulo": "Ejemplo de clase: una binomial de 50 y 0,6. Media 30. Desviación típica, raíz de 50 por 0,6 por 0,4, raíz de 12: 3,46."
+ },
+ {
+  "id": "f617d7eca5cf3",
+  "texto": "Probabilidad de más de 40: tipificamos con esa media y esa desviación. 40 menos 30, entre 3,46: 2,89. Y 1 menos la tabla: 0,002.",
+  "subtitulo": "Probabilidad de más de 40: tipificamos con esa media y esa desviación. 40 menos 30, entre 3,46: 2,89. Y 1 menos la tabla: 0,002."
+ },
+ {
+  "id": "f68be2fb816df",
+  "texto": "Todo esto se apoya en el teorema central del límite: si tomas muestras grandes, la media de la muestra se comporta casi como una normal. Por eso la normal aparece en todas partes.",
+  "subtitulo": "Todo esto se apoya en el teorema central del límite: si tomas muestras grandes, la media de la muestra se comporta casi como una normal. Por eso la normal aparece en todas partes."
+ },
+ {
+  "id": "f0377faf36ee3",
+  "texto": "Y hasta aquí el Tema 6. En la guía tienes el boletín con los 25 ejercicios resueltos y las prácticas 12, 13 y 14. Primer paso de cada ejercicio: qué cuenta X y qué modelo sigue.",
+  "subtitulo": "Y hasta aquí el Tema 6. En la guía tienes el boletín con los 25 ejercicios resueltos y las prácticas 12, 13 y 14. Primer paso de cada ejercicio: qué cuenta X y qué modelo sigue."
+ }
+]

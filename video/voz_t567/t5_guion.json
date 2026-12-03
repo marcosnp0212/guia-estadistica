@@ -1,0 +1,237 @@
+[
+ {
+  "id": "f86b2c12c99fa",
+  "texto": "Tema 5: la probabilidad. Hasta ahora describíamos datos que ya teníamos. Ahora medimos cómo de posible es que pase algo: que un empleado elegido al azar tenga una formación, o que un candidato pase la entrevista. Casi todo el tema son sumas, restas, multiplicaciones y divisiones. Lo difícil es traducir el enunciado.",
+  "subtitulo": "Tema 5: la probabilidad. Hasta ahora describíamos datos que ya teníamos. Ahora medimos cómo de posible es que pase algo: que un empleado elegido al azar tenga una formación, o que un candidato pase la entrevista. Casi todo el tema son sumas, restas, multiplicaciones y divisiones. Lo difícil es traducir el enunciado."
+ },
+ {
+  "id": "f4a4c9bbd172e",
+  "texto": "Estos son los ocho apartados. Los cuatro primeros son la base. Los cuatro últimos son los que más salen en los ejercicios.",
+  "subtitulo": "Estos son los ocho apartados. Los cuatro primeros son la base. Los cuatro últimos son los que más salen en los ejercicios."
+ },
+ {
+  "id": "f278d12259e28",
+  "texto": "Apartado 5.1. Un experimento aleatorio es algo cuyo resultado no sabemos antes de hacerlo: lanzar un dado, o elegir a un empleado al azar.",
+  "subtitulo": "Apartado 5.1. Un experimento aleatorio es algo cuyo resultado no sabemos antes de hacerlo: lanzar un dado, o elegir a un empleado al azar."
+ },
+ {
+  "id": "fe1bf0b30491a",
+  "texto": "El espacio muestral, la letra omega, es la lista de todos los resultados posibles. Con un dado, del 1 al 6.",
+  "subtitulo": "El espacio muestral, la letra omega, es la lista de todos los resultados posibles. Con un dado, del 1 al 6."
+ },
+ {
+  "id": "f263ab37c7328",
+  "texto": "Y un suceso es cualquier grupo de resultados que nos interese. Se nombra con una letra mayúscula. Por ejemplo, A, salir par: el 2, el 4 y el 6.",
+  "subtitulo": "Y un suceso es cualquier grupo de resultados que nos interese. Se nombra con una letra mayúscula. Por ejemplo, A, salir par: el 2, el 4 y el 6."
+ },
+ {
+  "id": "f2bb998c899e3",
+  "texto": "Tres sucesos con nombre propio: el elemental, que es un solo resultado; el seguro, que pasa siempre; y el imposible, que no pasa nunca, como sacar un 7.",
+  "subtitulo": "Tres sucesos con nombre propio: el elemental, que es un solo resultado; el seguro, que pasa siempre; y el imposible, que no pasa nunca, como sacar un 7."
+ },
+ {
+  "id": "f9ddfadd5788a",
+  "texto": "El mejor consejo del tema: antes de calcular nada, escribe cada suceso con su letra y en palabras. La mitad de los fallos vienen de no tener claro qué es cada letra.",
+  "subtitulo": "El mejor consejo del tema: antes de calcular nada, escribe cada suceso con su letra y en palabras. La mitad de los fallos vienen de no tener claro qué es cada letra."
+ },
+ {
+  "id": "f4e3a2e874ea4",
+  "texto": "Apartado 5.2: las operaciones. La unión es A o B, o los dos. La intersección, A y B a la vez. El complementario, no A. Y la diferencia, A pero no B. Con el dado, salir par o múltiplo de 3 es el 2, el 3, el 4 y el 6. Par y múltiplo de 3 a la vez, solo el 6.",
+  "subtitulo": "Apartado 5.2: las operaciones. La unión es A o B, o los dos. La intersección, A y B a la vez. El complementario, no A. Y la diferencia, A pero no B. Con el dado, salir par o múltiplo de 3 es el 2, el 3, el 4 y el 6. Par y múltiplo de 3 a la vez, solo el 6."
+ },
+ {
+  "id": "ffb47e9453477",
+  "texto": "Para traducir el enunciado: o, alguno, al menos uno, es unión. Y, a la vez, los dos, es intersección. No y ninguno, complementario.",
+  "subtitulo": "Para traducir el enunciado: o, alguno, al menos uno, es unión. Y, a la vez, los dos, es intersección. No y ninguno, complementario."
+ },
+ {
+  "id": "f181a761eac94",
+  "texto": "El diagrama de Venn es un rectángulo con un círculo por cada suceso. La unión es todo lo que está dentro de algún círculo. La intersección, solo la parte común.",
+  "subtitulo": "El diagrama de Venn es un rectángulo con un círculo por cada suceso. La unión es todo lo que está dentro de algún círculo. La intersección, solo la parte común."
+ },
+ {
+  "id": "f227ccfa71458",
+  "texto": "Y una ley que se usa muchísimo, la de De Morgan: que no pase ninguno es justo lo contrario de que pase alguno. Así que la probabilidad de ninguno es 1 menos la de alguno.",
+  "subtitulo": "Y una ley que se usa muchísimo, la de De Morgan: que no pase ninguno es justo lo contrario de que pase alguno. Así que la probabilidad de ninguno es 1 menos la de alguno."
+ },
+ {
+  "id": "f3a312b9ea972",
+  "texto": "Apartado 5.3. La regla de Laplace: si todos los resultados son igual de posibles, la probabilidad es casos favorables entre casos posibles. Salir impar con un dado: 3 de 6, 0,5.",
+  "subtitulo": "Apartado 5.3. La regla de Laplace: si todos los resultados son igual de posibles, la probabilidad es casos favorables entre casos posibles. Salir impar con un dado: 3 de 6, 0,5."
+ },
+ {
+  "id": "f0fd2e88e6516",
+  "texto": "Una probabilidad siempre está entre 0 y 1. 0 es imposible y 1 es seguro.",
+  "subtitulo": "Una probabilidad siempre está entre 0 y 1. 0 es imposible y 1 es seguro."
+ },
+ {
+  "id": "f621a52016002",
+  "texto": "La regla del complementario: la probabilidad de que no pase A es 1 menos la de A.",
+  "subtitulo": "La regla del complementario: la probabilidad de que no pase A es 1 menos la de A."
+ },
+ {
+  "id": "fe2e04676d3fa",
+  "texto": "Y la regla de la adición: la probabilidad de A o B es la de A, más la de B, menos la de los dos a la vez.",
+  "subtitulo": "Y la regla de la adición: la probabilidad de A o B es la de A, más la de B, menos la de los dos a la vez."
+ },
+ {
+  "id": "fae69354b365d",
+  "texto": "Se resta la intersección porque, al sumar los dos círculos, los del centro se han contado dos veces. Si los sucesos son incompatibles, es decir, no pueden pasar a la vez, no hay nada que restar.",
+  "subtitulo": "Se resta la intersección porque, al sumar los dos círculos, los del centro se han contado dos veces. Si los sucesos son incompatibles, es decir, no pueden pasar a la vez, no hay nada que restar."
+ },
+ {
+  "id": "f7c101a5860d8",
+  "texto": "El ejemplo de clase: 20 empleados. 8 tienen formación en liderazgo, 6 en negociación colectiva y 3 tienen las dos.",
+  "subtitulo": "El ejemplo de clase: 20 empleados. 8 tienen formación en liderazgo, 6 en negociación colectiva y 3 tienen las dos."
+ },
+ {
+  "id": "fffee15c00b08",
+  "texto": "Rellena el Venn con personas, y siempre empezando por el centro: 3 tienen las dos. Solo liderazgo, 8 menos 3, 5. Solo negociación, 6 menos 3, 3. Y fuera de los círculos, 20 menos 5, menos 3, menos 3: 9 personas sin ninguna formación.",
+  "subtitulo": "Rellena el Venn con personas, y siempre empezando por el centro: 3 tienen las dos. Solo liderazgo, 8 menos 3, 5. Solo negociación, 6 menos 3, 3. Y fuera de los círculos, 20 menos 5, menos 3, menos 3: 9 personas sin ninguna formación."
+ },
+ {
+  "id": "fd19c2ae1f3c0",
+  "texto": "Ahora todo es contar. Alguna formación: 8 más 6 menos 3, 11 de 20, 0,55. Ninguna: 1 menos 0,55, 0,45. O directamente, los 9 de fuera entre 20.",
+  "subtitulo": "Ahora todo es contar. Alguna formación: 8 más 6 menos 3, 11 de 20, 0,55. Ninguna: 1 menos 0,55, 0,45. O directamente, los 9 de fuera entre 20."
+ },
+ {
+  "id": "fffa189b60e91",
+  "texto": "En Excel se cuenta con CONTAR.SI para una condición, y CONTAR.SI.CONJUNTO para varias a la vez, que es la intersección. Se divide entre CONTARA, el total.",
+  "subtitulo": "En Excel se cuenta con CONTAR.SI para una condición, y CONTAR.SI.CONJUNTO para varias a la vez, que es la intersección. Se divide entre CONTARA, el total."
+ },
+ {
+  "id": "fe17c435f4d96",
+  "texto": "Apartado 5.4: la probabilidad condicionada. La probabilidad de A sabiendo que ya ha pasado B: la de los dos a la vez, entre la de B.",
+  "subtitulo": "Apartado 5.4: la probabilidad condicionada. La probabilidad de A sabiendo que ya ha pasado B: la de los dos a la vez, entre la de B."
+ },
+ {
+  "id": "fe2fe23021e2d",
+  "texto": "La barra vertical se lee sabiendo. Y la idea es la misma que en el Tema 2: hacer zoom en un grupo. Si sé que ha pasado B, solo miro a los de B.",
+  "subtitulo": "La barra vertical se lee sabiendo. Y la idea es la misma que en el Tema 2: hacer zoom en un grupo. Si sé que ha pasado B, solo miro a los de B."
+ },
+ {
+  "id": "f35b3514e2f36",
+  "texto": "Con los 20 empleados: de los 6 que tienen negociación, 3 tienen también liderazgo. 3 de 6: 0,5.",
+  "subtitulo": "Con los 20 empleados: de los 6 que tienen negociación, 3 tienen también liderazgo. 3 de 6: 0,5."
+ },
+ {
+  "id": "f7ac194c1b1d0",
+  "texto": "Y al revés: de los 8 que tienen liderazgo, 3 tienen negociación. 3 de 8: 0,375.",
+  "subtitulo": "Y al revés: de los 8 que tienen liderazgo, 3 tienen negociación. 3 de 8: 0,375."
+ },
+ {
+  "id": "f202abc73e1f7",
+  "texto": "Fíjate en que no dan lo mismo. Lo que va detrás de la barra es el grupo en el que haces zoom, y su probabilidad va abajo en la división. Es el error más común del tema.",
+  "subtitulo": "Fíjate en que no dan lo mismo. Lo que va detrás de la barra es el grupo en el que haces zoom, y su probabilidad va abajo en la división. Es el error más común del tema."
+ },
+ {
+  "id": "f3b3ebda87f96",
+  "texto": "Si despejas, sale la regla del producto: la probabilidad de los dos a la vez es la de A por la de B sabiendo A. Por ejemplo, si el 30 por ciento viaja en verano y, de esos, el 40 por ciento también en Semana Santa, los que viajan en las dos son 0,3 por 0,4: 0,12.",
+  "subtitulo": "Si despejas, sale la regla del producto: la probabilidad de los dos a la vez es la de A por la de B sabiendo A. Por ejemplo, si el 30 por ciento viaja en verano y, de esos, el 40 por ciento también en Semana Santa, los que viajan en las dos son 0,3 por 0,4: 0,12."
+ },
+ {
+  "id": "f098267a747f4",
+  "texto": "Apartado 5.5. Dos sucesos son independientes si la probabilidad de los dos a la vez es el producto de sus probabilidades.",
+  "subtitulo": "Apartado 5.5. Dos sucesos son independientes si la probabilidad de los dos a la vez es el producto de sus probabilidades."
+ },
+ {
+  "id": "f397667d7709e",
+  "texto": "Quiere decir que saber que ha pasado uno no cambia nada la probabilidad del otro.",
+  "subtitulo": "Quiere decir que saber que ha pasado uno no cambia nada la probabilidad del otro."
+ },
+ {
+  "id": "f91d18c7ea584",
+  "texto": "Con los empleados: la probabilidad de liderazgo por la de negociación, 0,4 por 0,3, es 0,12. Pero la de las dos a la vez es 0,15. No coinciden, así que no son independientes: tener una formación hace un poco más probable tener la otra.",
+  "subtitulo": "Con los empleados: la probabilidad de liderazgo por la de negociación, 0,4 por 0,3, es 0,12. Pero la de las dos a la vez es 0,15. No coinciden, así que no son independientes: tener una formación hace un poco más probable tener la otra."
+ },
+ {
+  "id": "f1890d974d47b",
+  "texto": "Y la trampa clásica: incompatibles quiere decir que no pueden pasar a la vez, y su intersección es 0. Independientes quiere decir que pueden pasar a la vez, pero uno no influye en el otro.",
+  "subtitulo": "Y la trampa clásica: incompatibles quiere decir que no pueden pasar a la vez, y su intersección es 0. Independientes quiere decir que pueden pasar a la vez, pero uno no influye en el otro."
+ },
+ {
+  "id": "f0478d5462faf",
+  "texto": "Son cosas distintas. De hecho, dos sucesos incompatibles no son independientes: si sabes que pasó uno, sabes seguro que el otro no.",
+  "subtitulo": "Son cosas distintas. De hecho, dos sucesos incompatibles no son independientes: si sabes que pasó uno, sabes seguro que el otro no."
+ },
+ {
+  "id": "f89a0f8db436a",
+  "texto": "Apartado 5.6: el teorema de la probabilidad total. Sirve cuando algo puede pasar por varios caminos. El ejemplo de clase: el 60 por ciento de los candidatos tiene experiencia. De ellos, el 80 por ciento pasa la entrevista. De los que no tienen experiencia, solo el 30 por ciento.",
+  "subtitulo": "Apartado 5.6: el teorema de la probabilidad total. Sirve cuando algo puede pasar por varios caminos. El ejemplo de clase: el 60 por ciento de los candidatos tiene experiencia. De ellos, el 80 por ciento pasa la entrevista. De los que no tienen experiencia, solo el 30 por ciento."
+ },
+ {
+  "id": "f601f0f18b892",
+  "texto": "La herramienta es el árbol. Primero las ramas de los grupos, con experiencia o sin ella. Después, las del suceso que nos interesa: pasa o no pasa.",
+  "subtitulo": "La herramienta es el árbol. Primero las ramas de los grupos, con experiencia o sin ella. Después, las del suceso que nos interesa: pasa o no pasa."
+ },
+ {
+  "id": "ffd67c6fae4bd",
+  "texto": "Dos reglas: a lo largo de un camino se multiplica, y entre caminos que acaban igual se suma.",
+  "subtitulo": "Dos reglas: a lo largo de un camino se multiplica, y entre caminos que acaban igual se suma."
+ },
+ {
+  "id": "f0e5c8ad77fa1",
+  "texto": "Con experiencia y pasa: 0,6 por 0,8, 0,48. Sin experiencia y pasa: 0,4 por 0,3, 0,12. Sumando: 0,60. El 60 por ciento de los candidatos pasa la entrevista.",
+  "subtitulo": "Con experiencia y pasa: 0,6 por 0,8, 0,48. Sin experiencia y pasa: 0,4 por 0,3, 0,12. Sumando: 0,60. El 60 por ciento de los candidatos pasa la entrevista."
+ },
+ {
+  "id": "fb64ca2cc3c47",
+  "texto": "Si las probabilidades te lían, imagina 1000 candidatos. 600 tienen experiencia, y pasan 480. 400 no la tienen, y pasan 120. En total pasan 600 de 1000. Las mismas cuentas, pero con personas.",
+  "subtitulo": "Si las probabilidades te lían, imagina 1000 candidatos. 600 tienen experiencia, y pasan 480. 400 no la tienen, y pasan 120. En total pasan 600 de 1000. Las mismas cuentas, pero con personas."
+ },
+ {
+  "id": "fc998220e0178",
+  "texto": "Apartado 5.7: el teorema de Bayes. Le da la vuelta a la pregunta: va del resultado al grupo. Es el camino que te interesa, entre la suma de todos los caminos que acaban igual.",
+  "subtitulo": "Apartado 5.7: el teorema de Bayes. Le da la vuelta a la pregunta: va del resultado al grupo. Es el camino que te interesa, entre la suma de todos los caminos que acaban igual."
+ },
+ {
+  "id": "fabe71fa4aa07",
+  "texto": "Si un candidato ha pasado la entrevista, ¿qué probabilidad hay de que tuviera experiencia? El camino de experiencia y pasa, 0,48, entre todos los que pasan, 0,60: 0,80. Con las 1000 personas: de los 600 que pasan, 480 tenían experiencia.",
+  "subtitulo": "Si un candidato ha pasado la entrevista, ¿qué probabilidad hay de que tuviera experiencia? El camino de experiencia y pasa, 0,48, entre todos los que pasan, 0,60: 0,80. Con las 1000 personas: de los 600 que pasan, 480 tenían experiencia."
+ },
+ {
+  "id": "f5a078a55306c",
+  "texto": "Al 60 por ciento del principio se le llama probabilidad a priori, antes de saber nada. Al 80 por ciento, a posteriori, después de saber el resultado. Saber que pasó la entrevista cambia la probabilidad.",
+  "subtitulo": "Al 60 por ciento del principio se le llama probabilidad a priori, antes de saber nada. Al 80 por ciento, a posteriori, después de saber el resultado. Saber que pasó la entrevista cambia la probabilidad."
+ },
+ {
+  "id": "f78086697a1ad",
+  "texto": "Con tres grupos se hace igual, con una tabla. Satisfacción baja, media y alta, y la probabilidad de dejar la empresa en cada grupo. La columna camino es el producto. Su suma, 0,17, es la probabilidad total: el 17 por ciento se va. Y Bayes es cada camino entre 0,17: de los que se van, el 47,1 por ciento tenía satisfacción baja. La columna de Bayes siempre suma 1.",
+  "subtitulo": "Con tres grupos se hace igual, con una tabla. Satisfacción baja, media y alta, y la probabilidad de dejar la empresa en cada grupo. La columna camino es el producto. Su suma, 0,17, es la probabilidad total: el 17 por ciento se va. Y Bayes es cada camino entre 0,17: de los que se van, el 47,1 por ciento tenía satisfacción baja. La columna de Bayes siempre suma 1."
+ },
+ {
+  "id": "f3079aa2e1524",
+  "texto": "Apartado 5.8: los problemas con tres sucesos. Lo más seguro es rellenar los ocho trozos del Venn, siempre de dentro afuera. Primero el centro, los que cumplen las tres cosas.",
+  "subtitulo": "Apartado 5.8: los problemas con tres sucesos. Lo más seguro es rellenar los ocho trozos del Venn, siempre de dentro afuera. Primero el centro, los que cumplen las tres cosas."
+ },
+ {
+  "id": "f5f4a7c15c645",
+  "texto": "Después las tres zonas de dos: la probabilidad de la pareja menos el centro.",
+  "subtitulo": "Después las tres zonas de dos: la probabilidad de la pareja menos el centro."
+ },
+ {
+  "id": "f79288c4cc97b",
+  "texto": "Luego las de uno solo: la del suceso, menos las dos zonas de dos que lo tocan, menos el centro.",
+  "subtitulo": "Luego las de uno solo: la del suceso, menos las dos zonas de dos que lo tocan, menos el centro."
+ },
+ {
+  "id": "fa27eb108559b",
+  "texto": "Y por último, fuera de todo: 100 menos los siete trozos de dentro.",
+  "subtitulo": "Y por último, fuera de todo: 100 menos los siete trozos de dentro."
+ },
+ {
+  "id": "f339bd32de111",
+  "texto": "Comprueba siempre que los ocho trozos suman 100. Si te sale un número negativo, te has equivocado en alguna resta.",
+  "subtitulo": "Comprueba siempre que los ocho trozos suman 100. Si te sale un número negativo, te has equivocado en alguna resta."
+ },
+ {
+  "id": "f67422df7f34a",
+  "texto": "Con el dibujo relleno, cualquier pregunta es sumar trozos. En el ejercicio 8 del boletín: alguna característica, el 94 por ciento. Ninguna, el 6. Exactamente dos, las tres zonas de dos, el 59. Y solo una, el 29.",
+  "subtitulo": "Con el dibujo relleno, cualquier pregunta es sumar trozos. En el ejercicio 8 del boletín: alguna característica, el 94 por ciento. Ninguna, el 6. Exactamente dos, las tres zonas de dos, el 59. Y solo una, el 29."
+ },
+ {
+  "id": "f1265cb9f2c2a",
+  "texto": "Y hasta aquí el Tema 5. En la guía tienes el boletín resuelto y las prácticas 9, 10 y 11. Recuerda: letras primero, dibujo después, y cuentas al final.",
+  "subtitulo": "Y hasta aquí el Tema 5. En la guía tienes el boletín resuelto y las prácticas 9, 10 y 11. Recuerda: letras primero, dibujo después, y cuentas al final."
+ }
+]

@@ -1,0 +1,317 @@
+[
+ {
+  "id": "f89914653da4d",
+  "texto": "Tema 7: la inferencia. Casi nunca se puede preguntar a toda la población. Se pregunta a una muestra y, con lo que sale, se dice algo de todos. Para eso hay dos herramientas: el intervalo de confianza y el contraste de hipótesis. Todo se apoya en lo que ya sabes del Tema 6: la normal, su tabla y la t de Student.",
+  "subtitulo": "Tema 7: la inferencia. Casi nunca se puede preguntar a toda la población. Se pregunta a una muestra y, con lo que sale, se dice algo de todos. Para eso hay dos herramientas: el intervalo de confianza y el contraste de hipótesis. Todo se apoya en lo que ya sabes del Tema 6: la normal, su tabla y la t de Student."
+ },
+ {
+  "id": "f73bf5a5f1939",
+  "texto": "Este es el recorrido. Primero los intervalos, que son casi todos la misma fórmula. Después los contrastes, que en este curso solo hay que plantear e interpretar.",
+  "subtitulo": "Este es el recorrido. Primero los intervalos, que son casi todos la misma fórmula. Después los contrastes, que en este curso solo hay que plantear e interpretar."
+ },
+ {
+  "id": "fff4d9f8aa50b",
+  "texto": "Apartados 7.1 y 7.2. Lo que queremos saber es de la población, y no lo conocemos: la media mu, la varianza sigma cuadrado, la proporción p. Con la muestra calculamos su estimación: la media de la muestra, la cuasivarianza y la proporción de la muestra, p gorro.",
+  "subtitulo": "Apartados 7.1 y 7.2. Lo que queremos saber es de la población, y no lo conocemos: la media mu, la varianza sigma cuadrado, la proporción p. Con la muestra calculamos su estimación: la media de la muestra, la cuasivarianza y la proporción de la muestra, p gorro."
+ },
+ {
+  "id": "f38f15f82b092",
+  "texto": "Cuidado con la cuasivarianza: se calcula igual que la varianza, pero dividiendo entre n menos 1. Con los datos 2, 4 y 6, la varianza es 8 entre 3, y la cuasivarianza, 8 entre 2: 4. En este tema, cuando no se conoce sigma, se usa siempre la cuasi.",
+  "subtitulo": "Cuidado con la cuasivarianza: se calcula igual que la varianza, pero dividiendo entre n menos 1. Con los datos 2, 4 y 6, la varianza es 8 entre 3, y la cuasivarianza, 8 entre 2: 4. En este tema, cuando no se conoce sigma, se usa siempre la cuasi."
+ },
+ {
+  "id": "f8d242b62aa11",
+  "texto": "En Excel, la cuasidesviación típica es DESVEST punto M. M de muestra. Y en la calculadora, la tecla s x, no la sigma x.",
+  "subtitulo": "En Excel, la cuasidesviación típica es DESVEST punto M. M de muestra. Y en la calculadora, la tecla s x, no la sigma x."
+ },
+ {
+  "id": "f5b5410abf510",
+  "texto": "Apartado 7.3. Un intervalo de confianza da un rango, y lo seguros que estamos de que el valor de la población está dentro. Todos tienen la misma forma: la estimación, más y menos el valor de la tabla por el error típico. Lo que va detrás del más menos es el margen de error.",
+  "subtitulo": "Apartado 7.3. Un intervalo de confianza da un rango, y lo seguros que estamos de que el valor de la población está dentro. Todos tienen la misma forma: la estimación, más y menos el valor de la tabla por el error típico. Lo que va detrás del más menos es el margen de error."
+ },
+ {
+  "id": "fee6e6ee6cef3",
+  "texto": "Qué significa un 95 por ciento de confianza. Si sacáramos muchas muestras y con cada una hiciéramos su intervalo, el 95 por ciento de ellos atraparía el valor real. Aquí, 19 de 20.",
+  "subtitulo": "Qué significa un 95 por ciento de confianza. Si sacáramos muchas muestras y con cada una hiciéramos su intervalo, el 95 por ciento de ellos atraparía el valor real. Aquí, 19 de 20."
+ },
+ {
+  "id": "fc1348c3f5c85",
+  "texto": "No sabemos si el nuestro es de los que aciertan. Pero sabemos que acierta el 95 por ciento de las veces.",
+  "subtitulo": "No sabemos si el nuestro es de los que aciertan. Pero sabemos que acierta el 95 por ciento de las veces."
+ },
+ {
+  "id": "fbb2986956e16",
+  "texto": "Y dos reglas. Más confianza, intervalo más ancho: para estar más seguro, hay que abarcar más. Más datos, intervalo más estrecho.",
+  "subtitulo": "Y dos reglas. Más confianza, intervalo más ancho: para estar más seguro, hay que abarcar más. Más datos, intervalo más estrecho."
+ },
+ {
+  "id": "fdfc589673628",
+  "texto": "De dónde sale el número de la tabla. La confianza, uno menos alfa, va en el centro de la campana. Lo que sobra, alfa, se reparte a partes iguales en las dos colas: alfa medios en cada una.",
+  "subtitulo": "De dónde sale el número de la tabla. La confianza, uno menos alfa, va en el centro de la campana. Lo que sobra, alfa, se reparte a partes iguales en las dos colas: alfa medios en cada una."
+ },
+ {
+  "id": "fa69313107aba",
+  "texto": "Por eso se busca en la tabla uno menos alfa medios. Para un 95 por ciento, alfa es 0,05, la mitad es 0,025, y se busca 0,975: z igual a 1,96. Para un 90 por ciento, 1,645. Para un 99, 2,575.",
+  "subtitulo": "Por eso se busca en la tabla uno menos alfa medios. Para un 95 por ciento, alfa es 0,05, la mitad es 0,025, y se busca 0,975: z igual a 1,96. Para un 90 por ciento, 1,645. Para un 99, 2,575."
+ },
+ {
+  "id": "fd553adfca838",
+  "texto": "Son tres números que salen en casi todos los ejercicios. Apréndetelos de memoria.",
+  "subtitulo": "Son tres números que salen en casi todos los ejercicios. Apréndetelos de memoria."
+ },
+ {
+  "id": "f79d081e78733",
+  "texto": "Apartado 7.4. Cuando no conocemos la desviación típica de la población y usamos la de la muestra, el número de la tabla sale de la t de Student. Es una campana parecida a la normal, pero con las colas más gruesas.",
+  "subtitulo": "Apartado 7.4. Cuando no conocemos la desviación típica de la población y usamos la de la muestra, el número de la tabla sale de la t de Student. Es una campana parecida a la normal, pero con las colas más gruesas."
+ },
+ {
+  "id": "f10470647fc3a",
+  "texto": "La tabla tiene una fila por cada grado de libertad, y una columna por cada probabilidad a la izquierda. Con 9 grados de libertad y 0,975: 2,262.",
+  "subtitulo": "La tabla tiene una fila por cada grado de libertad, y una columna por cada probabilidad a la izquierda. Con 9 grados de libertad y 0,975: 2,262."
+ },
+ {
+  "id": "fb9cd487e06df",
+  "texto": "Fíjate en la última fila, la de infinitos grados de libertad: son los números de la normal. Con muestras muy grandes, la t y la normal son lo mismo.",
+  "subtitulo": "Fíjate en la última fila, la de infinitos grados de libertad: son los números de la normal. Con muestras muy grandes, la t y la normal son lo mismo."
+ },
+ {
+  "id": "f3bd3c06ad7d8",
+  "texto": "Y el error típico: los grados de libertad no son n. Para una media son n menos 1. Con 10 datos, se mira la fila 9.",
+  "subtitulo": "Y el error típico: los grados de libertad no son n. Para una media son n menos 1. Con 10 datos, se mira la fila 9."
+ },
+ {
+  "id": "f4e188f987c0f",
+  "texto": "Apartado 7.5: el intervalo para una media cuando se conoce sigma, la desviación de la población. La media, más y menos z por sigma entre la raíz de n.",
+  "subtitulo": "Apartado 7.5: el intervalo para una media cuando se conoce sigma, la desviación de la población. La media, más y menos z por sigma entre la raíz de n."
+ },
+ {
+  "id": "f15e2e71acbdf",
+  "texto": "El ejemplo de clase: horas extra al mes. Sigma es 3, la muestra tiene 50 empleados y la media es 8,4.",
+  "subtitulo": "El ejemplo de clase: horas extra al mes. Sigma es 3, la muestra tiene 50 empleados y la media es 8,4."
+ },
+ {
+  "id": "f1011edbbf9ad",
+  "texto": "Primero el error típico: 3 entre la raíz de 50, 0,4243.",
+  "subtitulo": "Primero el error típico: 3 entre la raíz de 50, 0,4243."
+ },
+ {
+  "id": "f8e7a7341a444",
+  "texto": "Al 95 por ciento, el margen es 1,96 por 0,4243: 0,83. El intervalo va de 7,57 a 9,23 horas. Con un 95 por ciento de confianza, la media de toda la plantilla está ahí. En los apuntes, el límite de arriba aparece como 9,0979: es una errata, está copiado del 90 por ciento.",
+  "subtitulo": "Al 95 por ciento, el margen es 1,96 por 0,4243: 0,83. El intervalo va de 7,57 a 9,23 horas. Con un 95 por ciento de confianza, la media de toda la plantilla está ahí. En los apuntes, el límite de arriba aparece como 9,0979: es una errata, está copiado del 90 por ciento."
+ },
+ {
+  "id": "fa4ae44c3065c",
+  "texto": "Con el 90 y el 99 por ciento solo cambia el z. Y se ve la regla: más confianza, intervalo más ancho.",
+  "subtitulo": "Con el 90 y el 99 por ciento solo cambia el z. Y se ve la regla: más confianza, intervalo más ancho."
+ },
+ {
+  "id": "f55b3775c9b0f",
+  "texto": "Si te preguntan cuántos datos hacen falta para un margen E, se despeja n: z por sigma entre E, al cuadrado. Y se redondea siempre hacia arriba.",
+  "subtitulo": "Si te preguntan cuántos datos hacen falta para un margen E, se despeja n: z por sigma entre E, al cuadrado. Y se redondea siempre hacia arriba."
+ },
+ {
+  "id": "fd910ca808a69",
+  "texto": "Por ejemplo, para un margen de media hora al 95 por ciento: 1,96 por 3 entre 0,5, al cuadrado, 138,3. Hacen falta 139 empleados.",
+  "subtitulo": "Por ejemplo, para un margen de media hora al 95 por ciento: 1,96 por 3 entre 0,5, al cuadrado, 138,3. Hacen falta 139 empleados."
+ },
+ {
+  "id": "f3054d1a4b4f9",
+  "texto": "Apartado 7.6. Lo normal es no conocer sigma. Entonces se usa la cuasidesviación de la muestra, s, y la t con n menos 1 grados de libertad. La misma fórmula, cambiando sigma por s y z por t.",
+  "subtitulo": "Apartado 7.6. Lo normal es no conocer sigma. Entonces se usa la cuasidesviación de la muestra, s, y la t con n menos 1 grados de libertad. La misma fórmula, cambiando sigma por s y z por t."
+ },
+ {
+  "id": "f89e3895997f2",
+  "texto": "Ejemplo de clase: la satisfacción laboral de 10 empleados. Media 7,65 y cuasidesviación 0,576.",
+  "subtitulo": "Ejemplo de clase: la satisfacción laboral de 10 empleados. Media 7,65 y cuasidesviación 0,576."
+ },
+ {
+  "id": "f1d98c700b445",
+  "texto": "Error típico: 0,576 entre la raíz de 10, 0,1821. Y 9 grados de libertad.",
+  "subtitulo": "Error típico: 0,576 entre la raíz de 10, 0,1821. Y 9 grados de libertad."
+ },
+ {
+  "id": "fcbe17813afb0",
+  "texto": "Al 95 por ciento, la t de la fila 9 y la columna 0,975 es 2,262. Margen: 0,412. El intervalo va de 7,24 a 8,06 puntos.",
+  "subtitulo": "Al 95 por ciento, la t de la fila 9 y la columna 0,975 es 2,262. Margen: 0,412. El intervalo va de 7,24 a 8,06 puntos."
+ },
+ {
+  "id": "f886ad48c01ba",
+  "texto": "Para elegir entre z y t, una sola pregunta: ¿te dan la desviación de la población, histórica o conocida? Entonces z. ¿Solo tienes la muestra? Entonces t.",
+  "subtitulo": "Para elegir entre z y t, una sola pregunta: ¿te dan la desviación de la población, histórica o conocida? Entonces z. ¿Solo tienes la muestra? Entonces t."
+ },
+ {
+  "id": "f44df95e8c625",
+  "texto": "Apartado 7.7: la diferencia de dos medias. Sirve para comparar dos grupos, dos máquinas o dos equipos. Y la clave está en mirar si el 0 queda dentro del intervalo.",
+  "subtitulo": "Apartado 7.7: la diferencia de dos medias. Sirve para comparar dos grupos, dos máquinas o dos equipos. Y la clave está en mirar si el 0 queda dentro del intervalo."
+ },
+ {
+  "id": "f7f6d9e29f8a6",
+  "texto": "Si todo el intervalo es positivo, la media del grupo 1 es mayor. Si todo es negativo, la del 2. Y si contiene el 0, no podemos decir que sean distintas.",
+  "subtitulo": "Si todo el intervalo es positivo, la media del grupo 1 es mayor. Si todo es negativo, la del 2. Y si contiene el 0, no podemos decir que sean distintas."
+ },
+ {
+  "id": "fe2bcb24b7b93",
+  "texto": "Si se conocen las dos sigmas, la diferencia de medias, más menos z por la raíz de sigma uno al cuadrado entre n uno, más sigma dos al cuadrado entre n dos.",
+  "subtitulo": "Si se conocen las dos sigmas, la diferencia de medias, más menos z por la raíz de sigma uno al cuadrado entre n uno, más sigma dos al cuadrado entre n dos."
+ },
+ {
+  "id": "fc51d27f1e684",
+  "texto": "Si no se conocen las sigmas pero se suponen iguales, se usa la t con n uno más n dos menos 2 grados de libertad.",
+  "subtitulo": "Si no se conocen las sigmas pero se suponen iguales, se usa la t con n uno más n dos menos 2 grados de libertad."
+ },
+ {
+  "id": "fa5c6b1498bdc",
+  "texto": "Y una varianza combinada, ese pe al cuadrado: una media ponderada de las dos cuasivarianzas.",
+  "subtitulo": "Y una varianza combinada, ese pe al cuadrado: una media ponderada de las dos cuasivarianzas."
+ },
+ {
+  "id": "f267cc4833185",
+  "texto": "Ojo: si te dan cuasivarianzas, van tal cual. Si te dan desviaciones, se elevan al cuadrado.",
+  "subtitulo": "Ojo: si te dan cuasivarianzas, van tal cual. Si te dan desviaciones, se elevan al cuadrado."
+ },
+ {
+  "id": "f35a6a31d9710",
+  "texto": "Ejemplo de clase: la productividad de dos equipos. A, con 8 personas, media 78,5 y cuasivarianza 6. B, con 7, media 71 y cuasivarianza 4,667.",
+  "subtitulo": "Ejemplo de clase: la productividad de dos equipos. A, con 8 personas, media 78,5 y cuasivarianza 6. B, con 7, media 71 y cuasivarianza 4,667."
+ },
+ {
+  "id": "f01360f52b079",
+  "texto": "La varianza combinada: 7 por 6, más 6 por 4,667, entre 13. 70 entre 13, 5,385. Con 13 grados de libertad, t es 2,160.",
+  "subtitulo": "La varianza combinada: 7 por 6, más 6 por 4,667, entre 13. 70 entre 13, 5,385. Con 13 grados de libertad, t es 2,160."
+ },
+ {
+  "id": "f2855b178b66f",
+  "texto": "El intervalo al 95 por ciento va de 4,91 a 10,09. Todo positivo: el equipo A es más productivo.",
+  "subtitulo": "El intervalo al 95 por ciento va de 4,91 a 10,09. Todo positivo: el equipo A es más productivo."
+ },
+ {
+  "id": "ff92202d05959",
+  "texto": "Apartado 7.8: el intervalo para una proporción. Siempre con z: p gorro, más menos z por la raíz de p gorro por 1 menos p gorro, entre n.",
+  "subtitulo": "Apartado 7.8: el intervalo para una proporción. Siempre con z: p gorro, más menos z por la raíz de p gorro por 1 menos p gorro, entre n."
+ },
+ {
+  "id": "fda27a647f728",
+  "texto": "Ejemplo de clase: de 50 empleados, 34 prefieren la jornada híbrida.",
+  "subtitulo": "Ejemplo de clase: de 50 empleados, 34 prefieren la jornada híbrida."
+ },
+ {
+  "id": "f2acfad7e9cab",
+  "texto": "La proporción de la muestra: 34 entre 50, 0,68.",
+  "subtitulo": "La proporción de la muestra: 34 entre 50, 0,68."
+ },
+ {
+  "id": "f0ea362931c19",
+  "texto": "El error típico: raíz de 0,68 por 0,32 entre 50, 0,066.",
+  "subtitulo": "El error típico: raíz de 0,68 por 0,32 entre 50, 0,066."
+ },
+ {
+  "id": "f4988dee7a1ac",
+  "texto": "Al 95 por ciento, el margen es 0,129. Con un 95 por ciento de confianza, entre el 55 y el 81 por ciento de la plantilla prefiere la jornada híbrida.",
+  "subtitulo": "Al 95 por ciento, el margen es 0,129. Con un 95 por ciento de confianza, entre el 55 y el 81 por ciento de la plantilla prefiere la jornada híbrida."
+ },
+ {
+  "id": "f54df62c362b4",
+  "texto": "Y cuidado: la proporción va en decimal. Si metes 68 en vez de 0,68, la raíz sale imposible.",
+  "subtitulo": "Y cuidado: la proporción va en decimal. Si metes 68 en vez de 0,68, la raíz sale imposible."
+ },
+ {
+  "id": "f2ff4109438e3",
+  "texto": "Apartado 7.9: el contraste de hipótesis. Sirve para decidir si los datos apoyan una afirmación. Funciona como un juicio: el acusado es inocente hasta que se demuestre lo contrario.",
+  "subtitulo": "Apartado 7.9: el contraste de hipótesis. Sirve para decidir si los datos apoyan una afirmación. Funciona como un juicio: el acusado es inocente hasta que se demuestre lo contrario."
+ },
+ {
+  "id": "f6e952ff97e82",
+  "texto": "La hipótesis nula, hache cero, es la posición de partida, y siempre lleva el igual: la media es 7, las dos medias son iguales. La alternativa, hache uno, es lo que se quiere probar.",
+  "subtitulo": "La hipótesis nula, hache cero, es la posición de partida, y siempre lleva el igual: la media es 7, las dos medias son iguales. La alternativa, hache uno, es lo que se quiere probar."
+ },
+ {
+  "id": "f22a262a7a046",
+  "texto": "Hache uno sale de las palabras del enunciado. Si dice distinta o difiere, es distinto de: un contraste bilateral. Si dice superior o mayor, es mayor que. Y si dice inferior o menor, menor que. Esos dos son unilaterales.",
+  "subtitulo": "Hache uno sale de las palabras del enunciado. Si dice distinta o difiere, es distinto de: un contraste bilateral. Si dice superior o mayor, es mayor que. Y si dice inferior o menor, menor que. Esos dos son unilaterales."
+ },
+ {
+  "id": "f9449e0b27425",
+  "texto": "La regla para no liarte: lo que quieres demostrar va en hache uno. Igual que en un juicio, son los datos los que tienen que probarlo.",
+  "subtitulo": "La regla para no liarte: lo que quieres demostrar va en hache uno. Igual que en un juicio, son los datos los que tienen que probarlo."
+ },
+ {
+  "id": "f580b4e7da498",
+  "texto": "Apartado 7.10. Al decidir con una muestra hay dos errores posibles. El de tipo uno es rechazar hache cero cuando era verdad: condenar a un inocente. El de tipo dos, no rechazarla cuando era falsa: absolver a un culpable. Con la muestra fija, si bajas uno, sube el otro. Solo una muestra más grande baja los dos.",
+  "subtitulo": "Apartado 7.10. Al decidir con una muestra hay dos errores posibles. El de tipo uno es rechazar hache cero cuando era verdad: condenar a un inocente. El de tipo dos, no rechazarla cuando era falsa: absolver a un culpable. Con la muestra fija, si bajas uno, sube el otro. Solo una muestra más grande baja los dos."
+ },
+ {
+  "id": "f815a839d2e11",
+  "texto": "Alfa, el nivel de significación, es la probabilidad de error de tipo uno que aceptamos. Se fija antes de ver los datos. Si no dicen nada, 0,05.",
+  "subtitulo": "Alfa, el nivel de significación, es la probabilidad de error de tipo uno que aceptamos. Se fija antes de ver los datos. Si no dicen nada, 0,05."
+ },
+ {
+  "id": "f89edeec41361",
+  "texto": "El p-valor sale de los datos; en este curso te lo dan. Y la regla es una sola: si el p-valor es menor o igual que alfa, se rechaza hache cero. Si es mayor, no se rechaza.",
+  "subtitulo": "El p-valor sale de los datos; en este curso te lo dan. Y la regla es una sola: si el p-valor es menor o igual que alfa, se rechaza hache cero. Si es mayor, no se rechaza."
+ },
+ {
+  "id": "f996c34918fe8",
+  "texto": "Para recordarlo: si el p es bajo, hache cero abajo.",
+  "subtitulo": "Para recordarlo: si el p es bajo, hache cero abajo."
+ },
+ {
+  "id": "f4021ea00c94c",
+  "texto": "Y cuidado al escribir la conclusión. No rechazar hache cero no demuestra que sea verdad: solo que no hay pruebas suficientes. Igual que un no culpable no demuestra la inocencia.",
+  "subtitulo": "Y cuidado al escribir la conclusión. No rechazar hache cero no demuestra que sea verdad: solo que no hay pruebas suficientes. Igual que un no culpable no demuestra la inocencia."
+ },
+ {
+  "id": "f23fc502819c8",
+  "texto": "Un ejemplo de clase entero. ¿El salario medio de Ventas es superior al de Administración? El p-valor es 0,021, con alfa 0,05.",
+  "subtitulo": "Un ejemplo de clase entero. ¿El salario medio de Ventas es superior al de Administración? El p-valor es 0,021, con alfa 0,05."
+ },
+ {
+  "id": "f09afe2c103a4",
+  "texto": "Hipótesis: hache cero, la diferencia es 0. Hache uno, la diferencia es mayor que 0, porque el enunciado dice superior.",
+  "subtitulo": "Hipótesis: hache cero, la diferencia es 0. Hache uno, la diferencia es mayor que 0, porque el enunciado dice superior."
+ },
+ {
+  "id": "f4cce97e2b951",
+  "texto": "La conclusión, siempre en tres frases. Primero, compara: 0,021 es menor que 0,05.",
+  "subtitulo": "La conclusión, siempre en tres frases. Primero, compara: 0,021 es menor que 0,05."
+ },
+ {
+  "id": "f683f6dfae198",
+  "texto": "Después, decide: se rechaza hache cero.",
+  "subtitulo": "Después, decide: se rechaza hache cero."
+ },
+ {
+  "id": "f8c1cd0c4fd22",
+  "texto": "Y por último, explícalo con las palabras del enunciado: hay evidencia de que en Ventas se cobra más, de media, que en Administración.",
+  "subtitulo": "Y por último, explícalo con las palabras del enunciado: hay evidencia de que en Ventas se cobra más, de media, que en Administración."
+ },
+ {
+  "id": "fbf9d6701eed9",
+  "texto": "Y un detalle importante: el mismo p-valor puede llevar a decisiones distintas. Con un p-valor de 0,045 se rechaza con alfa 0,05, pero no con alfa 0,01. Por eso alfa se fija antes de mirar los datos.",
+  "subtitulo": "Y un detalle importante: el mismo p-valor puede llevar a decisiones distintas. Con un p-valor de 0,045 se rechaza con alfa 0,05, pero no con alfa 0,01. Por eso alfa se fija antes de mirar los datos."
+ },
+ {
+  "id": "fcfe4c06706af",
+  "texto": "Apartado 7.11. Un intervalo de confianza también sirve para decidir un contraste.",
+  "subtitulo": "Apartado 7.11. Un intervalo de confianza también sirve para decidir un contraste."
+ },
+ {
+  "id": "f89bc3c4af07a",
+  "texto": "Si el valor de hache cero está dentro del intervalo, no se rechaza. Si está fuera, se rechaza. Al comparar dos medias, ese valor es el 0.",
+  "subtitulo": "Si el valor de hache cero está dentro del intervalo, no se rechaza. Si está fuera, se rechaza. Al comparar dos medias, ese valor es el 0."
+ },
+ {
+  "id": "fd299bbf29445",
+  "texto": "Un intervalo al 95 por ciento decide con alfa 0,05. Uno al 99, con alfa 0,01.",
+  "subtitulo": "Un intervalo al 95 por ciento decide con alfa 0,05. Uno al 99, con alfa 0,01."
+ },
+ {
+  "id": "fd49e94bc431e",
+  "texto": "Pero solo vale para contrastes bilaterales, los de distinto de. Si hache uno dice mayor que o menor que, hay que usar el p-valor.",
+  "subtitulo": "Pero solo vale para contrastes bilaterales, los de distinto de. Si hache uno dice mayor que o menor que, hay que usar el p-valor."
+ },
+ {
+  "id": "fdb318edee3e4",
+  "texto": "Y hasta aquí el Tema 7. En la guía tienes el boletín resuelto, las prácticas 15, 16 y 17, y una tabla para saber qué intervalo usar en cada caso. Antes de calcular: ¿media, proporción o diferencia? ¿z o t? ¿y qué confianza?",
+  "subtitulo": "Y hasta aquí el Tema 7. En la guía tienes el boletín resuelto, las prácticas 15, 16 y 17, y una tabla para saber qué intervalo usar en cada caso. Antes de calcular: ¿media, proporción o diferencia? ¿z o t? ¿y qué confianza?"
+ }
+]

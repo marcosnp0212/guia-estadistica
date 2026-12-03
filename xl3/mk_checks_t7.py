@@ -68,8 +68,8 @@ C['intervalo-para-una-proporción'] = [
     num('p̂ = 0,36 con n = 100. ¿Error típico? (3 decimales)', 0.048, 3, [(0.0023, 'Te falta la raíz: √(0,36 · 0,64 / 100).')], '√(0,36 · 0,64 / 100) = √0,002304 = 0,048.'),
     num('Con eso, ¿límite superior del IC al 95 %? (4 decimales)', 0.4541, 4, [(0.4390, 'Has usado 1,645 (90 %).')], '0,36 + 1,96 · 0,048 = 0,36 + 0,0941 = 0,4541.', tol=0.0002)]
 C['qué-es-un-contraste-de-hipótesis'] = [
-    mc('«¿Hay evidencia de que el absentismo medio es superior a 5 días?» H₁ es…', ['μ ≠ 5', 'μ > 5 (mayor que 5)', 'μ < 5 (menor que 5)'], 1, '«Superior» → mayor que → unilateral.'),
-    mc('«¿Difiere la satisfacción entre hombres y mujeres?» El contraste es…', ['Bilateral', 'Unilateral'], 0, '«Difiere» = distinto → bilateral.'),
+    mc('«¿Hay evidencia de que el absentismo medio es superior a 5 días?» H₁ es…', ['μ ≠ 5', 'μ > 5 (mayor que 5)', 'μ < 5 (menor que 5)'], 1, '«Superior» corresponde a «mayor que»: contraste unilateral.'),
+    mc('«¿Difiere la satisfacción entre hombres y mujeres?» El contraste es…', ['Bilateral', 'Unilateral'], 0, '«Difiere» corresponde a «distinto de»: contraste bilateral.'),
     mc('¿Dónde va el signo igual?', ['En H₀', 'En H₁', 'En las dos'], 0, 'H₀ es la posición de partida y siempre lleva el igual.')]
 C['los-dos-errores-α-y-el-p-valor'] = [
     mc('p-valor = 0,02 y α = 0,05. Decisión:', ['Se rechaza H₀', 'No se rechaza H₀'], 0, '0,02 es menor que 0,05: si el p es bajo, H₀ abajo.'),
@@ -79,7 +79,7 @@ C['los-dos-errores-α-y-el-p-valor'] = [
     mc('Si no se rechaza H₀…', ['Queda demostrado que H₀ es verdad', 'No hay pruebas suficientes contra H₀', 'Se demuestra H₁'], 1, 'No rechazar no es demostrar: como un «no culpable».')]
 C['contrastar-con-un-intervalo-de-confianza'] = [
     mc('H₀: μ = 50 frente a H₁: μ ≠ 50. IC al 95 % = (46,2; 49,1). Con α = 0,05…', ['Se rechaza H₀', 'No se rechaza H₀'], 0, 'El 50 queda fuera del intervalo.'),
-    mc('¿Se puede usar el IC bilateral para decidir H₁: μ > 50?', ['Sí', 'No'], 1, 'Solo sirve para contrastes bilaterales. Para «mayor que» hace falta el p-valor.')]
+    mc('¿Se puede usar el IC bilateral para decidir H₁: μ > 50 (mayor que 50)?', ['Sí', 'No'], 1, 'Solo sirve para contrastes bilaterales. Para «mayor que» hace falta el p-valor.')]
 C['los-contrastes-de-clase-uno-a-uno'] = [
     mc('p-valor = 0,045. ¿Con qué α se rechaza H₀?', ['Con 0,05 pero no con 0,01', 'Con 0,01 pero no con 0,05', 'Con los dos'], 0, '0,045 es menor que 0,05 pero mayor que 0,01.'),
     mc('Para comparar dos varianzas, el estadístico sigue una…', ['Normal', 't de Student', 'F de Fisher-Snedecor'], 2, 'Igualdad de varianzas → F, con n₁ − 1 y n₂ − 1 grados de libertad.')]
@@ -114,10 +114,10 @@ C['práctica-16.-una-proporción-y-una-diferencia-de-medias'] = [
     num('Segunda parte. Límite superior.', 8.81, 2, [], '5 + 3,81 = 8,81.', tol=0.01),
     mc('Segunda parte. ¿Hay diferencia de productividad entre turnos?', ['Sí: el de mañana tiene más productividad media', 'No hay pruebas de diferencia', 'Sí: el de tarde tiene más'], 0, 'El intervalo es todo positivo: el 0 no está dentro y μ_mañana − μ_tarde es mayor que 0.')]
 C['práctica-17.-contrastes-de-hipótesis'] = [
-    mc('Una consultora quiere probar que el salario medio del sector es superior a 1800 €. H₁ es…', ['μ ≠ 1800', 'μ > 1800 (mayor que)', 'μ < 1800 (menor que)'], 1, '«Superior» → mayor que → unilateral.'),
+    mc('Una consultora quiere probar que el salario medio del sector es superior a 1800 €. H₁ es…', ['μ ≠ 1800', 'μ > 1800 (mayor que)', 'μ < 1800 (menor que)'], 1, '«Superior» corresponde a «mayor que»: contraste unilateral.'),
     mc('Para ese contraste sale un p-valor de 0,03. Con α = 0,05…', ['Se rechaza H₀: hay evidencia de que el salario medio es mayor que 1800 €', 'No se rechaza H₀', 'Se demuestra que el salario medio es 1800 €'], 0, '0,03 es menor que 0,05.'),
     mc('Con el mismo p-valor (0,03) pero α = 0,01…', ['Se rechaza H₀', 'No se rechaza H₀'], 1, '0,03 es mayor que 0,01: con un α más exigente no hay pruebas suficientes.'),
-    mc('Se quiere saber si el porcentaje de bajas difiere entre dos fábricas. H₁ es…', ['p₁ − p₂ ≠ 0', 'p₁ − p₂ > 0', 'p₁ − p₂ = 0'], 0, '«Difiere» = distinto → bilateral.', {'2': 'El igual va siempre en H₀.'}),
+    mc('Se quiere saber si el porcentaje de bajas difiere entre dos fábricas. H₁ es…', ['p₁ − p₂ ≠ 0', 'p₁ − p₂ > 0', 'p₁ − p₂ = 0'], 0, '«Difiere» corresponde a «distinto de»: contraste bilateral.', {'2': 'El igual va siempre en H₀.'}),
     mc('Para comparar el salario medio de dos departamentos sale un IC al 95 % para la diferencia de (−1,4; 3,2). Con α = 0,05…', ['Se rechaza H₀: los salarios medios son distintos', 'No se rechaza H₀: no hay pruebas de diferencia'], 1, 'El 0 está dentro del intervalo.'),
     mc('H₀: «el curso no mejora la productividad». Concluir que la mejora cuando en realidad no lo hace es…', ['Error tipo I', 'Error tipo II'], 0, 'Se rechaza H₀ siendo verdad: tipo I (condenar a un inocente).'),
     mc('¿Qué se puede hacer para que bajen a la vez la probabilidad de Error tipo I y la de tipo II?', ['Bajar α', 'Tomar una muestra más grande', 'Usar un contraste unilateral'], 1, 'Con la muestra fija, si baja uno sube el otro. Solo una muestra más grande baja los dos.',

@@ -401,7 +401,7 @@
     "μ < 5 (menor que 5)"
    ],
    "ok": 1,
-   "explain": "«Superior» → mayor que → unilateral.",
+   "explain": "«Superior» corresponde a «mayor que»: contraste unilateral.",
    "why": {},
    "data": null
   },
@@ -413,7 +413,7 @@
     "Unilateral"
    ],
    "ok": 0,
-   "explain": "«Difiere» = distinto → bilateral.",
+   "explain": "«Difiere» corresponde a «distinto de»: contraste bilateral.",
    "why": {},
    "data": null
   },
@@ -511,7 +511,7 @@
   },
   {
    "type": "mc",
-   "q": "¿Se puede usar el IC bilateral para decidir H₁: μ > 50?",
+   "q": "¿Se puede usar el IC bilateral para decidir H₁: μ > 50 (mayor que 50)?",
    "opts": [
     "Sí",
     "No"
@@ -884,7 +884,7 @@
     "μ < 1800 (menor que)"
    ],
    "ok": 1,
-   "explain": "«Superior» → mayor que → unilateral.",
+   "explain": "«Superior» corresponde a «mayor que»: contraste unilateral.",
    "why": {},
    "data": null
   },
@@ -922,7 +922,7 @@
     "p₁ − p₂ = 0"
    ],
    "ok": 0,
-   "explain": "«Difiere» = distinto → bilateral.",
+   "explain": "«Difiere» corresponde a «distinto de»: contraste bilateral.",
    "why": {
     "2": "El igual va siempre en H₀."
    },

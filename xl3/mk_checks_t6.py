@@ -31,19 +31,19 @@ C['qué-es-una-variable-aleatoria'] = [
     mc('«Número de reclamaciones que recibe una empresa en un mes» es una variable…', ['Discreta', 'Continua'], 0, 'Se cuenta (0, 1, 2…): discreta.'),
     mc('«Tiempo que tarda un empleado en completar una tarea» es una variable…', ['Discreta', 'Continua'], 1, 'Se mide (puede valer 12,4 minutos): continua.'),
     mc('X = número de despidos en un año. «Más de 3 despidos» se escribe…', ['P(X ≥ 3)', 'P(X > 3), que es lo mismo que P(X ≥ 4)', 'P(X ≤ 3)'], 1,
-       '«Más de 3» deja fuera el 3: 4, 5, 6… En una discreta, P(X > 3) = P(X ≥ 4).', {'0': 'Con la rayita, el 3 entra. «Más de 3» no incluye el 3.', '2': 'Eso es «como mucho 3».'}),
-    mc('«Como mucho 2» quiere decir…', ['0, 1 o 2', '2, 3, 4…', '0 o 1'], 0, '«Como mucho», «como máximo», «a lo sumo» y «hasta»: el número entra y todo lo de debajo. P(X ≤ 2).',
+       '«Más de 3» deja fuera el 3: 4, 5, 6… En una discreta, P(X > 3) = P(X ≥ 4).', {'0': 'El símbolo con raya incluye el 3, y «más de 3» no lo incluye.', '2': 'Ese símbolo corresponde a «como mucho 3».'}),
+    mc('«Como mucho 2» quiere decir…', ['0, 1 o 2', '2, 3, 4…', '0 o 1'], 0, '«Como mucho», «como máximo», «a lo sumo» y «hasta» incluyen el número y todos los valores inferiores: P(X ≤ 2).',
        {'1': 'Eso es «al menos 2».', '2': 'Eso es «menos de 2»: el 2 no entra.'})]
 C['variables-discretas-tabla-media-y-varianza'] = [
     num('X = días de baja de un empleado al mes: P(X = 0) = 0,6; P(X = 1) = 0,3; P(X = 2) = 0,1. ¿Media?', 0.5, 2, [(1.0, 'Has hecho la media de 0, 1 y 2 sin pesos. Multiplica cada valor por su probabilidad.')],
         '0 · 0,6 + 1 · 0,3 + 2 · 0,1 = 0,5 días.'),
     num('Con esa misma tabla, ¿varianza?', 0.45, 2, [(0.7, 'Eso es la media de los cuadrados. Réstale la media al cuadrado: 0,7 − 0,25.'), (0.2, 'Has restado la media sin elevar al cuadrado.')],
         'Media de los cuadrados: 0 + 1 · 0,3 + 4 · 0,1 = 0,7. Varianza: 0,7 − 0,5² = 0,45.'),
-    num('Con esa misma tabla, F(1) = P(X ≤ 1).', 0.9, 2, [(0.3, 'Eso es P(X = 1). F acumula: P(0) + P(1).')], '0,6 + 0,3 = 0,9.')]
+    num('Con esa misma tabla, F(1), la probabilidad acumulada hasta 1.', 0.9, 2, [(0.3, 'Eso es P(X = 1). F(1) acumula P(0) + P(1).')], '0,6 + 0,3 = 0,9.')]
 C['variables-continuas-la-probabilidad-es-un-área'] = [
     num('Un autobús pasa en un momento al azar entre 0 y 10 minutos (uniforme). ¿Probabilidad de esperar más de 7 minutos?', 0.3, 2, [(0.7, 'Eso es esperar 7 minutos o menos. «Más de 7» es el trozo de 7 a 10.')],
         'Altura 1/10 = 0,1. Trozo de 7 a 10: 3 · 0,1 = 0,3.'),
-    mc('En una variable continua, P(X < 5) y P(X ≤ 5)…', ['Son iguales', 'Se diferencian en P(X = 5)', 'No se pueden comparar'], 0,
+    mc('En una variable continua, la probabilidad de «menos de 5» y la de «5 o menos»…', ['Son iguales', 'Se diferencian en P(X = 5)', 'No se pueden comparar'], 0,
        'Un punto no tiene área: P(X = 5) = 0. En las continuas, la rayita no cambia nada.', {'1': 'Es verdad, pero P(X = 5) vale 0 en una continua, así que son iguales.'})]
 C['contar-grupos-factorial-y-número-combinatorio'] = [
     num('¿Cuántos comités de 3 personas se pueden formar con 8 personas?', 56, 0, [(336, 'Eso es 8 · 7 · 6: cuenta el orden. Divide entre 3! = 6.')], '8 · 7 · 6 / (3 · 2 · 1) = 336 / 6 = 56.'),
@@ -78,24 +78,24 @@ C['la-distribución-normal'] = [
     mc('Dos normales tienen media 100. Una tiene σ = 5 y la otra σ = 15. La de σ = 15…', ['Es más alta y estrecha', 'Es más baja y ancha', 'Está desplazada a la derecha'], 1,
        'Más desviación = datos más repartidos = campana más baja y más ancha. El centro no se mueve.')]
 C['la-tabla-de-la-normal-paso-a-paso'] = [
-    num('P(Z ≤ 1,23)', 0.8907, 4, [], 'Fila 1,2, columna 0,03: 0,8907.'),
-    num('P(Z ≥ 0,5)', 0.3085, 4, [(0.6915, 'Eso es el área a la izquierda. A la derecha: 1 − 0,6915.')], '1 − 0,6915 = 0,3085.'),
-    num('P(Z ≤ −2)', 0.0228, 4, [(0.9772, 'Eso es P(Z ≤ 2). Con el negativo: 1 − 0,9772.')], 'Por simetría, P(Z ≤ −2) = P(Z ≥ 2) = 1 − 0,9772 = 0,0228.'),
-    num('P(−1 ≤ Z ≤ 1)', 0.6826, 4, [(0.8413, 'Eso es solo P(Z ≤ 1). Réstale P(Z ≤ −1) = 0,1587.')], '0,8413 − 0,1587 = 0,6826.'),
+    num('Normal estándar: área a la izquierda de 1,23.', 0.8907, 4, [], 'Fila 1,2, columna 0,03: 0,8907.'),
+    num('Normal estándar: área a la derecha de 0,5.', 0.3085, 4, [(0.6915, 'Eso es el área a la izquierda. A la derecha: 1 − 0,6915.')], '1 − 0,6915 = 0,3085.'),
+    num('Normal estándar: área a la izquierda de −2.', 0.0228, 4, [(0.9772, 'Eso es el área a la izquierda de 2. Con el negativo: 1 − 0,9772.')], 'Por simetría, el área a la izquierda de −2 es igual que la de la derecha de 2: 1 − 0,9772 = 0,0228.'),
+    num('Normal estándar: área entre −1 y 1.', 0.6826, 4, [(0.8413, 'Eso es solo el área a la izquierda de 1. Falta restar la de −1, 0,1587.')], '0,8413 − 0,1587 = 0,6826.'),
     num('¿Qué z deja a su izquierda el 90 %? (dos decimales)', 1.28, 2, [(-1.28, 'Ese deja el 10 % a la izquierda.')], 'Lo más cercano a 0,90 en la tabla es 0,8997: fila 1,2, columna 0,08 → 1,28.', tol=0.01),
-    num('X ~ N(100, 20). P(X ≤ 130)', 0.9332, 4, [(0.0668, 'Eso es la cola de la derecha.')], 'z = (130 − 100) / 20 = 1,5 → 0,9332.')]
+    num('X ~ N(100, 20). Probabilidad de que X sea 130 o menos.', 0.9332, 4, [(0.0668, 'Eso es la cola de la derecha.')], 'z = (130 − 100) / 20 = 1,5 → 0,9332.')]
 C['otras-distribuciones-que-verás-en-el-tema-7'] = [
     mc('¿Cuál se parece a la normal estándar pero con colas más gruesas?', ['t de Student', 'Chi-cuadrado', 'F de Fisher-Snedecor'], 0, 'La t de Student es simétrica como la normal, con más probabilidad en los extremos.',
        {'1': 'La chi-cuadrado es asimétrica y solo toma valores positivos.', '2': 'La F es asimétrica y depende de dos grados de libertad.'})]
 C['teorema-central-del-límite-y-aproximaciones-a-la-normal'] = [
     num('X ~ Bi(100; 0,5). Para aproximarla por la normal, ¿qué desviación típica usas?', 5, 1, [(25, 'Esa es la varianza. La desviación típica es su raíz.'), (50, 'Esa es la media.')], '√(100 · 0,5 · 0,5) = √25 = 5.'),
-    num('Con esa aproximación, N(50, 5), ¿P(X > 60)?', 0.0228, 4, [(0.9772, 'Eso es P(X ≤ 60). «Más de 60» es la cola de la derecha.')], 'z = (60 − 50) / 5 = 2 → 1 − 0,9772 = 0,0228.', tol=0.0005),
+    num('Con esa aproximación, N(50, 5), probabilidad de más de 60.', 0.0228, 4, [(0.9772, 'Eso es «60 o menos». «Más de 60» es la cola de la derecha.')], 'z = (60 − 50) / 5 = 2 → 1 − 0,9772 = 0,0228.', tol=0.0005),
     mc('Una Poisson(25) se puede aproximar por…', ['N(25, 25)', 'N(25, 5)', 'No se puede: λ debe ser mayor que 30'], 1, 'λ = 25 es mayor que 10: N(λ, √λ) = N(25, 5).',
        {'0': 'El segundo número es la desviación típica: √25 = 5.', '2': 'La condición para la Poisson es λ mayor que 10 (la de n mayor que 30 es para la binomial).'})]
 C['comprueba-que-sabes-hacer-tema-6'] = [
-    mc('«Al menos 3» en una discreta es…', ['P(X > 3)', 'P(X ≥ 3)', 'P(X < 3)'], 1, '3, 4, 5…: el 3 entra.'),
-    num('X ~ Bi(5; 0,4). P(X ≥ 1)', 0.9222, 4, [(0.0778, 'Eso es P(X = 0) = 0,6⁵. Al menos uno es 1 menos eso.')], '1 − 0,6⁵ = 1 − 0,0778 = 0,9222.'),
-    num('X ~ N(20, 4). P(X ≥ 26)', 0.0668, 4, [(0.9332, 'Eso es P(X ≤ 26).')], 'z = 6/4 = 1,5 → 1 − 0,9332 = 0,0668.')]
+    mc('«Al menos 3» en una discreta incluye…', ['4, 5, 6…', '3, 4, 5…', '0, 1 y 2'], 1, 'El 3 se incluye: 3, 4, 5…'),
+    num('X ~ Bi(5; 0,4). Probabilidad de al menos un éxito.', 0.9222, 4, [(0.0778, 'Eso es P(X = 0) = 0,6⁵. «Al menos uno» es su complementario.')], '1 − 0,6⁵ = 1 − 0,0778 = 0,9222.'),
+    num('X ~ N(20, 4). Probabilidad de 26 o más.', 0.0668, 4, [(0.9332, 'Eso es «26 o menos».')], 'z = 6/4 = 1,5 → 1 − 0,9332 = 0,0668.')]
 
 # ---- Prácticas ----
 C['práctica-12.-binomial-e-hipergeométrica'] = [
@@ -108,7 +108,7 @@ C['práctica-12.-binomial-e-hipergeométrica'] = [
     num('Segunda parte. Probabilidad de que en el comité haya exactamente 2 mujeres.', 0.4242, 4, [(0.3545, 'Has usado la binomial. Sin devolver y de un grupo de 12: hipergeométrica.')],
         'C(5,2) · C(7,2) / C(12,4) = 10 · 21 / 495 = 210/495 = 0,4242.'),
     num('Segunda parte. Probabilidad de que no haya ninguna mujer.', 0.0707, 4, [], 'C(5,0) · C(7,4) / C(12,4) = 1 · 35 / 495 = 0,0707.'),
-    mc('Segunda parte. ¿Se podría aproximar por una binomial?', ['Sí', 'No'], 1, 'Haría falta N ≥ 50 y N ≥ 10 · n = 40. Aquí N = 12: no se puede.')]
+    mc('Segunda parte. ¿Se podría aproximar por una binomial?', ['Sí', 'No'], 1, 'Haría falta que N fuera al menos 50 y al menos 10 · n = 40. Con N = 12 no se cumple.')]
 C['práctica-13.-poisson-y-geométrica'] = [
     num('Primera parte. Probabilidad de que no llegue ninguna queja en una hora.', 0.0183, 4, [], 'e⁻⁴ = 0,0183.'),
     num('Primera parte. Probabilidad de exactamente 3 quejas en una hora.', 0.1954, 4, [(0.0183, 'Eso es P(0). Para 3: e⁻⁴ · 4³ / 3!.')], 'e⁻⁴ · 64 / 6 = 0,1954.'),

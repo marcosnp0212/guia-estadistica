@@ -1,95 +1,83 @@
 # Tema 7. Introducción a la inferencia estadística
 
-::: {custom-style="Idea"}
-**🧠 La idea del tema.** Casi nunca se puede preguntar a **toda** la población (todos los empleados de un sector, todos los votantes). Se pregunta a una **muestra** y, con lo que sale, se dice algo de la población. Eso es la **inferencia**. Este tema tiene dos herramientas: el **intervalo de confianza** ("la media está, casi seguro, entre 7,2 y 8,1") y el **contraste de hipótesis** ("¿hay pruebas de que los salarios de Ventas son más altos?"). Todo se apoya en lo que ya sabes del Tema 6: la normal, su tabla y la t de Student.
-:::
+**De qué trata el tema.** Casi nunca se puede estudiar a toda la población (todos los empleados de un sector, todos los votantes). Se estudia una **muestra** y, a partir de ella, se extraen conclusiones sobre la población: eso es la **inferencia**. El tema tiene dos herramientas: el **intervalo de confianza** («la media está entre 7,2 y 8,1 con un 95 % de confianza») y el **contraste de hipótesis** («hay evidencia de que los salarios de Ventas son más altos»). Ambas se apoyan en la normal y la t de Student del Tema 6.
 
 ## 7.1. De la muestra a la población
 
-Hasta ahora teníamos los datos y los resumíamos (Temas 1 a 4) o conocíamos el modelo y calculábamos probabilidades (Temas 5 y 6). Ahora es al revés: **tenemos una muestra y queremos saber cómo es la población**.
+**Parámetro y estimación.** Lo que se quiere conocer de la población se llama **parámetro** y es desconocido: la media μ, la varianza σ², la proporción p. Lo que se calcula con la muestra se llama **estimación**: la media muestral x̄ o la proporción muestral p̂ («p gorro»).
 
-Lo que queremos conocer de la población se llama **parámetro** y no lo sabemos: la media μ, la varianza σ², la proporción p. Lo que calculamos con la muestra se llama **estimación**: la media de la muestra, x̄, o la proporción de la muestra, p̂ (se lee "p gorro").
+**Las tres herramientas.**
 
-Hay tres formas de usar la muestra:
-
-| Herramienta | Qué da | Ejemplo |
+| Herramienta | Resultado | Ejemplo |
 |:---|:---|:---|
-| **Estimación puntual** | Un solo número | "La proporción de votantes del partido es 0,5" |
-| **Intervalo de confianza** | Un intervalo y lo seguros que estamos | "Está entre 0,4 y 0,6, con un 95 % de confianza" |
-| **Contraste de hipótesis** | Una decisión: rechazar o no una afirmación | "Hay pruebas de que más del 40 % votará al candidato" |
+| **Estimación puntual** | Un único valor | «La proporción de votantes del partido es 0,5» |
+| **Intervalo de confianza** | Un intervalo y su nivel de confianza | «Entre 0,4 y 0,6, con un 95 % de confianza» |
+| **Contraste de hipótesis** | Rechazar o no una afirmación | «Hay evidencia de que más del 40 % votará al candidato» |
 
-**Ejemplo de clase.** Preguntamos a 12 personas si votarán a un partido (1 = sí, 0 = no): 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0. Hay 6 síes, así que la estimación puntual es p̂ = 6/12 = **0,5**. Si añadimos un margen de error y nos sale el intervalo (0,4; 0,6) al 95 %, decimos: con un 95 % de confianza, entre el 40 % y el 60 % de la población votará al partido.
+**Ejemplo.** De 12 personas encuestadas (1 = votará al partido, 0 = no): 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0. Hay 6 respuestas afirmativas, así que p̂ = 6/12 = **0,5**. Si el intervalo de confianza al 95 % fuera (0,4; 0,6), la conclusión sería: con un 95 % de confianza, entre el 40 % y el 60 % de la población votará al partido.
 
 ## 7.2. Estimadores puntuales: media, varianza y proporción
 
-Un **estimador** es la cuenta que hacemos con la muestra para aproximar el parámetro. Si cambiamos de muestra, cambia el resultado: por eso un estimador es una **variable aleatoria**.
+**Qué es un estimador.** La fórmula que se aplica a la muestra para aproximar un parámetro. Como cada muestra da un resultado distinto, un estimador es una variable aleatoria.
 
-| Lo que queremos saber (parámetro) | Lo calculamos con (estimador) |
+| Parámetro (población) | Estimador (muestra) |
 |:---|:---|
-| Media de la población, **μ** | Media de la muestra: x̄ = Σxᵢ / n |
-| Varianza de la población, **σ²** | Varianza de la muestra: S² = Σ(xᵢ − x̄)² / **n** |
-| | **Cuasivarianza** de la muestra: s² = Σ(xᵢ − x̄)² / **(n − 1)** |
-| Proporción de la población, **p** | Proporción de la muestra: p̂ = número de "sí" / n |
+| Media **μ** | Media muestral: x̄ = Σxᵢ / n |
+| Varianza **σ²** | Varianza muestral: S² = Σ(xᵢ − x̄)² / **n** |
+| | **Cuasivarianza** muestral: s² = Σ(xᵢ − x̄)² / **(n − 1)** |
+| Proporción **p** | Proporción muestral: p̂ = número de respuestas afirmativas / n |
 
-**Ejemplo de clase.** Muestra de 10 valores: 521, 742, 593, 635, 788, 717, 606, 639, 666, 624. Se suman y se divide entre 10: x̄ = 6531 / 10 = **653,1**. Es nuestra estimación de la media de la población.
+**Ejemplo.** Muestra: 521, 742, 593, 635, 788, 717, 606, 639, 666, 624. x̄ = 6531/10 = **653,1**.
+
+**Varianza y cuasivarianza.** Se calculan igual, pero la cuasivarianza divide entre n − 1. Con los datos 2, 4 y 6 (media 4), la suma de cuadrados de las desviaciones es 8: varianza 8/3 = 2,67; cuasivarianza 8/2 = **4**; cuasidesviación típica s = 2. Cuando no se conoce σ, en este tema se usa siempre la cuasivarianza.
+
+**En Excel.** Media: `=PROMEDIO(A2:A11)`. Cuasivarianza: `=VAR.S(A2:A11)`. Cuasidesviación típica: `=DESVEST.M(A2:A11)`. Varianza y desviación dividiendo entre n: `=VAR.P` y `=DESVEST.P`. En la calculadora, en modo estadístico, **sx** divide entre n − 1 y **σx** entre n.
 
 ::: {custom-style="Ojo"}
-**⚠️ Varianza o cuasivarianza: mira el de abajo.** Las dos se calculan igual, pero la **cuasivarianza divide entre n − 1**. En este tema, cuando no se conoce σ, se usa siempre la **cuasi**: su raíz, s, es la "cuasidesviación típica". Las letras cambian según el libro (S y s, o s y ŝ): fíjate en si divide entre n o entre n − 1.
-:::
-
-**Ejemplo con números pequeños.** Datos 2, 4, 6. Media 4. Desviaciones al cuadrado: 4, 0, 4, que suman 8. Varianza: 8/3 = 2,67. Cuasivarianza: 8/2 = **4**, y s = 2.
-
-::: {custom-style="Excel"}
-**🖥️ En Excel.** Media: `=PROMEDIO(A2:A11)`. Cuasivarianza: `=VAR.S(A2:A11)`; cuasidesviación típica: `=DESVEST.M(A2:A11)`. Varianza (dividiendo entre n): `=VAR.P(A2:A11)` y `=DESVEST.P(A2:A11)`. Truco para recordarlo: **M de muestra = cuasi** (n − 1).
-:::
-
-::: {custom-style="Mano"}
-**✍️ Con la calculadora.** En el modo estadístico (STAT), la calculadora da dos desviaciones: **σx** (divide entre n) y **sx** (divide entre n − 1). Para este tema, casi siempre **sx**.
+**⚠️ La notación cambia según el texto** (S y s, o s y ŝ). Lo que distingue a la cuasivarianza es que divide entre n − 1.
 :::
 
 ## 7.3. Qué es un intervalo de confianza
 
-Un solo número casi nunca acierta exacto. Un **intervalo de confianza** (IC) da un rango y dice **cómo de seguros** estamos de que el valor de la población está dentro. Esa seguridad es el **nivel de confianza**, 1 − α: normalmente 90 %, 95 % o 99 %.
+**Qué es.** Un intervalo que contiene el parámetro con un nivel de seguridad fijado: el **nivel de confianza**, 1 − α, normalmente 90 %, 95 % o 99 %.
 
-Todos los intervalos de este tema tienen la misma forma:
+**Fórmula general.** Todos los intervalos del tema tienen la misma estructura:
 
 $$\text{estimación} \;\pm\; \text{(valor de la tabla)} \times \text{(error típico)}$$
 
-Lo que va detrás del ± es el **margen de error**. El intervalo va desde la estimación menos el margen (**límite inferior**, o "estimación por defecto") hasta la estimación más el margen (**límite superior**, o "estimación por exceso").
+El producto que sigue al ± es el **margen de error**. El intervalo va de la estimación menos el margen (**límite inferior**) a la estimación más el margen (**límite superior**).
 
 ### Qué significa "95 % de confianza"
 
-Si sacáramos muchas muestras y con cada una hiciéramos su intervalo, **el 95 % de esos intervalos atraparía el valor real**. El nuestro es uno de ellos. No sabemos si es de los que aciertan, pero sabemos que acierta el 95 % de las veces.
+Si se tomaran muchas muestras y con cada una se construyera un intervalo, el 95 % de esos intervalos contendría el valor real del parámetro. No se sabe si un intervalo concreto lo contiene, pero el método acierta en el 95 % de los casos.
 
-![Veinte muestras, veinte intervalos: casi todos contienen el valor real](img/t7_intervalos.svg){width=60%}
+![Veinte muestras y veinte intervalos: casi todos contienen el valor real](img/t7_intervalos.svg){width=60%}
 
 ### Qué hace que el intervalo sea más ancho o más estrecho
 
-- **Más confianza → más ancho.** Para estar más seguros, hay que abarcar más. Un 99 % es más ancho que un 95 %.
-- **Muestra más grande → más estrecho.** Con más datos, más precisión (n va dividiendo en el margen).
-- **Menos variabilidad (σ más pequeña) → más estrecho.**
+- **Mayor confianza → intervalo más ancho.**
+- **Muestra más grande → intervalo más estrecho**, porque n divide en el error típico.
+- **Menor variabilidad (σ menor) → intervalo más estrecho.**
 
 ### α, α/2 y 1 − α/2: de dónde sale el número de la tabla
 
-La confianza 1 − α va **en el centro** de la campana. Lo que sobra, α, se reparte **a partes iguales en las dos colas**: α/2 en cada una. El valor de la tabla es el que deja **1 − α/2** a su izquierda.
+La confianza 1 − α ocupa el centro de la campana. El resto, α, se reparte por igual entre las dos colas: α/2 en cada una. El valor de la tabla es el que deja **1 − α/2** a su izquierda.
 
 ![El 95 % en el centro y el 2,5 % en cada cola](img/t7_alfa.svg){width=60%}
 
-| Confianza (1 − α) | α | α/2 | Buscas en la tabla | z |
+| Confianza (1 − α) | α | α/2 | Se busca en la tabla | z |
 |:---|---:|---:|---:|---:|
 | 90 % | 0,10 | 0,05 | 0,95 | **1,645** |
 | 95 % | 0,05 | 0,025 | 0,975 | **1,96** |
 | 99 % | 0,01 | 0,005 | 0,995 | **2,575** |
 
-::: {custom-style="Truco"}
-**💡 Apréndete esta tabla de memoria.** Son tres números: **1,645, 1,96 y 2,575**. Salen en casi todos los ejercicios con la normal. (Con la tabla de la normal, 0,995 queda entre 2,57 y 2,58; los apuntes usan 2,575 y Excel da 2,576. Las dos valen.)
-:::
+Estos tres valores aparecen en casi todos los ejercicios. Para 0,995, la tabla de la normal da un valor entre 2,57 y 2,58: los apuntes usan 2,575 y Excel, 2,576. Ambos son válidos.
 
 ## 7.4. La tabla de la t de Student
 
-Cuando **no conocemos σ** y usamos la de la muestra, s, el valor de la tabla no sale de la normal sino de la **t de Student** (Tema 6). Es una campana parecida a la normal pero con las colas más gruesas, y su forma depende de los **grados de libertad**.
+**Cuándo se usa.** Cuando **no se conoce σ** y se sustituye por la cuasidesviación típica de la muestra, s, el valor de la tabla se toma de la **t de Student** en lugar de la normal. Es una campana similar a la normal, con colas más gruesas, y su forma depende de los **grados de libertad**.
 
-La tabla tiene una **fila por cada grado de libertad** (n en la tabla) y una **columna por cada probabilidad a la izquierda** (α en la tabla). Por ejemplo, con 9 grados de libertad y 0,975: fila 9, columna 0,975 → **2,262**.
+**Cómo se lee.** Cada fila corresponde a unos grados de libertad (n en la tabla) y cada columna a una probabilidad acumulada a la izquierda (α en la tabla). Con 9 grados de libertad y 0,975: fila 9, columna 0,975 → **2,262**.
 
 ::: {.ttable}
 | g.l. | 0,90 | 0,95 | 0,975 | 0,99 | 0,995 |
@@ -127,73 +115,69 @@ La tabla tiene una **fila por cada grado de libertad** (n en la tabla) y una **c
 | **∞** | 1,282 | 1,645 | 1,960 | 2,326 | 2,576 |
 :::
 
-::: {custom-style="Ojo"}
-**⚠️ Los grados de libertad no son n.** Para una media son **n − 1**: con 10 datos, se mira la fila 9. Para dos medias con varianzas iguales son **n₁ + n₂ − 2**.
-:::
+**Grados de libertad.** Para una media son **n − 1** (con 10 datos, fila 9). Para dos medias con varianzas iguales, **n₁ + n₂ − 2**.
 
-**El ejercicio de los apuntes.** La última fila (Inf, infinitos grados de libertad) coincide con la normal: 1,282; 1,645; 1,960; 2,326; 2,576. Compruébalo en la tabla de la normal (6.11): 0,8997 está en z = 1,28; 0,95 entre 1,64 y 1,65; 0,975 en 1,96; 0,99 en 2,33; 0,995 entre 2,57 y 2,58. Con muestras muy grandes, la t y la normal son lo mismo.
+**Ejercicio de los apuntes.** La última fila (infinitos grados de libertad) coincide con la normal: 1,282; 1,645; 1,960; 2,326; 2,576. Con muestras muy grandes, la t y la normal son equivalentes.
 
-::: {custom-style="Excel"}
-**🖥️ En Excel.** `=INV.T(0,975;9)` → 2,262. Para la normal: `=INV.NORM.ESTAND(0,975)` → 1,96. En el archivo de clase sale `NORMSINV`, que es el nombre antiguo de la misma función.
-:::
+**En Excel.** `=INV.T(0,975;9)` → 2,262. Normal: `=INV.NORM.ESTAND(0,975)` → 1,96. En el archivo de clase aparece `NORMSINV`, nombre antiguo de la misma función.
 
 ## 7.5. Intervalo para la media con σ conocida
 
-Si la desviación típica de la población, σ, **se conoce** (por ejemplo, porque es "histórica"), y la variable es normal:
+**Cuándo se usa.** La variable es normal y se conoce la desviación típica de la población (por ejemplo, porque es histórica).
+
+**Fórmula.**
 
 $$IC_{1-\alpha}(\mu)=\left(\bar{x}\;\pm\; z_{1-\alpha/2}\cdot\frac{\sigma}{\sqrt{n}}\right)$$
 
-El trozo σ/√n se llama **error típico** de la media: cuánto se mueve x̄ de una muestra a otra.
+σ/√n es el **error típico** de la media: la variabilidad de x̄ de una muestra a otra.
 
-**Ejemplo de clase.** Las horas extra mensuales son normales con σ = 3 horas. En una muestra de n = 50 empleados, x̄ = 8,4 horas. Intervalos al 90 %, 95 % y 99 %.
-
-Primero el error típico, que es el mismo para los tres: 3 / √50 = 3 / 7,071 = **0,4243**.
+**Ejemplo.** Horas extra mensuales: normales con σ = 3. En una muestra de 50 empleados, x̄ = 8,4. Error típico: 3/√50 = 3/7,071 = **0,4243**.
 
 | Confianza | z | Margen = z · 0,4243 | Intervalo |
 |:---|---:|---:|:---|
-| 90 % | 1,645 | 0,6979 | (8,4 − 0,6979; 8,4 + 0,6979) = **(7,70; 9,10)** |
+| 90 % | 1,645 | 0,6979 | **(7,70; 9,10)** |
 | 95 % | 1,96 | 0,8316 | **(7,57; 9,23)** |
 | 99 % | 2,575 | 1,0925 | **(7,31; 9,49)** |
 
-![Los tres intervalos del ejemplo: cada uno contiene al anterior](img/t7_tres_ic.svg){width=60%}
+![Los tres intervalos del ejemplo](img/t7_tres_ic.svg){width=60%}
 
-Con un 95 % de confianza, la media de horas extra de toda la plantilla está entre 7,57 y 9,23 horas al mes.
+Interpretación: con un 95 % de confianza, la media de horas extra de la plantilla está entre 7,57 y 9,23 horas al mes.
+
+**Pasos para resolver un ejercicio.**
+
+1. Calcular el error típico: σ/√n.
+2. Margen de error: z · error típico.
+3. Límites: x̄ menos el margen y x̄ más el margen. La media debe quedar en el centro.
+
+**En Excel.** El margen se obtiene con `=INTERVALO.CONFIANZA.NORM(α;σ;n)`: `=INTERVALO.CONFIANZA.NORM(0,05;3;50)` → 0,8315.
 
 ::: {custom-style="Ojo"}
-**⚠️ Errata de los apuntes.** En el intervalo del 95 % pone (7,5684; 9,0979). El límite de arriba está copiado del 90 %: el bueno es 8,4 + 0,8316 = **9,2316**. Se ve enseguida porque el intervalo tiene que ser simétrico alrededor de 8,4.
-:::
-
-::: {custom-style="Mano"}
-**✍️ A mano: tres pasos siempre iguales.** 1) Calcula el error típico (σ/√n). 2) Multiplícalo por el valor de la tabla: ese es el margen. 3) Súmalo y réstalo a la media. Comprueba al final que la media queda **justo en el centro**.
-:::
-
-::: {custom-style="Excel"}
-**🖥️ En Excel.** El margen sale directo con `=INTERVALO.CONFIANZA.NORM(α;σ;n)`: `=INTERVALO.CONFIANZA.NORM(0,05;3;50)` → 0,8315. Luego `=8,4-margen` y `=8,4+margen`.
+**⚠️ Errata de los apuntes.** El intervalo al 95 % aparece como (7,5684; 9,0979). El límite superior está copiado del 90 %; el correcto es 8,4 + 0,8316 = **9,2316**.
 :::
 
 ### ¿Cuántos datos necesito? El tamaño de muestra
 
-Si queremos que el margen de error no pase de una cantidad E, se despeja n de "margen = z · σ/√n":
+**Fórmula.** Para que el margen de error no supere un valor E, se despeja n:
 
 $$n \;\geq\; \left(\frac{z_{1-\alpha/2}\cdot\sigma}{E}\right)^2$$
 
-y se **redondea siempre hacia arriba** (n son personas o botellas: no puede ser 95,7).
+El resultado se **redondea siempre hacia arriba**, porque n es un número entero de observaciones.
 
-**Ejemplo.** σ = 3 horas. ¿Cuántos empleados hacen falta para que, al 95 %, el margen sea como mucho 0,5 horas? (1,96 · 3 / 0,5)² = 11,76² = 138,3 → **139 empleados**.
+**Ejemplo.** σ = 3 horas. Empleados necesarios para que, al 95 %, el margen sea de 0,5 horas como máximo: (1,96 · 3/0,5)² = 11,76² = 138,3 → **139 empleados**.
 
 ## 7.6. Intervalo para la media con σ desconocida
 
-Lo normal es **no conocer σ**. Entonces se usa la cuasidesviación típica de la muestra, s, y el valor de la **t de Student con n − 1 grados de libertad**:
+**Cuándo se usa.** Es el caso habitual: no se conoce σ. Se sustituye por la cuasidesviación típica s y se usa la **t de Student con n − 1 grados de libertad**.
+
+**Fórmula.**
 
 $$IC_{1-\alpha}(\mu)=\left(\bar{x}\;\pm\; t_{n-1,\;1-\alpha/2}\cdot\frac{s}{\sqrt{n}}\right)$$
 
-Es la misma fórmula de antes cambiando σ por s y z por t.
+**Ejemplo.** Satisfacción laboral (0 a 10) de 10 empleados: 7,8; 8,5; 6,9; 7,2; 8,1; 7,6; 7,9; 6,8; 8,3; 7,4.
 
-**Ejemplo de clase.** Satisfacción laboral (de 0 a 10) de 10 empleados: 7,8; 8,5; 6,9; 7,2; 8,1; 7,6; 7,9; 6,8; 8,3; 7,4.
-
-- Media: 76,5 / 10 = **7,65**.
-- Cuasidesviación típica: s = **0,576** (con la calculadora, sx; en Excel, `=DESVEST.M`).
-- Error típico: 0,576 / √10 = 0,576 / 3,162 = **0,1821**.
+- x̄ = 76,5/10 = **7,65**.
+- s = **0,576** (calculadora: sx; Excel: `DESVEST.M`).
+- Error típico: 0,576/√10 = 0,576/3,162 = **0,1821**.
 - Grados de libertad: 10 − 1 = 9.
 
 | Confianza | t con 9 g.l. | Margen = t · 0,1821 | Intervalo |
@@ -202,32 +186,30 @@ Es la misma fórmula de antes cambiando σ por s y z por t.
 | 95 % | 2,262 | 0,4120 | **(7,24; 8,06)** |
 | 99 % | 3,250 | 0,5920 | **(7,06; 8,24)** |
 
-Con un 95 % de confianza, la satisfacción media de toda la plantilla está entre 7,24 y 8,06 puntos.
+Interpretación: con un 95 % de confianza, la satisfacción media de la plantilla está entre 7,24 y 8,06 puntos.
 
-::: {custom-style="Truco"}
-**💡 ¿z o t? Una sola pregunta.** ¿Te dan la desviación típica **de la población** ("histórica", "se sabe que", "σ")? → **z**. ¿Solo tienes los datos de la muestra o te dan s ("cuasidesviación", "desviación de la muestra")? → **t**, con n − 1 grados de libertad.
-:::
+**Cómo elegir entre z y t.** Si el enunciado da la desviación típica **de la población** («histórica», «se sabe que», σ), se usa z. Si solo hay datos de la muestra o una cuasidesviación s, se usa t con n − 1 grados de libertad.
 
-::: {custom-style="Excel"}
-**🖥️ En Excel.** `=INTERVALO.CONFIANZA.T(0,05;DESVEST.M(A2:A11);10)` → 0,412, el margen del 95 %.
-:::
+**En Excel.** `=INTERVALO.CONFIANZA.T(0,05;DESVEST.M(A2:A11);10)` → 0,412, el margen al 95 %.
 
 ## 7.7. Intervalo para la diferencia de dos medias
 
-Para **comparar dos grupos** (dos máquinas, dos equipos, dos ciudades) se hace un intervalo para la **diferencia** de sus medias, μ₁ − μ₂. La clave está en mirar si el **0** queda dentro:
+**Cuándo se usa.** Para comparar dos grupos (dos máquinas, dos equipos, dos ciudades). Se construye un intervalo para μ₁ − μ₂.
 
-- Si el intervalo tiene **los dos extremos positivos**, la media del grupo 1 es mayor.
-- Si tiene **los dos negativos**, la del grupo 2 es mayor.
-- Si **contiene el 0** (un extremo negativo y otro positivo), no podemos decir que sean distintas.
+**Cómo se interpreta.** Lo decisivo es la posición del 0:
+
+- Los dos límites positivos: la media del grupo 1 es mayor.
+- Los dos límites negativos: la media del grupo 2 es mayor.
+- El intervalo contiene el 0: no hay evidencia de que las medias sean distintas.
 
 ### Con las dos varianzas conocidas
 
 $$IC_{1-\alpha}(\mu_1-\mu_2)=\left((\bar{x}_1-\bar{x}_2)\;\pm\; z_{1-\alpha/2}\cdot\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}\right)$$
 
-**Ejemplo de clase.** Dos máquinas. Máquina 1: n₁ = 40 piezas, media 105, σ₁ = 8. Máquina 2: n₂ = 35, media 98, σ₂ = 6.
+**Ejemplo.** Máquina 1: n₁ = 40, media 105, σ₁ = 8. Máquina 2: n₂ = 35, media 98, σ₂ = 6.
 
 - Diferencia de medias: 105 − 98 = **7**.
-- Error típico: √(8²/40 + 6²/35) = √(1,6 + 1,0286) = √2,6286 = **1,6213**.
+- Error típico: √(64/40 + 36/35) = √(1,6 + 1,0286) = √2,6286 = **1,6213**.
 
 | Confianza | z | Margen | Intervalo |
 |:---|---:|---:|:---|
@@ -235,27 +217,21 @@ $$IC_{1-\alpha}(\mu_1-\mu_2)=\left((\bar{x}_1-\bar{x}_2)\;\pm\; z_{1-\alpha/2}\c
 | 95 % | 1,96 | 3,1777 | **(3,82; 10,18)** |
 | 99 % | 2,575 | 4,1748 | **(2,83; 11,17)** |
 
-Los tres intervalos son **positivos**: el 0 no está dentro. La máquina 1 produce más de media que la 2.
-
-::: {custom-style="Ojo"}
-**⚠️ Errata de los apuntes.** En la lista de datos de la máquina 2 pone σ₁ = 6 y n₁ = 35. Son σ₂ y n₂. Las cuentas sí están bien.
-:::
+Los tres intervalos son positivos: la máquina 1 produce más de media. (En los apuntes, los datos de la máquina 2 aparecen como σ₁ y n₁; son σ₂ y n₂.)
 
 ### Con varianzas desconocidas pero iguales
 
-Si no conocemos las σ pero podemos suponer que son iguales, se juntan las dos cuasivarianzas en una sola, la **varianza combinada** $S_p^2$, y se usa la t con **n₁ + n₂ − 2** grados de libertad:
+Si las varianzas son desconocidas pero se suponen iguales, las dos cuasivarianzas se combinan en la **varianza combinada** $S_p^2$ y se usa la t con **n₁ + n₂ − 2** grados de libertad:
 
 $$S_p^2=\frac{(n_1-1)\,s_1^2+(n_2-1)\,s_2^2}{n_1+n_2-2} \qquad IC_{1-\alpha}(\mu_1-\mu_2)=\left((\bar{x}_1-\bar{x}_2)\;\pm\; t_{n_1+n_2-2,\;1-\alpha/2}\cdot S_p\cdot\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}\right)$$
 
-$S_p^2$ es una **media ponderada** de las dos cuasivarianzas: pesa más la del grupo con más datos.
+$S_p^2$ es una media ponderada de las dos cuasivarianzas: pesa más la del grupo con más datos.
 
-**Ejemplo de clase.** Productividad de dos equipos.
-Grupo A: 78, 82, 75, 80, 79, 77, 81, 76 (n = 8).
-Grupo B: 72, 70, 74, 69, 71, 73, 68 (n = 7).
+**Ejemplo.** Productividad de dos equipos. Grupo A: 78, 82, 75, 80, 79, 77, 81, 76 (n = 8). Grupo B: 72, 70, 74, 69, 71, 73, 68 (n = 7).
 
-- Medias: A = 628 / 8 = **78,5**; B = 497 / 7 = **71**. Diferencia: **7,5**.
-- Cuasivarianzas: $s_A^2$ = 42 / 7 = **6**; $s_B^2$ = 28 / 6 = **4,667**.
-- Varianza combinada: $S_p^2$ = (7 · 6 + 6 · 4,667) / 13 = (42 + 28) / 13 = **5,385**, así que $S_p$ = 2,3205.
+- Medias: A = 628/8 = **78,5**; B = 497/7 = **71**. Diferencia: **7,5**.
+- Cuasivarianzas: $s_A^2$ = 42/7 = **6**; $s_B^2$ = 28/6 = **4,667**.
+- Varianza combinada: $S_p^2$ = (7 · 6 + 6 · 4,667)/13 = 70/13 = **5,385**; $S_p$ = 2,3205.
 - Error típico: 2,3205 · √(1/8 + 1/7) = 2,3205 · 0,5175 = **1,2009**.
 - Grados de libertad: 8 + 7 − 2 = **13**.
 
@@ -265,221 +241,201 @@ Grupo B: 72, 70, 74, 69, 71, 73, 68 (n = 7).
 | 95 % | 2,160 | 2,594 | **(4,91; 10,09)** |
 | 99 % | 3,012 | 3,617 | **(3,88; 11,12)** |
 
-Todos positivos: el grupo A tiene más productividad media que el B.
+Todos los intervalos son positivos: el grupo A tiene mayor productividad media. (Los apuntes redondean $S_p^2$ a 5,38 y obtienen intervalos que difieren en la tercera cifra decimal.)
+
+**Pasos para resolver un ejercicio.**
+
+1. Para cada grupo: n, media y cuasivarianza.
+2. Diferencia de medias.
+3. $S_p^2$ (o, si se conocen las varianzas, el error típico con σ₁² y σ₂²).
+4. Valor de la tabla: z, o t con n₁ + n₂ − 2 grados de libertad.
+5. Margen, límites y posición del 0.
 
 ::: {custom-style="Ojo"}
-**⚠️ Errata de los apuntes.** La fórmula escrita de $S_p^2$ pone 6² y 4,66², como si 6 y 4,66 fueran desviaciones. Son **cuasivarianzas** y van **sin elevar al cuadrado**: (7 · 6 + 6 · 4,667) / 13 = 5,38, que es el resultado que dan los apuntes. Al final, sus intervalos (5,374; 9,626), (4,905; 10,094) y (3,882; 11,117) se diferencian de estos en la tercera cifra decimal, porque redondean $S_p^2$ a 5,38.
-:::
-
-::: {custom-style="Mano"}
-**✍️ A mano: una tabla de dos columnas.** Para cada grupo apunta n, media y cuasivarianza. Con eso ya tienes todo: diferencia de medias, $S_p^2$, grados de libertad y error típico. Haz las cuentas de cada grupo por separado y no mezcles los números.
+**⚠️ Cuasivarianza o desviación.** En $S_p^2$, las cuasivarianzas se usan tal cual; si el enunciado da desviaciones, se elevan al cuadrado. La fórmula escrita en los apuntes eleva 6 y 4,66 al cuadrado, pero son cuasivarianzas; el resultado que dan (5,38) es el correcto.
 :::
 
 ## 7.8. Intervalo para una proporción
 
-Para una proporción (porcentaje de "sí"), la estimación es p̂ y su error típico es √(p̂(1 − p̂)/n). Se usa siempre la **z**:
+**Fórmula.** La estimación es p̂ y su error típico, √(p̂(1 − p̂)/n). Se usa siempre z:
 
 $$IC_{1-\alpha}(p)=\left(\hat{p}\;\pm\; z_{1-\alpha/2}\cdot\sqrt{\frac{\hat{p}\,(1-\hat{p})}{n}}\right)$$
 
-**Ejemplo de clase.** De 50 empleados, 34 prefieren la jornada híbrida. IC al 95 %.
+**Ejemplo.** De 50 empleados, 34 prefieren la jornada híbrida. IC al 95 %:
 
-- p̂ = 34 / 50 = **0,68**.
-- Error típico: √(0,68 · 0,32 / 50) = √0,004352 = **0,066**.
+- p̂ = 34/50 = **0,68**.
+- Error típico: √(0,68 · 0,32/50) = √0,004352 = **0,066**.
 - Margen: 1,96 · 0,066 = 0,1293.
-- Intervalo: (0,68 − 0,1293; 0,68 + 0,1293) = **(0,5507; 0,8093)**.
+- Intervalo: **(0,5507; 0,8093)**.
 
-Con un 95 % de confianza, entre el **55 % y el 81 %** de la plantilla prefiere la jornada híbrida.
+Interpretación: con un 95 % de confianza, entre el **55 % y el 81 %** de la plantilla prefiere la jornada híbrida.
 
-En el archivo de Excel de clase el mismo ejemplo está hecho al **99 %**: con z = 2,576 sale **(0,5101; 0,8499)**. El ejercicio de clase pide cambiar la confianza a 0,95 y comprobar que sale el de arriba.
+En el archivo de Excel de clase el mismo ejemplo está al **99 %** (z = 2,576): **(0,5101; 0,8499)**. El ejercicio de clase pide cambiar la confianza a 0,95 y comprobar el resultado anterior.
 
-::: {custom-style="Excel"}
-**🖥️ En Excel (como en el archivo de clase).** Confianza en C3 (0,95), α en C4 (`=1-C3`), 1 − α/2 en C5 (`=1-C4/2`), z en C6 (`=INV.NORM.ESTAND(C5)`), p̂ en C11 (`=34/50`) y n en C12 (50). Límites: `=C11-C6*RAIZ(C11*(1-C11)/C12)` y `=C11+C6*RAIZ(C11*(1-C11)/C12)`.
-:::
+**En Excel (archivo de clase).** Confianza en C3 (0,95); α en C4: `=1-C3`; 1 − α/2 en C5: `=1-C4/2`; z en C6: `=INV.NORM.ESTAND(C5)`; p̂ en C11: `=34/50`; n en C12: 50. Límites: `=C11-C6*RAIZ(C11*(1-C11)/C12)` y `=C11+C6*RAIZ(C11*(1-C11)/C12)`.
 
 ::: {custom-style="Ojo"}
-**⚠️ La proporción, en decimal.** 68 % se escribe 0,68 dentro de la fórmula. Si metes 68, la raíz sale imposible (68 · (1 − 68) es negativo).
+**⚠️ La proporción se escribe en decimal** (0,68, no 68). Con 68, el producto p̂(1 − p̂) es negativo y la raíz no existe.
 :::
 
 ## 7.9. Qué es un contraste de hipótesis
 
-Un **contraste de hipótesis** sirve para decidir si los datos **apoyan o no** una afirmación sobre la población. Funciona como un **juicio**:
+**Qué es.** Un procedimiento para decidir si los datos **apoyan o no** una afirmación sobre la población. Su lógica es la de un juicio: el acusado es inocente mientras no se demuestre lo contrario; en un contraste, la **hipótesis nula H₀** se mantiene mientras los datos no aporten evidencia en su contra.
 
-- En un juicio, el acusado es **inocente hasta que se demuestre lo contrario**.
-- En un contraste, la **hipótesis nula, H₀,** se da por buena **hasta que los datos demuestren lo contrario**.
+**Las dos hipótesis.**
 
-Siempre hay dos hipótesis, y no son intercambiables:
-
-- **H₀ (hipótesis nula):** la posición de partida. Siempre lleva el **igual**: "la media es 7", "las dos medias son iguales".
-- **H₁ (hipótesis alternativa):** lo que queremos **probar**. Lleva **distinto, mayor que o menor que**.
+- **H₀ (hipótesis nula):** la posición de partida. Siempre contiene la igualdad: «la media es 7», «las dos medias son iguales».
+- **H₁ (hipótesis alternativa):** lo que se quiere demostrar. Contiene «distinto de», «mayor que» o «menor que».
 
 ### Cómo escribir H₁ a partir del enunciado
 
-| El enunciado dice... | H₁ | Se lee | Tipo |
+| El enunciado dice | H₁ | Se lee | Tipo |
 |:---|:---|:---|:---|
-| "es **distinta** de 7", "**difiere**", "hay **diferencias**" | μ ≠ 7 | distinto de 7 | **Bilateral** (las dos colas) |
-| "es **superior** a", "**mayor** que", "**más** de" | μ > 7 | mayor que 7 | **Unilateral** |
-| "es **inferior** a", "**menor** que", "**menos** de" | μ < 7 | menor que 7 | **Unilateral** |
+| «es **distinta** de 7», «**difiere**», «hay **diferencias**» | μ ≠ 7 | distinto de 7 | **Bilateral** |
+| «es **superior** a», «**mayor** que», «**más** de» | μ > 7 | mayor que 7 | **Unilateral** |
+| «es **inferior** a», «**menor** que», «**menos** de» | μ < 7 | menor que 7 | **Unilateral** |
 
-**Ejemplo.** "¿Hay evidencia de que más del 40 % votará al candidato?" → H₀: p = 0,4 frente a H₁: p > 0,4 (mayor que 0,4).
+**Ejemplo.** «¿Hay evidencia de que más del 40 % votará al candidato?» → H₀: p = 0,4 frente a H₁: p > 0,4 (mayor que 0,4).
 
-::: {custom-style="Truco"}
-**💡 Lo que quieres demostrar va en H₁.** Igual que en un juicio la fiscalía tiene que probar la culpa, en un contraste los datos tienen que probar H₁. H₀ es "no pasa nada", "todo sigue igual", "no hay diferencia".
-:::
+**Regla.** Lo que se quiere demostrar va en H₁. H₀ es la ausencia de efecto o de diferencia.
 
-Hay dos grandes tipos: los **paramétricos**, sobre un parámetro (una media, una proporción, una varianza), que son los que vemos, y los **no paramétricos**, sobre la forma de los datos (si son normales, si son independientes).
+**Tipos de contraste.** Los **paramétricos** se refieren a un parámetro (media, proporción, varianza) y son los que se estudian en este tema. Los **no paramétricos** se refieren a la forma de la distribución (normalidad, independencia).
 
 ## 7.10. Los dos errores, α y el p-valor
 
 ### Los dos errores posibles
 
-Al decidir con una muestra, podemos equivocarnos de dos formas:
-
-| Decisión \\ Realidad | H₀ es verdad | H₀ es falsa |
+| Decisión \\ Realidad | H₀ verdadera | H₀ falsa |
 |:---|:---|:---|
-| **Rechazo H₀** | ❌ **Error tipo I** | ✅ Bien |
-| **No rechazo H₀** | ✅ Bien | ❌ **Error tipo II** |
+| **Rechazar H₀** | ❌ **Error tipo I** | ✅ Correcto |
+| **No rechazar H₀** | ✅ Correcto | ❌ **Error tipo II** |
 
-Con el juicio:
+En términos del juicio: el **error tipo I** equivale a condenar a un inocente (rechazar H₀ siendo verdadera) y se considera el más grave; el **error tipo II**, a absolver a un culpable (no rechazar H₀ siendo falsa).
 
-- **Error tipo I = condenar a un inocente.** Rechazar H₀ cuando era verdad. Se considera el más grave.
-- **Error tipo II = absolver a un culpable.** No rechazar H₀ cuando era falsa.
-
-Con una muestra fija, si bajas uno, sube el otro. **La única forma de bajar los dos a la vez es tomar una muestra más grande.**
+Con un tamaño de muestra fijo, reducir uno aumenta el otro. **Solo aumentando el tamaño de la muestra se reducen ambos.**
 
 ### α, el nivel de significación
 
-**α** es la probabilidad máxima de Error tipo I que aceptamos. Se fija **antes** de mirar los datos. Los valores habituales son 0,10, 0,05 y 0,01. **Si no dicen nada, α = 0,05.**
+**α** es la probabilidad máxima de error tipo I que se acepta. Se fija **antes** de analizar los datos. Valores habituales: 0,10, 0,05 y 0,01. **Si el enunciado no lo indica, α = 0,05.**
 
 ### El p-valor y la regla de decisión
 
-El **p-valor** sale de los datos (en este curso te lo dan, o lo calcula un programa). Es la probabilidad de obtener un resultado tan raro como el de la muestra **si H₀ fuera verdad**. Siempre está entre 0 y 1.
+**Qué es el p-valor.** La probabilidad de obtener un resultado tan extremo como el de la muestra **si H₀ fuera verdadera**. Siempre está entre 0 y 1. En este curso, el p-valor lo da el enunciado (o un programa).
 
-- **p-valor pequeño** → lo que hemos visto sería muy raro si H₀ fuera verdad → **pruebas contra H₀**.
-- **p-valor grande** → lo que hemos visto es normal con H₀ → **no hay pruebas** contra ella.
+- p-valor pequeño: el resultado sería muy improbable si H₀ fuera cierta → evidencia contra H₀.
+- p-valor grande: el resultado es compatible con H₀ → no hay evidencia contra ella.
 
-La regla es una sola. Compara el p-valor con α:
+**Regla de decisión.**
 
-| Si... | Decisión |
+| Si el p-valor… | Decisión |
 |:---|:---|
-| p-valor **menor o igual que** α | **Se rechaza H₀**: hay evidencia a favor de H₁ |
-| p-valor **mayor que** α | **No se rechaza H₀**: no hay evidencia suficiente |
+| es **menor o igual que** α | **Se rechaza H₀**: hay evidencia a favor de H₁ |
+| es **mayor que** α | **No se rechaza H₀**: no hay evidencia suficiente |
 
-::: {custom-style="Truco"}
-**💡 La frase para recordarlo.** "**Si el p es bajo, H₀ abajo.**" Un p-valor pequeño tumba a H₀.
-:::
-
-::: {custom-style="Ojo"}
-**⚠️ "No rechazar" no es "demostrar".** Si no se rechaza H₀, **no** hemos probado que sea verdad: solo que no hay pruebas suficientes en contra. Igual que un "no culpable" no demuestra la inocencia. Escribe siempre "**no se rechaza H₀**", nunca "se acepta H₀ porque es verdad".
-:::
-
-Los p-valores entre 0,01 y 0,10 son una zona gris: según el α que se elija, se rechaza o no. En esos casos, los datos **no son concluyentes**, y lo prudente es tomar una muestra mayor.
+Los p-valores entre 0,01 y 0,10 son poco concluyentes: la decisión depende del α elegido. En esos casos conviene aumentar la muestra.
 
 ### Cómo escribir la conclusión
 
-Siempre con la misma plantilla, en tres frases:
+1. **Comparar:** «Como el p-valor (0,021) es menor que α (0,05)…».
+2. **Decidir:** «…se rechaza H₀».
+3. **Interpretar en el contexto del enunciado:** «Hay evidencia estadística de que el salario medio de Ventas es mayor que el de Administración».
 
-1. **Compara:** "Como el p-valor (0,021) es menor que α (0,05)..."
-2. **Decide:** "...se rechaza H₀."
-3. **Explícalo con las palabras del enunciado:** "Hay evidencia estadística de que el salario medio de Ventas es mayor que el de Administración."
+::: {custom-style="Ojo"}
+**⚠️ No rechazar H₀ no demuestra que sea verdadera**, solo que no hay evidencia suficiente en su contra (como un veredicto de «no culpable»). La conclusión se redacta como «no se rechaza H₀», nunca como «se acepta H₀».
+:::
 
 ## 7.11. Contrastar con un intervalo de confianza
 
-Un intervalo de confianza también sirve para decidir un contraste **bilateral** (con "distinto de"):
+**Qué es.** Un intervalo de confianza permite resolver un contraste **bilateral** (con «distinto de»):
 
-- **El valor de H₀ está dentro del intervalo** → no se rechaza H₀.
-- **El valor de H₀ está fuera** → se rechaza H₀, con α = 1 − confianza (un IC del 95 % decide con α = 0,05).
+- El valor de H₀ está **dentro** del intervalo → no se rechaza H₀.
+- El valor de H₀ está **fuera** → se rechaza H₀, con α = 1 − confianza (un IC al 95 % decide con α = 0,05).
 
-Para comparar dos medias, el valor de H₀ es el **0** (que la diferencia sea 0 es que sean iguales).
+En la comparación de dos medias, el valor de H₀ es el **0** (diferencia nula).
 
-![Si el 0 está dentro del intervalo, no hay pruebas de diferencia](img/t7_ic_contraste.svg){width=60%}
+![Si el 0 está dentro del intervalo, no hay evidencia de diferencia](img/t7_ic_contraste.svg){width=60%}
 
-**Ejemplo de clase.** Un IC al 95 % para μ₁ − μ₂ es (2,3; 5,8). El 0 no está dentro: se rechaza H₀ al 5 %. Las medias son distintas (y la 1 es mayor, porque todo el intervalo es positivo).
+**Ejemplo.** IC al 95 % para μ₁ − μ₂ = (2,3; 5,8). El 0 queda fuera: se rechaza H₀ al 5 %. Las medias son distintas y la del grupo 1 es mayor (todo el intervalo es positivo).
 
 ::: {custom-style="Ojo"}
-**⚠️ Solo para contrastes bilaterales.** Si H₁ dice "mayor que" o "menor que", el intervalo normal no sirve para decidir. Hay que usar el p-valor.
+**⚠️ Solo para contrastes bilaterales.** Si H₁ es «mayor que» o «menor que», la decisión se toma con el p-valor.
 :::
 
 ## 7.12. Los contrastes de clase, uno a uno
 
-En este curso no se calcula el estadístico de contraste: **te dan el p-valor** y hay que plantear las hipótesis, decidir y explicar.
+En este curso no se calcula el estadístico de contraste: el enunciado da el **p-valor**, y hay que plantear las hipótesis, decidir e interpretar.
 
 ### Una media (bilateral)
 
-**Ejemplo de clase.** ¿La satisfacción media es **distinta** de 7? Muestra de 10 empleados: x̄ = 7,5; s = 0,366; p-valor = 0,0064.
+**Ejemplo.** ¿La satisfacción media es **distinta** de 7? Muestra de 10 empleados: x̄ = 7,5; s = 0,366; p-valor = 0,0064.
 
 - H₀: μ = 7 frente a H₁: μ ≠ 7 (distinta de 7).
 - 0,0064 es menor que 0,05 → **se rechaza H₀**.
-- Hay evidencia de que la satisfacción media es distinta de 7.
-- Con el intervalo: los apuntes dan IC al 95 % = (7,12; 7,88). El 7 no está dentro → misma decisión.
+- Conclusión: hay evidencia de que la satisfacción media es distinta de 7.
+- Con el intervalo: los apuntes dan IC al 95 % = (7,12; 7,88). El 7 queda fuera → misma decisión.
 
-::: {custom-style="Ojo"}
-**⚠️ Los números de este ejemplo no cuadran entre sí.** Con x̄ = 7,5, s = 0,366 y n = 10, el intervalo al 95 % sale 7,5 ± 2,262 · 0,366 / √10 = 7,5 ± 0,26 → **(7,24; 7,76)**, no (7,12; 7,88), y el p-valor sería todavía más pequeño que 0,0064. Seguramente el ejemplo mezcla datos de dos muestras. Da igual para lo importante: el 7 queda fuera del intervalo y el p-valor es menor que 0,05 en todos los casos, así que la decisión es la misma.
-:::
+**Nota.** Los datos de este ejemplo no son coherentes entre sí: con x̄ = 7,5, s = 0,366 y n = 10, el intervalo al 95 % es 7,5 ± 2,262 · 0,366/√10 = **(7,24; 7,76)** y el p-valor sería menor que 0,0064. La decisión no cambia.
 
 ### Diferencia de medias (unilateral)
 
-**Ejemplo de clase.** ¿El salario medio de Ventas (12 empleados, 2850 €) es **superior** al de Administración (10 empleados, 2600 €)? p-valor = 0,021.
+**Ejemplo.** ¿El salario medio de Ventas (12 empleados, 2850 €) es **superior** al de Administración (10 empleados, 2600 €)? p-valor = 0,021.
 
-- H₀: μ_V − μ_A = 0 frente a H₁: μ_V − μ_A > 0 (es decir, μ_V mayor que μ_A).
+- H₀: μ_V − μ_A = 0 frente a H₁: μ_V − μ_A > 0 (μ_V mayor que μ_A).
 - 0,021 es menor que 0,05 → **se rechaza H₀**.
-- Hay evidencia de que en Ventas se cobra más de media. (Aquí no se puede usar el intervalo, porque el contraste es unilateral.)
+- Conclusión: hay evidencia de que el salario medio de Ventas es mayor. Al ser unilateral, no se puede resolver con el intervalo.
 
 ### Diferencia de proporciones (bilateral)
 
-**Ejemplo de clase.** ¿El porcentaje de satisfechos **difiere** entre Madrid (68 de 100) y Barcelona (46 de 80)? p-valor = 0,037.
+**Ejemplo.** ¿El porcentaje de satisfechos **difiere** entre Madrid (68 de 100) y Barcelona (46 de 80)? p-valor = 0,037.
 
 - H₀: p_M − p_B = 0 frente a H₁: p_M − p_B ≠ 0.
-- 0,037 es menor que 0,05 → **se rechaza H₀**. Las proporciones son distintas.
+- 0,037 es menor que 0,05 → **se rechaza H₀**: las proporciones son distintas.
 
-**El ejercicio de los apuntes.** ¿Y para saber si en Madrid hay **más** satisfechos que en Barcelona? H₀: p_M − p_B = 0 frente a **H₁: p_M − p_B > 0** (Madrid mayor que Barcelona). Es unilateral.
+**Ejercicio de los apuntes.** Para contrastar si en Madrid hay **más** satisfechos que en Barcelona: H₀: p_M − p_B = 0 frente a **H₁: p_M − p_B > 0** (unilateral).
 
 ### Igualdad de varianzas
 
-**Ejemplo de clase.** ¿La variabilidad de los salarios es distinta en Producción (12 empleados, s = 420) y Marketing (10 empleados, s = 300)? El estadístico sigue una **F de Fisher-Snedecor** con 11 y 9 grados de libertad. p-valor = 0,045.
+**Ejemplo.** ¿La variabilidad de los salarios es distinta en Producción (12 empleados, s = 420) y Marketing (10 empleados, s = 300)? El estadístico sigue una **F de Fisher-Snedecor** con 11 y 9 grados de libertad. p-valor = 0,045.
 
 - H₀: σ₁² = σ₂² frente a H₁: σ₁² ≠ σ₂².
-- Con **α = 0,05**: 0,045 es menor que 0,05 → **se rechaza H₀**. Las varianzas son distintas.
-- Con **α = 0,01**: 0,045 es mayor que 0,01 → **no se rechaza H₀**. No hay pruebas suficientes.
+- Con **α = 0,05**: 0,045 es menor que 0,05 → **se rechaza H₀**.
+- Con **α = 0,01**: 0,045 es mayor que 0,01 → **no se rechaza H₀**.
 
-::: {custom-style="Idea"}
-**🧠 Lo que enseña este último ejemplo.** **El mismo p-valor puede llevar a decisiones distintas** según el α. Con un α más pequeño (más exigente) hacen falta más pruebas para rechazar H₀. Por eso hay que fijar α **antes** de mirar los datos.
-:::
+El mismo p-valor puede llevar a decisiones distintas según α. Por eso α se fija antes de analizar los datos.
 
-::: {custom-style="Excel"}
-**🖥️ En Excel.** Con los datos en dos columnas, el p-valor de la diferencia de medias sale con `=PRUEBA.T(rango1;rango2;colas;tipo)`: colas = 1 (unilateral) o 2 (bilateral); tipo = 2 (varianzas iguales). El de igualdad de varianzas, con `=PRUEBA.F.N(rango1;rango2)`.
-:::
+**En Excel.** Con los datos en dos columnas: p-valor de la diferencia de medias, `=PRUEBA.T(rango1;rango2;colas;tipo)` (colas: 1 unilateral, 2 bilateral; tipo 2: varianzas iguales). Igualdad de varianzas: `=PRUEBA.F.N(rango1;rango2)`.
 
 ## 7.13. ¿Qué intervalo uso?
 
-| Te piden un intervalo para... | Y te dan... | Fórmula | Valor de la tabla |
+| Intervalo para… | Datos | Fórmula | Valor de la tabla |
 |:---|:---|:---|:---|
 | Una **media** | σ de la población | x̄ ± z · σ/√n | z (normal) |
 | Una **media** | Solo la muestra, o s | x̄ ± t · s/√n | t con n − 1 g.l. |
-| Una **proporción** | Número de "sí" y n | p̂ ± z · √(p̂(1 − p̂)/n) | z (normal) |
+| Una **proporción** | Respuestas afirmativas y n | p̂ ± z · √(p̂(1 − p̂)/n) | z (normal) |
 | **Diferencia de medias** | σ₁ y σ₂ | (x̄₁ − x̄₂) ± z · √(σ₁²/n₁ + σ₂²/n₂) | z (normal) |
-| **Diferencia de medias** | s₁ y s₂, "varianzas iguales" | (x̄₁ − x̄₂) ± t · S_p · √(1/n₁ + 1/n₂) | t con n₁ + n₂ − 2 g.l. |
+| **Diferencia de medias** | s₁ y s₂, varianzas iguales | (x̄₁ − x̄₂) ± t · S_p · √(1/n₁ + 1/n₂) | t con n₁ + n₂ − 2 g.l. |
 
-::: {custom-style="Truco"}
-**💡 Tres preguntas en orden.** 1) ¿Media, proporción o diferencia? 2) ¿Conozco σ de la población? (sí → z; no → t). 3) ¿Qué confianza? → 1 − α/2 → la tabla.
-:::
+**Pasos para elegir.**
+
+1. ¿Media, proporción o diferencia de medias?
+2. ¿Se conoce σ de la población? Sí → z; no → t.
+3. Nivel de confianza → 1 − α/2 → valor de la tabla.
 
 ## ✔ Comprueba que sabes hacer (Tema 7)
 
-- Distinguir parámetro (de la población) y estimación (de la muestra), y calcular x̄, la cuasivarianza y p̂.
-- Pasar de la confianza a α, α/2 y 1 − α/2, y sacar z de la tabla de la normal o t de la tabla de la t.
-- Elegir el intervalo correcto (z o t; una media, una proporción o una diferencia) y calcularlo.
-- Explicar qué significa un intervalo al 95 % y qué lo hace más ancho o más estrecho.
+- Distinguir parámetro (población) y estimación (muestra), y calcular x̄, la cuasivarianza y p̂.
+- Pasar de la confianza a α, α/2 y 1 − α/2, y obtener z de la tabla de la normal o t de la tabla de la t.
+- Elegir el intervalo adecuado (z o t; media, proporción o diferencia) y calcularlo.
+- Explicar qué significa un intervalo al 95 % y de qué depende su amplitud.
 - Calcular el tamaño de muestra necesario para un margen de error.
-- Escribir H₀ y H₁ a partir del enunciado y decir si el contraste es bilateral o unilateral.
-- Decidir con el p-valor y α, y escribir la conclusión con las palabras del enunciado.
-- Decidir un contraste bilateral mirando si el valor de H₀ (o el 0) está dentro del intervalo.
-- Explicar los errores de tipo I y II con el ejemplo del juicio.
+- Escribir H₀ y H₁ a partir del enunciado e identificar si el contraste es bilateral o unilateral.
+- Decidir con el p-valor y α, y redactar la conclusión en el contexto del enunciado.
+- Resolver un contraste bilateral comprobando si el valor de H₀ (o el 0) está dentro del intervalo.
+- Explicar los errores de tipo I y II.
 
 # Boletín del Tema 7, resuelto
 
-::: {custom-style="Idea"}
-**🧠 Cómo usar este boletín.** En cada apartado, antes de calcular: ¿qué parámetro (media, proporción, diferencia)? ¿z o t? ¿qué confianza? Escríbelo en una línea y después haz la cuenta. Los apuntes dan las soluciones de los intervalos; aquí tienes el camino completo.
-:::
+**Cómo usar este boletín.** Antes de calcular, conviene fijar tres datos: el parámetro (media, proporción o diferencia), la tabla (z o t) y el nivel de confianza. Los apuntes dan las soluciones de los intervalos; aquí se desarrolla el procedimiento completo.
 
 ## Ejercicio 1. Encuesta electoral
 
@@ -487,7 +443,7 @@ En este curso no se calcula el estadístico de contraste: **te dan el p-valor** 
 De 600 personas con derecho a voto, 270 dicen que apoyarán a un candidato. a) Intervalo de confianza al 95 % para la proporción de votantes que lo apoyan. b) ¿Hay evidencia de que la proporción de votantes a favor será superior al 40 %? Plantea el contraste e interpreta un p-valor de 0,0062 con α = 0,05.
 :::
 
-**a)** Intervalo para una **proporción** → z.
+**a)** Intervalo para una **proporción**: se usa z.
 
 - p̂ = 270 / 600 = **0,45**.
 - Error típico: √(0,45 · 0,55 / 600) = √0,0004125 = **0,0203**.
@@ -496,11 +452,9 @@ De 600 personas con derecho a voto, 270 dicen que apoyarán a un candidato. a) I
 
 Con un 95 % de confianza, entre el 41 % y el 49 % de los votantes apoya al candidato.
 
-**b)** "Superior al 40 %" → unilateral. H₀: p = 0,4 frente a **H₁: p > 0,4** (mayor que 0,4). El p-valor (0,0062) es menor que α (0,05) → **se rechaza H₀**. Hay evidencia estadística de que más del 40 % de los votantes apoyará al candidato.
+**b)** «Superior al 40 %»: contraste unilateral. H₀: p = 0,4 frente a **H₁: p > 0,4** (mayor que 0,4). El p-valor (0,0062) es menor que α (0,05), así que **se rechaza H₀**. Hay evidencia estadística de que más del 40 % de los votantes apoyará al candidato.
 
-::: {custom-style="Otra"}
-Los apuntes dan como solución (0,4106; 0,4899). La diferencia está en la cuarta cifra decimal: esa solución está calculada con otro método (el de Wilson, el que usa R por defecto). Con la fórmula del tema sale (0,4102; 0,4898). En el examen, la de la fórmula.
-:::
+**Nota.** Los apuntes dan como solución (0,4106; 0,4899). La diferencia, en la cuarta cifra decimal, se debe a que esa solución está calculada con otro método (el de Wilson, que usa R por defecto). Con la fórmula del tema se obtiene (0,4102; 0,4898), que es la que se usa en el examen.
 
 ## Ejercicio 2. Gasto en alimentación en dos ciudades
 
@@ -508,13 +462,13 @@ Los apuntes dan como solución (0,4106; 0,4899). La diferencia está en la cuart
 En dos ciudades se eligen 16 familias de cuatro personas y se anota su gasto semanal en alimentación. Ciudad 1: x̄₁ = 135, s₁ = 15. Ciudad 2: x̄₂ = 122, s₂ = 10 (cuasidesviaciones típicas). Poblaciones normales, independientes y con varianzas iguales. a) IC al 95 % para el gasto medio de la ciudad 1. b) IC al 90 % para la diferencia de gasto medio. ¿Se puede concluir que el gasto medio es igual en las dos ciudades?
 :::
 
-**a)** Una **media** sin σ de la población → **t** con 16 − 1 = 15 g.l. Al 95 % → columna 0,975: t = **2,131**.
+**a)** Una **media** sin σ de la población: **t** con 16 − 1 = 15 g.l. Al 95 %, columna 0,975: t = **2,131**.
 
 - Error típico: 15 / √16 = 15 / 4 = **3,75**.
 - Margen: 2,131 · 3,75 = 7,99.
 - IC = (135 − 7,99; 135 + 7,99) = **(127,01; 142,99)**, aproximadamente **(127; 143)**.
 
-**b)** **Diferencia de medias**, varianzas iguales y desconocidas → **t** con 16 + 16 − 2 = 30 g.l. Al 90 % → columna 0,95: t = **1,697**.
+**b)** **Diferencia de medias** con varianzas iguales y desconocidas: **t** con 16 + 16 − 2 = 30 g.l. Al 90 %, columna 0,95: t = **1,697**.
 
 - Diferencia: 135 − 122 = **13**.
 - Varianza combinada: $S_p^2$ = (15 · 15² + 15 · 10²) / 30 = (3375 + 1500) / 30 = **162,5** → $S_p$ = 12,748.
@@ -524,9 +478,7 @@ En dos ciudades se eligen 16 familias de cuatro personas y se anota su gasto sem
 
 El intervalo **no contiene el 0** (los dos extremos son positivos). **No** se puede concluir que el gasto sea igual: la ciudad 1 gasta más de media.
 
-::: {custom-style="Ojo"}
-**⚠️ Aquí s₁ y s₂ son desviaciones.** Por eso en $S_p^2$ sí se elevan al cuadrado: 15² = 225 y 10² = 100. Mira siempre si te dan la desviación (se eleva) o la varianza (no se eleva).
-:::
+**Desviaciones, no varianzas.** s₁ y s₂ son cuasidesviaciones típicas, así que en $S_p^2$ se elevan al cuadrado: 15² = 225 y 10² = 100. Si el enunciado diera cuasivarianzas, se usarían tal cual.
 
 ## Ejercicio 3. Botellas de leche
 
@@ -534,7 +486,7 @@ El intervalo **no contiene el 0** (los dos extremos son positivos). **No** se pu
 Una denuncia dice que las botellas de 1 litro de una marca no tienen un litro. Se miden 25 botellas y la media es 995 cm³. a) Si la capacidad es normal con desviación típica 19, IC al 99 % para la capacidad media. b) ¿Cuántas botellas habría que medir, como mínimo, para que, con media 995 cm³ y un 99 % de confianza, se pudiera afirmar que el denunciante tenía razón?
 :::
 
-**a)** Una **media** con σ **conocida** (19) → **z** = 2,575.
+**a)** Una **media** con σ **conocida** (19): **z** = 2,575.
 
 - Error típico: 19 / √25 = 19 / 5 = **3,8**.
 - Margen: 2,575 · 3,8 = 9,785.
@@ -542,7 +494,7 @@ Una denuncia dice que las botellas de 1 litro de una marca no tienen un litro. S
 
 El intervalo **contiene el 1000**: con 25 botellas no se puede afirmar que la media sea menor que un litro.
 
-**b)** El denunciante tendría razón si **todo** el intervalo quedara por debajo de 1000, es decir, si el límite de arriba fuera menor que 1000. Con media 995, eso pasa cuando el margen es menor que 5:
+**b)** El denunciante tendría razón si **todo** el intervalo quedara por debajo de 1000, es decir, si el límite de arriba fuera menor que 1000. Con media 995, esto ocurre cuando el margen es menor que 5:
 
 $$2{,}575\cdot\frac{19}{\sqrt{n}} < 5 \;\Rightarrow\; \sqrt{n} > \frac{2{,}575\cdot 19}{5}=9{,}785 \;\Rightarrow\; n > 95{,}75$$
 
@@ -554,15 +506,15 @@ Redondeando hacia arriba: **96 botellas**.
 El contenido de las latas es normal con desviación típica 0,03 litros. a) Con 25 latas se obtiene el intervalo (0,32; 0,34). ¿Qué nivel de confianza tiene? b) Se quiere un intervalo al 99 % con un margen de 0,03 litros como mucho a cada lado. ¿Cuántas latas hacen falta como mínimo?
 :::
 
-**a)** Este es **al revés**: conocemos el intervalo y buscamos la confianza.
+**a)** El planteamiento es el inverso: se conoce el intervalo y se busca la confianza.
 
 - La media está en el centro: (0,32 + 0,34) / 2 = **0,33**. El margen es la mitad del ancho: (0,34 − 0,32) / 2 = **0,01**.
 - Error típico: 0,03 / √25 = 0,03 / 5 = **0,006**.
-- Margen = z · error típico → z = 0,01 / 0,006 = **1,67**.
-- En la tabla, P(Z ≤ 1,67) = 0,9525. Eso es 1 − α/2, así que α/2 = 0,0475 y α = 0,095.
+- Como margen = z · error típico, z = 0,01 / 0,006 = **1,67**.
+- En la tabla, el área a la izquierda de 1,67 es 0,9525. Eso es 1 − α/2, así que α/2 = 0,0475 y α = 0,095.
 - Confianza: 1 − 0,095 = **0,905 → 90,5 %**.
 
-(Los apuntes dan 90,4 %: es el mismo resultado sin redondear z a 1,67. Las dos respuestas valen.)
+(Los apuntes dan 90,4 %, que es el mismo cálculo sin redondear z a 1,67. Ambas respuestas son válidas.)
 
 **b)** Tamaño de muestra con z = 2,575, σ = 0,03 y E = 0,03:
 
@@ -570,9 +522,7 @@ $$n \geq \left(\frac{2{,}575\cdot 0{,}03}{0{,}03}\right)^2 = 2{,}575^2 = 6{,}63$
 
 Redondeando hacia arriba: **7 latas**.
 
-::: {custom-style="Mano"}
-**✍️ Para sacar la confianza de un intervalo:** centro = media; mitad del ancho = margen; margen entre error típico = z; tabla → 1 − α/2; y de ahí la confianza: 1 − α = 2 · (tabla) − 1. Con 0,9525: 2 · 0,9525 − 1 = 0,905.
-:::
+**Procedimiento para obtener la confianza de un intervalo.** Centro = media; mitad de la amplitud = margen; margen / error típico = z; la tabla da 1 − α/2; confianza = 2 · (valor de la tabla) − 1. Con 0,9525: 2 · 0,9525 − 1 = 0,905.
 
 ## Ejercicio 5. Fumadores en el aeropuerto
 
@@ -580,7 +530,7 @@ Redondeando hacia arriba: **7 latas**.
 De 5367 usuarios del aeropuerto de Peinador, 714 son fumadores. a) IC al 95 % para la proporción de fumadores. b) Escribe el contraste para saber si hay evidencia de que la proporción de fumadores es inferior al 15 %. Interpreta un p-valor de 0,00025.
 :::
 
-**a)** **Proporción** → z = 1,96.
+**a)** **Proporción**: z = 1,96.
 
 - p̂ = 714 / 5367 = **0,1330**.
 - Error típico: √(0,1330 · 0,8670 / 5367) = **0,004636**.
@@ -589,8 +539,6 @@ De 5367 usuarios del aeropuerto de Peinador, 714 son fumadores. a) IC al 95 % pa
 
 Con un 95 % de confianza, entre el 12,4 % y el 14,2 % de los usuarios fuma.
 
-**b)** "Inferior al 15 %" → unilateral. H₀: p = 0,15 frente a **H₁: p < 0,15** (menor que 0,15). El p-valor (0,00025) es muchísimo menor que 0,05 (y que 0,01) → **se rechaza H₀**. Hay evidencia muy fuerte de que fuma menos del 15 % de los usuarios.
+**b)** «Inferior al 15 %»: contraste unilateral. H₀: p = 0,15 frente a **H₁: p < 0,15** (menor que 0,15). El p-valor (0,00025) es muy inferior a 0,05 (y a 0,01), así que **se rechaza H₀**. Hay evidencia muy fuerte de que fuma menos del 15 % de los usuarios.
 
-::: {custom-style="Otra"}
-Como en el ejercicio 1, la solución de los apuntes, (0,1242; 0,1424), está hecha con el método de Wilson. Con la fórmula del tema sale (0,1239; 0,1421).
-:::
+**Nota.** Como en el ejercicio 1, la solución de los apuntes, (0,1242; 0,1424), está hecha con el método de Wilson. Con la fórmula del tema se obtiene (0,1239; 0,1421).

@@ -90,7 +90,7 @@
 
 | Si el enunciado dice… | Te están pidiendo… | Cómo / dónde |
 |:---|:---|:---|
-| "al menos", "más de", "como mucho", "menos de" | Pasar a ≥, >, ≤ o < sin equivocarte con el número que entra | [Ver 6.1](#qué-es-una-variable-aleatoria) |
+| "al menos", "más de", "como mucho", "menos de" | Traducir a símbolos y decidir si el valor límite se incluye | [Ver 6.1](#qué-es-una-variable-aleatoria) |
 | Una tabla de valores y probabilidades; "número medio", "variabilidad" | **Media** Σ x·p y **varianza** Σ x²·p − μ² | [Ver 6.2](#variables-discretas-tabla-media-y-varianza) |
 | "todos los valores igual de probables entre a y b" | **Uniforme**: trozo ÷ total | [Ver 6.3](#variables-continuas-la-probabilidad-es-un-área) |
 | "¿cuántos grupos de k…?" | **Combinatorio** C(n, k) | Tecla nCr. [Ver 6.4](#contar-grupos-factorial-y-número-combinatorio) |

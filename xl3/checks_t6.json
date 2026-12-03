@@ -35,8 +35,8 @@
    "ok": 1,
    "explain": "«Más de 3» deja fuera el 3: 4, 5, 6… En una discreta, P(X > 3) = P(X ≥ 4).",
    "why": {
-    "0": "Con la rayita, el 3 entra. «Más de 3» no incluye el 3.",
-    "2": "Eso es «como mucho 3»."
+    "0": "El símbolo con raya incluye el 3, y «más de 3» no lo incluye.",
+    "2": "Ese símbolo corresponde a «como mucho 3»."
    },
    "data": null
   },
@@ -49,7 +49,7 @@
     "0 o 1"
    ],
    "ok": 0,
-   "explain": "«Como mucho», «como máximo», «a lo sumo» y «hasta»: el número entra y todo lo de debajo. P(X ≤ 2).",
+   "explain": "«Como mucho», «como máximo», «a lo sumo» y «hasta» incluyen el número y todos los valores inferiores: P(X ≤ 2).",
    "why": {
     "1": "Eso es «al menos 2».",
     "2": "Eso es «menos de 2»: el 2 no entra."
@@ -92,13 +92,13 @@
   },
   {
    "type": "num",
-   "q": "Con esa misma tabla, F(1) = P(X ≤ 1).",
+   "q": "Con esa misma tabla, F(1), la probabilidad acumulada hasta 1.",
    "ans": 0.9,
    "dec": 2,
    "alts": [
     [
      0.3,
-     "Eso es P(X = 1). F acumula: P(0) + P(1)."
+     "Eso es P(X = 1). F(1) acumula P(0) + P(1)."
     ]
    ],
    "explain": "0,6 + 0,3 = 0,9.",
@@ -122,7 +122,7 @@
   },
   {
    "type": "mc",
-   "q": "En una variable continua, P(X < 5) y P(X ≤ 5)…",
+   "q": "En una variable continua, la probabilidad de «menos de 5» y la de «5 o menos»…",
    "opts": [
     "Son iguales",
     "Se diferencian en P(X = 5)",
@@ -415,7 +415,7 @@
  "la-tabla-de-la-normal-paso-a-paso": [
   {
    "type": "num",
-   "q": "P(Z ≤ 1,23)",
+   "q": "Normal estándar: área a la izquierda de 1,23.",
    "ans": 0.8907,
    "dec": 4,
    "alts": [],
@@ -424,7 +424,7 @@
   },
   {
    "type": "num",
-   "q": "P(Z ≥ 0,5)",
+   "q": "Normal estándar: área a la derecha de 0,5.",
    "ans": 0.3085,
    "dec": 4,
    "alts": [
@@ -438,27 +438,27 @@
   },
   {
    "type": "num",
-   "q": "P(Z ≤ −2)",
+   "q": "Normal estándar: área a la izquierda de −2.",
    "ans": 0.0228,
    "dec": 4,
    "alts": [
     [
      0.9772,
-     "Eso es P(Z ≤ 2). Con el negativo: 1 − 0,9772."
+     "Eso es el área a la izquierda de 2. Con el negativo: 1 − 0,9772."
     ]
    ],
-   "explain": "Por simetría, P(Z ≤ −2) = P(Z ≥ 2) = 1 − 0,9772 = 0,0228.",
+   "explain": "Por simetría, el área a la izquierda de −2 es igual que la de la derecha de 2: 1 − 0,9772 = 0,0228.",
    "data": null
   },
   {
    "type": "num",
-   "q": "P(−1 ≤ Z ≤ 1)",
+   "q": "Normal estándar: área entre −1 y 1.",
    "ans": 0.6826,
    "dec": 4,
    "alts": [
     [
      0.8413,
-     "Eso es solo P(Z ≤ 1). Réstale P(Z ≤ −1) = 0,1587."
+     "Eso es solo el área a la izquierda de 1. Falta restar la de −1, 0,1587."
     ]
    ],
    "explain": "0,8413 − 0,1587 = 0,6826.",
@@ -481,7 +481,7 @@
   },
   {
    "type": "num",
-   "q": "X ~ N(100, 20). P(X ≤ 130)",
+   "q": "X ~ N(100, 20). Probabilidad de que X sea 130 o menos.",
    "ans": 0.9332,
    "dec": 4,
    "alts": [
@@ -533,13 +533,13 @@
   },
   {
    "type": "num",
-   "q": "Con esa aproximación, N(50, 5), ¿P(X > 60)?",
+   "q": "Con esa aproximación, N(50, 5), probabilidad de más de 60.",
    "ans": 0.0228,
    "dec": 4,
    "alts": [
     [
      0.9772,
-     "Eso es P(X ≤ 60). «Más de 60» es la cola de la derecha."
+     "Eso es «60 o menos». «Más de 60» es la cola de la derecha."
     ]
    ],
    "explain": "z = (60 − 50) / 5 = 2 → 1 − 0,9772 = 0,0228.",
@@ -566,26 +566,26 @@
  "comprueba-que-sabes-hacer-tema-6": [
   {
    "type": "mc",
-   "q": "«Al menos 3» en una discreta es…",
+   "q": "«Al menos 3» en una discreta incluye…",
    "opts": [
-    "P(X > 3)",
-    "P(X ≥ 3)",
-    "P(X < 3)"
+    "4, 5, 6…",
+    "3, 4, 5…",
+    "0, 1 y 2"
    ],
    "ok": 1,
-   "explain": "3, 4, 5…: el 3 entra.",
+   "explain": "El 3 se incluye: 3, 4, 5…",
    "why": {},
    "data": null
   },
   {
    "type": "num",
-   "q": "X ~ Bi(5; 0,4). P(X ≥ 1)",
+   "q": "X ~ Bi(5; 0,4). Probabilidad de al menos un éxito.",
    "ans": 0.9222,
    "dec": 4,
    "alts": [
     [
      0.0778,
-     "Eso es P(X = 0) = 0,6⁵. Al menos uno es 1 menos eso."
+     "Eso es P(X = 0) = 0,6⁵. «Al menos uno» es su complementario."
     ]
    ],
    "explain": "1 − 0,6⁵ = 1 − 0,0778 = 0,9222.",
@@ -593,13 +593,13 @@
   },
   {
    "type": "num",
-   "q": "X ~ N(20, 4). P(X ≥ 26)",
+   "q": "X ~ N(20, 4). Probabilidad de 26 o más.",
    "ans": 0.0668,
    "dec": 4,
    "alts": [
     [
      0.9332,
-     "Eso es P(X ≤ 26)."
+     "Eso es «26 o menos»."
     ]
    ],
    "explain": "z = 6/4 = 1,5 → 1 − 0,9332 = 0,0668.",
@@ -702,7 +702,7 @@
     "No"
    ],
    "ok": 1,
-   "explain": "Haría falta N ≥ 50 y N ≥ 10 · n = 40. Aquí N = 12: no se puede.",
+   "explain": "Haría falta que N fuera al menos 50 y al menos 10 · n = 40. Con N = 12 no se cumple.",
    "why": {},
    "data": null
   }

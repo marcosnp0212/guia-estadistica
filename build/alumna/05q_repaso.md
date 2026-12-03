@@ -179,119 +179,119 @@ Para quitar el efecto de la inflación, **se divide** entre el IPC: valor real =
 
 ## Tema 5: lo imprescindible
 
-Una probabilidad mide **cómo de posible** es algo: un número entre 0 (imposible) y 1 (seguro). Primer paso de cualquier ejercicio: **poner letras a los sucesos** y apuntar qué te dan.
+La probabilidad mide lo posible que es un suceso: un número entre 0 (imposible) y 1 (seguro). En todos los ejercicios, el primer paso es definir los sucesos con letras e identificar qué datos da el enunciado.
 
 ### Las palabras y sus símbolos
 
-- "A **o** B", "alguno" → unión, **A ∪ B**.
-- "A **y** B", "los dos" → intersección, **A ∩ B**.
-- "**no** A", "ninguno" → complementario, **Ā**.
-- "A **sabiendo que** B", "de los que son B, ¿cuántos…?" → condicionada, **P(A | B)**.
+- «A **o** B», «alguno» → unión, **A ∪ B**.
+- «A **y** B», «los dos» → intersección, **A ∩ B**.
+- «**no** A», «ninguno» → complementario, **Ā**.
+- «A **sabiendo que** B», «de los que son B, cuántos…» → probabilidad condicionada, **P(A | B)**.
 
 ### Las cuatro reglas
 
-- **Complementario:** P(Ā) = 1 − P(A). "Ninguno" = 1 − "alguno".
-- **Adición:** P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Se resta el centro porque se ha contado dos veces.
-- **Condicionada:** P(A | B) = P(A ∩ B) / P(B). Hacer zoom en el grupo B.
-- **Independencia:** P(A ∩ B) = P(A) · P(B). Si no se cumple, no son independientes.
+- **Complementario:** P(Ā) = 1 − P(A). P(ninguno) = 1 − P(alguno).
+- **Adición:** P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Se resta la intersección porque se ha sumado dos veces.
+- **Probabilidad condicionada:** P(A | B) = P(A ∩ B) / P(B). El total de referencia pasa a ser B.
+- **Independencia:** A y B son independientes si P(A ∩ B) = P(A) · P(B).
 
-**Ejemplo.** 20 empleados: 8 con liderazgo (A), 6 con negociación (B), 3 con las dos. Alguna: 8/20 + 6/20 − 3/20 = **0,55**. Ninguna: **0,45**. De los de negociación, ¿cuántos tienen liderazgo? P(A | B) = 3/6 = **0,5**.
+**Ejemplo.** 20 empleados: 8 con liderazgo (A), 6 con negociación (B), 3 con ambas. Alguna: 8/20 + 6/20 − 3/20 = **0,55**. Ninguna: **0,45**. Liderazgo entre quienes tienen negociación: P(A | B) = 3/6 = **0,5**.
 
 ### El árbol: probabilidad total y Bayes
 
-Cuando algo puede pasar **por varios caminos** (por grupos), se hace un árbol:
+Cuando un suceso puede ocurrir por varias vías (una por grupo), se usa un árbol:
 
-- **A lo largo de un camino, se multiplica.** Con experiencia y pasa: 0,6 · 0,8 = 0,48.
-- **Probabilidad total:** sumar todos los caminos que acaban igual. Pasa: 0,48 + 0,4 · 0,3 = **0,60**.
-- **Bayes** (del resultado al grupo, "si ha pasado, ¿qué probabilidad hay de que tuviera experiencia?"): **el camino que te interesa entre la total**. 0,48 / 0,60 = **0,80**.
+- **A lo largo de un camino se multiplica.** Con experiencia y supera la entrevista: 0,6 · 0,8 = 0,48.
+- **Probabilidad total:** suma de los caminos que terminan en el suceso. 0,48 + 0,4 · 0,3 = **0,60**.
+- **Bayes** (del resultado al grupo: si ha superado la entrevista, probabilidad de que tuviera experiencia): **camino del grupo / probabilidad total**. 0,48 / 0,60 = **0,80**.
 
 ### Venn con tres sucesos
 
-Se rellena **de dentro afuera**: el centro, las zonas de dos (restando el centro), las de uno (restando lo que ya está dentro) y, por último, lo de fuera. Los 8 trozos tienen que sumar 1 (o 100 %). Si no te dan el centro, se saca de la regla de la adición.
+Se rellena de dentro hacia fuera: centro, zonas de dos sucesos (restando el centro), zonas de un solo suceso y exterior. Las 8 zonas suman 1 (o 100 %). Si no se da el centro, se obtiene con la regla de la adición.
 
 ::: {custom-style="Ojo"}
-**⚠️ Las trampas del Tema 5.** **Incompatibles** (no pueden pasar a la vez, P(A ∩ B) = 0) no es lo mismo que **independientes** (uno no influye en el otro). **P(A | B) no es P(B | A)**: lo que va detrás de la barra es el grupo, y su probabilidad va abajo. Y en Bayes, el denominador es **la probabilidad total**, no 1.
+**⚠️ Errores frecuentes del Tema 5.** Incompatibles (no pueden ocurrir a la vez) no es lo mismo que independientes (uno no influye en el otro). P(A | B) no es P(B | A): el suceso que va detrás de la barra determina el denominador. En Bayes, el denominador es la probabilidad total.
 :::
 
 [Ver el Tema 5 completo](#tema-5.-introducción-al-cálculo-de-probabilidades)
 
 ## Tema 6: lo imprescindible
 
-Una **variable aleatoria** es un número que depende del azar: cuántos aprueban, cuántas quejas llegan, cuántos minutos se tarda. Primer paso de cualquier ejercicio: **escribir qué cuenta X y qué modelo sigue**, con sus números.
+Una **variable aleatoria** es un número que depende del azar: aprobados, quejas recibidas, minutos de espera. En todos los ejercicios, el primer paso es definir qué cuenta X e identificar su modelo con sus parámetros.
 
 ### Las palabras y los símbolos
 
-- "**al menos** 2", "2 o más" → **P(X ≥ 2)**: el 2 entra.
-- "**más de** 2" → **P(X > 2)**: el 2 no entra. En las discretas es P(X ≥ 3).
-- "**como mucho** 2", "a lo sumo", "hasta" → **P(X ≤ 2)**: 0, 1 o 2.
-- "**menos de** 2" → **P(X < 2)**: 0 o 1.
-- "**al menos uno**" → casi siempre al revés: **1 − P(X = 0)**.
+- «**Al menos** 2», «2 o más» → P(X ≥ 2): incluye el 2.
+- «**Más de** 2» → P(X > 2): no incluye el 2. En una discreta equivale a «3 o más».
+- «**Como mucho** 2», «a lo sumo 2», «hasta 2» → P(X ≤ 2): 0, 1 o 2.
+- «**Menos de** 2» → P(X < 2): 0 o 1.
+- «**Al menos uno**» → se calcula como 1 − P(X = 0).
 
 ### Qué modelo es
 
-| Pista en el enunciado | Modelo | Fórmula | Media · Varianza |
+| Indicio en el enunciado | Modelo | Fórmula | Media · Varianza |
 |:---|:---|:---|:---|
-| n pruebas, misma p ("el 10 % de…") | **Binomial** Bi(n, p) | C(n, x) · pˣ · qⁿ⁻ˣ | n·p · n·p·q |
-| De un grupo pequeño, sin devolver ("de 20, 12 son…") | **Hipergeométrica** | C(D, x) · C(N−D, n−x) / C(N, n) | n·p · n·p·q·(N−n)/(N−1) |
-| "En qué intento", "hasta el primer…" | **Geométrica** G(p) | qˣ · p (x = fracasos = intentos − 1) | q/p · q/p² |
-| Media por unidad de tiempo ("3 al mes") | **Poisson**(λ) | e⁻λ · λˣ / x! | λ · λ |
-| Algo que se mide, con media y desviación | **Normal** N(μ, σ) | tipificar y tabla | μ · σ² |
+| n pruebas con la misma p («el 10 % de…») | **Binomial** Bi(n, p) | C(n, x) · pˣ · qⁿ⁻ˣ | n·p · n·p·q |
+| Grupo pequeño, sin reemplazamiento («de 20, 12 son…») | **Hipergeométrica** | C(D, x) · C(N−D, n−x) / C(N, n) | n·p · n·p·q·(N−n)/(N−1) |
+| «En qué intento», «hasta el primer…» | **Geométrica** G(p) | qˣ · p (x = fracasos = intentos − 1) | q/p · q/p² |
+| Media por unidad de tiempo («3 al mes») | **Poisson**(λ) | e⁻λ · λˣ / x! | λ · λ |
+| Magnitud que se mide, con media y desviación | **Normal** N(μ, σ) | tipificar y tabla | μ · σ² |
 
-**Ejemplo.** El 5 % de las nóminas se retrasa; con 40 nóminas, ¿al menos 2? Bi(40; 0,05): 1 − 0,95⁴⁰ − 40 · 0,05 · 0,95³⁹ = **0,6009**.
+**Ejemplo.** El 5 % de las nóminas se retrasa; con 40 nóminas, probabilidad de al menos 2 retrasos. Bi(40; 0,05): 1 − 0,95⁴⁰ − 40 · 0,05 · 0,95³⁹ = **0,6009**.
 
 ### La normal y su tabla
 
-- **Tipificar:** z = (x − μ) / σ. La tabla da **el área a la izquierda**, P(Z ≤ z).
-- **A la derecha:** 1 − tabla. **Negativo:** P(Z ≤ −a) = 1 − P(Z ≤ a). **Entre dos:** resta de las dos.
-- **Al revés** (te dan el %): busca la probabilidad dentro de la tabla, lee z y **destipifica**: x = μ + z · σ. Para el 90 %, 95 % y 99 %: z = 1,28; 1,645 y 2,33.
-- **Regla:** μ ± 2σ tiene el 95,45 %; μ ± 3σ, el 99,73 %.
+- **Tipificar:** z = (x − μ)/σ. La tabla da el **área a la izquierda** de z.
+- **Área a la derecha:** 1 − valor de la tabla. **z negativo:** área a la izquierda de −a = 1 − área a la izquierda de a. **Entre dos valores:** diferencia de las dos áreas.
+- **Valor a partir de una probabilidad:** buscar la probabilidad en la tabla, leer z y destipificar: x = μ + z · σ. Para el 90 %, 95 % y 99 %: z = 1,28; 1,645 y 2,33.
+- **Regla:** entre μ − 2σ y μ + 2σ está el 95,45 %; entre μ − 3σ y μ + 3σ, el 99,73 %.
 
-**Ejemplo.** N(20, 5): P(X < 15) = P(Z < −1) = 1 − 0,8413 = **0,1587**.
+**Ejemplo.** N(20, 5), menos de 15: z = −1 → 1 − 0,8413 = **0,1587**.
 
 ### Aproximar por la normal
 
-Binomial con **n > 30** → N(n·p, √(n·p·q)). Poisson con **λ > 10** → N(λ, √λ). Se tipifica con esa media y esa desviación y se usa la tabla.
+Binomial con n mayor que 30 → N(n·p, √(n·p·q)). Poisson con λ mayor que 10 → N(λ, √λ). Se tipifica con esa media y esa desviación típica.
 
 ::: {custom-style="Ojo"}
-**⚠️ Las trampas del Tema 6.** "**Más de** 3" no incluye el 3. En la geométrica, **fracasos = intentos − 1**. En la Poisson, si cambia el intervalo **cambia λ** (3 al mes son 6 en dos meses). En la normal, **dibuja la campana** antes de mirar la tabla y comprueba si te dan σ o σ².
+**⚠️ Errores frecuentes del Tema 6.** «Más de 3» no incluye el 3. En la geométrica, número de fracasos = intentos − 1. En la Poisson, λ cambia con el intervalo (3 al mes son 6 en dos meses). En la normal, comprobar si el dato es σ o σ² antes de tipificar.
 :::
 
 [Ver el Tema 6 completo](#tema-6.-variables-aleatorias)
 
 ## Tema 7: lo imprescindible
 
-**Inferencia** = decir algo de la **población** con los datos de una **muestra**. Dos herramientas: el **intervalo de confianza** y el **contraste de hipótesis**.
+La **inferencia** extrae conclusiones sobre una **población** a partir de una **muestra**. Tiene dos herramientas: el intervalo de confianza y el contraste de hipótesis.
 
 ### Los intervalos de confianza
 
-Todos tienen la misma forma: **estimación ± (valor de la tabla) × (error típico)**.
+Todos tienen la misma estructura: **estimación ± (valor de la tabla) × (error típico)**.
 
-| Para... | Te dan... | Fórmula | Tabla |
+| Intervalo para | Datos | Fórmula | Tabla |
 |:---|:---|:---|:---|
 | Una media | σ de la población | x̄ ± z · σ/√n | z |
 | Una media | solo la muestra (s) | x̄ ± t · s/√n | t con n − 1 g.l. |
-| Una proporción | "sí" y n | p̂ ± z · √(p̂(1 − p̂)/n) | z |
+| Una proporción | respuestas afirmativas y n | p̂ ± z · √(p̂(1 − p̂)/n) | z |
 | Diferencia de medias | σ₁ y σ₂ | (x̄₁ − x̄₂) ± z · √(σ₁²/n₁ + σ₂²/n₂) | z |
-| Diferencia de medias | s₁, s₂ y "varianzas iguales" | (x̄₁ − x̄₂) ± t · S_p · √(1/n₁ + 1/n₂) | t con n₁ + n₂ − 2 g.l. |
+| Diferencia de medias | s₁, s₂ y varianzas iguales | (x̄₁ − x̄₂) ± t · S_p · √(1/n₁ + 1/n₂) | t con n₁ + n₂ − 2 g.l. |
 
-- **El valor de la tabla:** se busca 1 − α/2. Para 90 %, 95 % y 99 %: **z = 1,645; 1,96 y 2,575**. Con la t, la fila es los grados de libertad.
-- **Más confianza → más ancho. Más datos → más estrecho.**
-- **Tamaño de muestra:** n mayor o igual que (z · σ / E)², y **siempre hacia arriba**.
+- **Valor de la tabla:** el que deja 1 − α/2 a la izquierda. Para 90 %, 95 % y 99 %: z = 1,645; 1,96 y 2,575. En la t, la fila son los grados de libertad.
+- **Amplitud:** mayor confianza, intervalo más ancho; muestra mayor, intervalo más estrecho.
+- **Tamaño de muestra:** n al menos (z · σ / E)², redondeado hacia arriba.
 - **s** es la cuasidesviación típica (divide entre n − 1). En Excel, `DESVEST.M`.
 
 **Ejemplo.** σ = 3, n = 50, x̄ = 8,4, al 95 %: 8,4 ± 1,96 · 3/√50 = 8,4 ± 0,83 → **(7,57; 9,23)**.
 
 ### Los contrastes de hipótesis
 
-- **H₀** lleva el igual ("no pasa nada"). **H₁** es lo que se quiere probar: "distinto" (bilateral), "mayor que" o "menor que" (unilateral).
-- **Si el p-valor es menor o igual que α, se rechaza H₀.** Si es mayor, no se rechaza. Si no dicen nada, α = 0,05.
-- **Error tipo I** = rechazar H₀ siendo verdad (condenar a un inocente). Su probabilidad máxima es α. **Error tipo II** = no rechazarla siendo falsa (absolver a un culpable).
-- **Con un intervalo** (solo bilateral): si el valor de H₀ (o el 0, al comparar dos medias) está **dentro**, no se rechaza; si está **fuera**, se rechaza.
+- **H₀** contiene la igualdad (ausencia de efecto). **H₁** es lo que se quiere demostrar: «distinto de» (bilateral), «mayor que» o «menor que» (unilateral).
+- **Regla de decisión:** si el p-valor es menor o igual que α, se rechaza H₀; si es mayor, no se rechaza. Si no se indica, α = 0,05.
+- **Error tipo I:** rechazar H₀ siendo verdadera; su probabilidad máxima es α. **Error tipo II:** no rechazar H₀ siendo falsa.
+- **Con un intervalo** (solo contrastes bilaterales): si el valor de H₀ (o el 0, al comparar dos medias) está dentro, no se rechaza; si está fuera, se rechaza.
 
-**Conclusión en tres frases:** comparo ("0,021 es menor que 0,05"), decido ("se rechaza H₀") y lo explico con las palabras del enunciado.
+**Conclusión:** comparar («0,021 es menor que 0,05»), decidir («se rechaza H₀») e interpretar en el contexto del enunciado.
 
 ::: {custom-style="Ojo"}
-**⚠️ Las trampas del Tema 7.** Los grados de libertad de una media son **n − 1**, no n. Para un 95 % se busca **0,975**, no 0,95. Si te dan **cuasivarianzas**, en $S_p^2$ no se elevan al cuadrado; si te dan **desviaciones**, sí. "No se rechaza H₀" **no** demuestra que H₀ sea verdad.
+**⚠️ Errores frecuentes del Tema 7.** Los grados de libertad de una media son n − 1. Para un 95 % se busca 0,975, no 0,95. En $S_p^2$, las cuasivarianzas no se elevan al cuadrado y las desviaciones sí. No rechazar H₀ no demuestra que sea verdadera.
 :::
 
 [Ver el Tema 7 completo](#tema-7.-introducción-a-la-inferencia-estadística)

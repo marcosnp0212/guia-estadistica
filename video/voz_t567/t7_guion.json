@@ -140,51 +140,6 @@
   "subtitulo": "Para elegir entre z y t: si el enunciado da la desviación típica de la población, por ejemplo una desviación histórica o conocida, se usa z. Si solo hay datos de la muestra, se usa t."
  },
  {
-  "id": "f248ef5f7c703",
-  "texto": "Apartado 7.7: intervalo para la diferencia de dos medias. Sirve para comparar dos grupos, dos máquinas o dos equipos. La conclusión depende de si el 0 está dentro del intervalo.",
-  "subtitulo": "Apartado 7.7: intervalo para la diferencia de dos medias. Sirve para comparar dos grupos, dos máquinas o dos equipos. La conclusión depende de si el 0 está dentro del intervalo."
- },
- {
-  "id": "f4adac60aa28f",
-  "texto": "Si los dos límites son positivos, la media del grupo 1 es mayor. Si los dos son negativos, la del grupo 2. Si el intervalo contiene el 0, no hay evidencia de que las medias sean distintas.",
-  "subtitulo": "Si los dos límites son positivos, la media del grupo 1 es mayor. Si los dos son negativos, la del grupo 2. Si el intervalo contiene el 0, no hay evidencia de que las medias sean distintas."
- },
- {
-  "id": "fc63fba356755",
-  "texto": "Si se conocen las dos sigmas: la diferencia de medias, más menos z por la raíz de sigma uno al cuadrado entre n uno, más sigma dos al cuadrado entre n dos.",
-  "subtitulo": "Si se conocen las dos sigmas: la diferencia de medias, más menos z por la raíz de sigma uno al cuadrado entre n uno, más sigma dos al cuadrado entre n dos."
- },
- {
-  "id": "fa019b2d7f1ea",
-  "texto": "Si las sigmas son desconocidas pero se suponen iguales, se usa la t con n uno más n dos menos 2 grados de libertad.",
-  "subtitulo": "Si las sigmas son desconocidas pero se suponen iguales, se usa la t con n uno más n dos menos 2 grados de libertad."
- },
- {
-  "id": "fa963a5b0af2c",
-  "texto": "Se necesita además la varianza combinada, ese pe al cuadrado, que es una media ponderada de las dos cuasivarianzas.",
-  "subtitulo": "Se necesita además la varianza combinada, ese pe al cuadrado, que es una media ponderada de las dos cuasivarianzas."
- },
- {
-  "id": "faf8e9e98ee9e",
-  "texto": "Si el enunciado da cuasivarianzas, se usan tal cual. Si da desviaciones típicas, se elevan al cuadrado.",
-  "subtitulo": "Si el enunciado da cuasivarianzas, se usan tal cual. Si da desviaciones típicas, se elevan al cuadrado."
- },
- {
-  "id": "f01081ad788c4",
-  "texto": "Ejemplo de clase: productividad de dos equipos. Equipo A: 8 personas, media 78,5 y cuasivarianza 6. Equipo B: 7 personas, media 71 y cuasivarianza 4,667.",
-  "subtitulo": "Ejemplo de clase: productividad de dos equipos. Equipo A: 8 personas, media 78,5 y cuasivarianza 6. Equipo B: 7 personas, media 71 y cuasivarianza 4,667."
- },
- {
-  "id": "fc3da15bb18fd",
-  "texto": "Varianza combinada: 7 por 6, más 6 por 4,667, entre 13. 70 entre 13, 5,385. Con 13 grados de libertad, t vale 2,160.",
-  "subtitulo": "Varianza combinada: 7 por 6, más 6 por 4,667, entre 13. 70 entre 13, 5,385. Con 13 grados de libertad, t vale 2,160."
- },
- {
-  "id": "f65383887aaf2",
-  "texto": "El intervalo al 95 por ciento va de 4,91 a 10,09. Los dos límites son positivos: el equipo A es más productivo.",
-  "subtitulo": "El intervalo al 95 por ciento va de 4,91 a 10,09. Los dos límites son positivos: el equipo A es más productivo."
- },
- {
   "id": "fe183d02941fd",
   "texto": "Apartado 7.8: intervalo para una proporción. Se usa siempre z: p gorro, más menos z por la raíz de p gorro por 1 menos p gorro, entre n.",
   "subtitulo": "Apartado 7.8: intervalo para una proporción. Se usa siempre z: p gorro, más menos z por la raíz de p gorro por 1 menos p gorro, entre n."
@@ -290,9 +245,9 @@
   "subtitulo": "Apartado 7.11. Un intervalo de confianza también permite resolver un contraste."
  },
  {
-  "id": "f89bc3c4af07a",
-  "texto": "Si el valor de hache cero está dentro del intervalo, no se rechaza. Si está fuera, se rechaza. Al comparar dos medias, ese valor es el 0.",
-  "subtitulo": "Si el valor de hache cero está dentro del intervalo, no se rechaza. Si está fuera, se rechaza. Al comparar dos medias, ese valor es el 0."
+  "id": "f2a3302db87fc",
+  "texto": "Si el valor de hache cero está dentro del intervalo, no se rechaza. Si está fuera, se rechaza.",
+  "subtitulo": "Si el valor de hache cero está dentro del intervalo, no se rechaza. Si está fuera, se rechaza."
  },
  {
   "id": "fd299bbf29445",
@@ -305,8 +260,8 @@
   "subtitulo": "Este método solo es válido para contrastes bilaterales, en los que hache uno es distinto de. Si hache uno es mayor que o menor que, se usa el p-valor."
  },
  {
-  "id": "fdb2041b41bbf",
-  "texto": "Fin del Tema 7. En la guía están el boletín resuelto, las prácticas 15, 16 y 17 y una tabla para elegir el intervalo adecuado en cada caso. Antes de calcular hay que decidir tres cosas: si se trata de una media, una proporción o una diferencia; si se usa z o t; y el nivel de confianza.",
-  "subtitulo": "Fin del Tema 7. En la guía están el boletín resuelto, las prácticas 15, 16 y 17 y una tabla para elegir el intervalo adecuado en cada caso. Antes de calcular hay que decidir tres cosas: si se trata de una media, una proporción o una diferencia; si se usa z o t; y el nivel de confianza."
+  "id": "f2e86bbd91409",
+  "texto": "Fin del Tema 7. En la guía están el boletín resuelto, las prácticas 15, 16 y 17 y una tabla para elegir el intervalo adecuado en cada caso. Antes de calcular hay que decidir tres cosas: si se trata de una media o de una proporción; si se usa z o t; y el nivel de confianza.",
+  "subtitulo": "Fin del Tema 7. En la guía están el boletín resuelto, las prácticas 15, 16 y 17 y una tabla para elegir el intervalo adecuado en cada caso. Antes de calcular hay que decidir tres cosas: si se trata de una media o de una proporción; si se usa z o t; y el nivel de confianza."
  }
 ]

@@ -1,7 +1,51 @@
-﻿VOZ DE LOS VÍDEOS DE LOS TEMAS 5, 6 Y 7
+﻿VOZ DE LOS VÍDEOS DE LOS TEMAS 5, 6 Y 7 · TUTORIAL
 
-1. Abre clave.txt con el Bloc de notas, borra PEGA_AQUI_TU_CLAVE, pega tu clave y guarda.
-2. Doble clic en generar_voz.bat. Usa la misma voz de siempre (Iapetus, velocidad 1), así que no pregunta nada. Tarda unos minutos.
-3. Cuando acabe, comprime la carpeta «audio» que se crea aquí dentro en un .zip y súbela al chat.
+Este kit crea las voces de los tres vídeos con la misma voz de siempre (Google, voz Iapetus, velocidad 1). Son unos 160 fragmentos de audio. Tarda entre 5 y 15 minutos.
 
-La clave es como tu tarjeta: no la compartas. Cuando termines, bórrala de clave.txt.
+Hace falta un ordenador con Windows, conexión a internet y tu clave de API de Google Cloud (la misma que usaste la primera vez).
+
+
+PASO 1. DESCOMPRIMIR EL KIT
+
+1. Busca el archivo voz_t567.zip en Descargas.
+2. Clic derecho sobre él → «Extraer todo…» → «Extraer».
+3. Se abre una carpeta llamada voz_t567. Trabaja siempre dentro de esa carpeta, no dentro del .zip: desde el .zip no funciona.
+
+
+PASO 2. PONER LA CLAVE
+
+1. Dentro de la carpeta, abre clave.txt (doble clic; se abre con el Bloc de notas).
+2. Borra el texto PEGA_AQUI_TU_CLAVE.
+3. Pega tu clave (Ctrl + V). Debe quedar solo la clave, en una línea, sin espacios.
+4. Guarda (Ctrl + G o Archivo → Guardar) y cierra el Bloc de notas.
+
+Si no encuentras tu clave:
+  a) Entra en https://console.cloud.google.com con tu cuenta de Google.
+  b) Arriba, elige el mismo proyecto que la otra vez.
+  c) Menú ☰ → «APIs y servicios» → «Credenciales». Ahí está tu clave de API: pulsa «Mostrar clave» y cópiala.
+  d) Si no hay ninguna: «Crear credenciales» → «Clave de API», y cópiala.
+  e) Comprueba en «APIs y servicios» → «Biblioteca» que «Cloud Text-to-Speech API» está activada.
+
+
+PASO 3. GENERAR LAS VOCES
+
+1. Doble clic en generar_voz.bat.
+2. Si Windows muestra «Windows protegió tu PC»: pulsa «Más información» → «Ejecutar de todas formas».
+3. Se abre una ventana negra que va diciendo «Tema t5 …», «Tema t6 …», «Tema t7 …». No la cierres.
+4. Cuando ponga «Listo», pulsa Intro.
+
+Si se corta a mitad (por ejemplo, se va internet), vuelve a hacer doble clic en generar_voz.bat: sigue por donde iba, sin repetir lo ya hecho.
+
+Si sale «No se pudo conectar con Google»: la clave está mal copiada, la API Cloud Text-to-Speech no está activada o el proyecto no tiene la facturación activada. Revisa el paso 2.
+
+
+PASO 4. ENVIAR EL AUDIO
+
+1. En la carpeta voz_t567 habrá aparecido una carpeta nueva llamada «audio».
+2. Clic derecho sobre «audio» → «Enviar a» → «Carpeta comprimida (en zip)». (En Windows 11: clic derecho → «Comprimir en archivo ZIP».)
+3. Sube ese audio.zip al chat. Con eso monto los vídeos.
+
+
+PASO 5. BORRAR LA CLAVE
+
+Abre clave.txt, borra la clave y guarda. La clave es como una tarjeta bancaria: no la pegues en el chat ni la compartas con nadie.

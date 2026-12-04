@@ -5,7 +5,7 @@ S = []
 S.append(Scene('', '', 'title', card('Tema 7', 'Inferencia', 'De la muestra a la población: intervalos y contrastes'), [
     (3, 'Tema 7: inferencia estadística. Casi nunca se pueden obtener datos de toda la población. Se toma una muestra y, a partir de ella, se extraen conclusiones sobre la población. Las dos herramientas del tema son el intervalo de confianza y el contraste de hipótesis. Ambas se basan en la distribución normal del Tema 6 y en la t de Student.'),
 ]))
-S.append(Scene('', '', 'card', ['<h1 class="card-t" style="font-size:80px">Contenido</h1>', toc([('7.1–7.2', 'Muestra, población y estimadores'), ('7.3', 'Qué es un intervalo de confianza'), ('7.4', 'La tabla de la t'), ('7.5–7.6', 'Intervalos para una media'), ('7.7', 'Diferencia de dos medias'), ('7.8', 'Una proporción'), ('7.9–7.10', 'Contrastes, errores y p-valor'), ('7.11', 'Contrastar con un intervalo')])], [
+S.append(Scene('', '', 'card', ['<h1 class="card-t" style="font-size:80px">Contenido</h1>', toc([('7.1–7.2', 'Muestra, población y estimadores'), ('7.3', 'Qué es un intervalo de confianza'), ('7.4', 'La tabla de la t'), ('7.5–7.6', 'Intervalos para una media'), ('7.8', 'Una proporción'), ('7.9–7.10', 'Contrastes, errores y p-valor'), ('7.11', 'Contrastar con un intervalo')])], [
     (2, 'Estos son los apartados. Primero, los intervalos de confianza, que siguen casi todos la misma fórmula. Después, los contrastes, que en este curso solo hay que plantear e interpretar.'),
 ]))
 # 7.1-7.2
@@ -86,31 +86,6 @@ S.append(Scene('7.6.', 'Media con σ desconocida', 'mano', [
     (4, 'Al 95 por ciento, la t de la fila 9 y la columna 0,975 es 2,262. Margen: 0,412. El intervalo va de 7,24 a 8,06 puntos.'),
     (5, 'Para elegir entre z y t: si el enunciado da la desviación típica de la población, por ejemplo una desviación histórica o conocida, se usa z. Si solo hay datos de la muestra, se usa t.'),
 ]))
-# 7.7
-S.append(Scene('7.7.', 'Diferencia de dos medias', 'teo', [
-    Li('Sirve para **comparar dos grupos**. La conclusión depende de **si el 0 está dentro del intervalo**.'),
-    T(['El intervalo', 'Conclusión'], [['Todo positivo', 'La media 1 es mayor'], ['Todo negativo', 'La media 2 es mayor'], ['Contiene el 0', 'No hay pruebas de que sean distintas']]),
-    F('σ conocidas: (x̄₁ − x̄₂) ± z · √(σ₁²/n₁ + σ₂²/n₂)'),
-], [
-    (1, 'Apartado 7.7: intervalo para la diferencia de dos medias. Sirve para comparar dos grupos, dos máquinas o dos equipos. La conclusión depende de si el 0 está dentro del intervalo.'),
-    (2, 'Si los dos límites son positivos, la media del grupo 1 es mayor. Si los dos son negativos, la del grupo 2. Si el intervalo contiene el 0, no hay evidencia de que las medias sean distintas.'),
-    (3, 'Si se conocen las dos sigmas: la diferencia de medias, más menos z por la raíz de sigma uno al cuadrado entre n uno, más sigma dos al cuadrado entre n dos.'),
-], layout='full'))
-S.append(Scene('7.7.', 'Con varianzas iguales', 'mano', [
-    F('(x̄₁ − x̄₂) ± t<sub>n₁+n₂−2</sub> · S<sub>p</sub> · √(1/n₁ + 1/n₂)'),
-    F('S<sub>p</sub>² = ' + frac('(n₁ − 1)s₁² + (n₂ − 1)s₂²', 'n₁ + n₂ − 2')),
-    Ojo('Si el enunciado da **cuasivarianzas**, se usan tal cual. Si da **desviaciones**, se elevan al cuadrado.'),
-    Step(1, 'Equipo A: n = 8, x̄ = 78,5, s² = 6. Equipo B: n = 7, x̄ = 71, s² = 4,667'),
-    Step(2, 'Sₚ² = (7 · 6 + 6 · 4,667)/13 = 70/13 = **5,385**. t con 13 g.l. = **2,160**'),
-    Res('IC al 95 % = **(4,91; 10,09)**: límites positivos → el equipo A es más productivo'),
-], [
-    (1, 'Si las sigmas son desconocidas pero se suponen iguales, se usa la t con n uno más n dos menos 2 grados de libertad.'),
-    (2, 'Se necesita además la varianza combinada, ese pe al cuadrado, que es una media ponderada de las dos cuasivarianzas.'),
-    (3, 'Si el enunciado da cuasivarianzas, se usan tal cual. Si da desviaciones típicas, se elevan al cuadrado.'),
-    (4, 'Ejemplo de clase: productividad de dos equipos. Equipo A: 8 personas, media 78,5 y cuasivarianza 6. Equipo B: 7 personas, media 71 y cuasivarianza 4,667.'),
-    (5, 'Varianza combinada: 7 por 6, más 6 por 4,667, entre 13. 70 entre 13, 5,385. Con 13 grados de libertad, t vale 2,160.'),
-    (6, 'El intervalo al 95 por ciento va de 4,91 a 10,09. Los dos límites son positivos: el equipo A es más productivo.'),
-]))
 # 7.8
 S.append(Scene('7.8.', 'Una proporción', 'mano', [
     F('p̂ ± z · √(p̂ (1 − p̂)/n)'),
@@ -174,10 +149,10 @@ S.append(Scene('7.11.', 'Contrastar con un intervalo', 'teo', [
     Ojo('**Solo para contrastes bilaterales** (con «distinto de»). Para «mayor que» o «menor que», el p-valor.'),
 ], [
     (1, 'Apartado 7.11. Un intervalo de confianza también permite resolver un contraste.'),
-    (2, 'Si el valor de hache cero está dentro del intervalo, no se rechaza. Si está fuera, se rechaza. Al comparar dos medias, ese valor es el 0.'),
+    (2, 'Si el valor de hache cero está dentro del intervalo, no se rechaza. Si está fuera, se rechaza.'),
     (3, 'Un intervalo al 95 por ciento decide con alfa 0,05. Uno al 99, con alfa 0,01.'),
     (4, 'Este método solo es válido para contrastes bilaterales, en los que hache uno es distinto de. Si hache uno es mayor que o menor que, se usa el p-valor.'),
 ]))
 S.append(Scene('', '', 'title', card('Tema 7', 'Fin del Tema 7', 'Siguiente: el boletín del Tema 7 y las **Prácticas 15, 16 y 17**.'), [
-    (3, 'Fin del Tema 7. En la guía están el boletín resuelto, las prácticas 15, 16 y 17 y una tabla para elegir el intervalo adecuado en cada caso. Antes de calcular hay que decidir tres cosas: si se trata de una media, una proporción o una diferencia; si se usa z o t; y el nivel de confianza.'),
+    (3, 'Fin del Tema 7. En la guía están el boletín resuelto, las prácticas 15, 16 y 17 y una tabla para elegir el intervalo adecuado en cada caso. Antes de calcular hay que decidir tres cosas: si se trata de una media o de una proporción; si se usa z o t; y el nivel de confianza.'),
 ]))

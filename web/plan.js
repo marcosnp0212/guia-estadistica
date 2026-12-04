@@ -54,7 +54,7 @@ var XP={1:{vid:35,ej:['boletín-de-ejercicios-de-los-temas-1-y-2-resuelto',[[2,1
   4:{vid:15,rep:30,ej:['boletín-del-tema-4-resuelto',[[1,15],[8,15],[9,20],[10,20]]],mod:['tipo-test-tema-4-preguntas-24-a-30','24 a 30',30]},
   5:{vid:12,rep:25,ej:['boletín-del-tema-5-resuelto',[[1,10],[4,20],[5,20],[7,15],[8,20],[9,25]]],mod:null},
   6:{vid:14,rep:30,ej:['boletín-del-tema-6-resuelto',[[1,10],[2,20],[7,15],[11,15],[13,15],[14,20],[15,20],[21,25],[25,20]]],mod:null},
-  7:{vid:0,rep:30,ej:['boletín-del-tema-7-resuelto',[[1,20],[2,30],[3,25],[4,25],[5,20]]],mod:null}};
+  7:{vid:12,rep:30,ej:['boletín-del-tema-7-resuelto',[[1,20],[2,30],[3,25],[4,25],[5,20]]],mod:null}};
 function byId(id){return document.getElementById(id);}
 function ejOf(l1id,n){var l1=byId(l1id);if(!l1)return null;return [].slice.call(l1.querySelectorAll(':scope > section.level2')).filter(function(s){return s.id.indexOf('ejercicio-'+n+'.')===0;})[0]||null;}
 function canDone(s){var cs=s?s.querySelectorAll('label.can input'):[];return cs.length>0&&[].every.call(cs,function(x){return x.checked;});}

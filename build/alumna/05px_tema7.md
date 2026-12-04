@@ -1,5 +1,8 @@
 # Tema 7. Introducción a la inferencia estadística
 
+::: {.video data-v="t7"}
+:::
+
 **De qué trata el tema.** Casi nunca se puede estudiar a toda la población (todos los empleados de un sector, todos los votantes). Se estudia una **muestra** y, a partir de ella, se extraen conclusiones sobre la población: eso es la **inferencia**. El tema tiene dos herramientas: el **intervalo de confianza** («la media está entre 7,2 y 8,1 con un 95 % de confianza») y el **contraste de hipótesis** («hay evidencia de que los salarios de Ventas son más altos»). Ambas se apoyan en la normal y la t de Student del Tema 6.
 
 ## 7.1. De la muestra a la población

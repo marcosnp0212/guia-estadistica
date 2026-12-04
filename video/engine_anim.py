@@ -102,7 +102,8 @@ def build_anim(tema, scenes, name=None, render=True):
             base = os.path.join(ROOT, 'base.html'); open(base, 'w').write(page(tema, scenes[0], 0, '', 0))
             pg.goto('file://' + base, wait_until='load'); pg.evaluate('()=>document.fonts.ready'); pg.wait_for_timeout(200)
             prev = (None, 0, None); n = 0
-            carry = None  # (t0, new, end) de una entrada de escena que aún no ha terminado
+            carry = None  # animación en curso: dict(t0, new, enter, pk, end). Si cambia el subtítulo
+                          # (o llega un bloque nuevo durante la entrada de escena), la animación sigue donde iba
             def shot(d):
                 nonlocal n
                 fn = f'{n:06d}.jpg'; pg.screenshot(path=os.path.join(fdir, fn), type='jpeg', quality=92); n += 1
@@ -111,13 +112,24 @@ def build_anim(tema, scenes, name=None, render=True):
                 sc, k, sub = fr['scene'], fr['k'], fr['sub']
                 enter = sc != prev[0]
                 subnew = sub != prev[2]
-                if carry and not enter and k == prev[1]:
-                    t0, cnew, cend = carry; off = fr['t'] - t0
-                    cls, inner = body_anim(tema, scenes[sc], k, sub, (fr['t'] + fr['dur']) / total, cnew, True, False, 0)
+                prog = (fr['t'] + fr['dur']) / total
+                if enter:
+                    carry = {'t0': fr['t'], 'new': range(0, k), 'enter': True, 'pk': 0, 'end': 0}; off = 0.0
+                    cls, inner = body_anim(tema, scenes[sc], k, sub, prog, carry['new'], True, subnew, 0)
+                elif k != prev[1] and carry and carry['enter']:
+                    # bloque nuevo mientras la escena aún está entrando: se sigue la misma entrada
+                    carry['new'] = range(0, k); off = fr['t'] - carry['t0']
+                    cls, inner = body_anim(tema, scenes[sc], k, sub, prog, carry['new'], True, False, 0)
+                elif k != prev[1]:
+                    carry = {'t0': fr['t'], 'new': range(prev[1], k), 'enter': False, 'pk': prev[1], 'end': 0}; off = 0.0
+                    cls, inner = body_anim(tema, scenes[sc], k, sub, prog, carry['new'], False, subnew, prev[1])
+                elif carry:
+                    # mismo bloque, solo cambia el subtítulo: la animación continúa
+                    off = fr['t'] - carry['t0']
+                    cls, inner = body_anim(tema, scenes[sc], k, sub, prog, carry['new'], carry['enter'], False, carry['pk'])
                 else:
-                    carry = None; off = 0.0
-                    new = range(0, k) if enter else range(prev[1], k)
-                    cls, inner = body_anim(tema, scenes[sc], k, sub, (fr['t'] + fr['dur']) / total, new, enter, subnew, prev[1])
+                    off = 0.0
+                    cls, inner = body_anim(tema, scenes[sc], k, sub, prog, (), False, subnew, k)
                 pg.evaluate(FIT_JS, [cls.replace(' anim', '').replace(' enter', ''), inner.replace(' new', ' ')])
                 if enter and '<img' in inner:  # recalcular el zoom con las imágenes ya cargadas
                     pg.evaluate('()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})))')
@@ -125,13 +137,13 @@ def build_anim(tema, scenes, name=None, render=True):
                 pg.evaluate('([c,h])=>{const z=document.querySelector("main .inner").style.zoom;document.body.className=c;document.body.innerHTML=h;const i=document.querySelector("main .inner");if(i)i.style.zoom=z;}', [cls, inner])
                 if enter: pg.evaluate('()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})))')
                 end = min(pg.evaluate(PREP_JS), MAXT)
-                if enter and not carry: carry = (fr['t'], range(0, k), end)
+                if carry: carry['end'] = end = max(end, carry['end']) if off > 0 else end
                 todo = max(0.0, end - off); nt = min(int(todo * FPS), int(fr['dur'] * FPS))
                 for j in range(nt):
                     pg.evaluate(SEEK_JS, off + j / FPS); shot(1 / FPS)
                 if nt * 1 / FPS < fr['dur'] - 1e-3:
                     pg.evaluate(SEEK_JS, off + nt / FPS if todo > fr['dur'] else 30.0); shot(fr['dur'] - nt / FPS)
-                if carry and off + fr['dur'] >= carry[2]: carry = None
+                if carry and off + fr['dur'] >= carry['end']: carry = None
                 prev = (sc, k, sub)
             br.close()
     lf = os.path.join(fdir, 'list.txt')

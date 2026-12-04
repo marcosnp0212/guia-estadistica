@@ -1,5 +1,8 @@
 # Tema 6. Variables aleatorias
 
+::: {.video data-v="t6"}
+:::
+
 **De qué trata el tema.** En el Tema 5 se calculaban probabilidades de sucesos («supera la entrevista»). En este tema se trabaja con **números que dependen del azar**: cuántos candidatos aprueban, cuántas reclamaciones llegan en un mes, cuántos minutos tarda una solicitud. Casi todos los ejercicios corresponden a uno de cinco modelos (binomial, hipergeométrico, geométrico, Poisson y normal). El trabajo consiste en reconocer el modelo en el enunciado y aplicar su fórmula.
 
 ## 6.1. Qué es una variable aleatoria

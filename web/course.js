@@ -303,7 +303,7 @@ var PRNAME={1:'Variable discreta',2:'Datos en intervalos',3:'Grupos y cambios de
 });
 
 /* ---------- 2b. Vídeos ---------- */
-var VID={t1:['qFxCvatJA7s','Tema 1. Una variable','35 min'],b12:['rRuCQaWuUSg','Boletín de los Temas 1 y 2','28 min'],t2:['bZ2RDTQ483I','Tema 2. Dos variables','9 min'],t3:['HULRqZML5gU','Tema 3. Regresión y correlación','12 min'],b3:['XRN-ahfALUc','Boletín del Tema 3','10 min'],t4:['25iXVSxnfoU','Tema 4. Números índices','12 min'],b4:['Evhy1CFN7HU','Boletín del Tema 4','11 min'],t5:['Zh0tGeZzYKU','Tema 5. Probabilidad','11 min']};
+var VID={t1:['qFxCvatJA7s','Tema 1. Una variable','35 min'],b12:['rRuCQaWuUSg','Boletín de los Temas 1 y 2','28 min'],t2:['bZ2RDTQ483I','Tema 2. Dos variables','9 min'],t3:['HULRqZML5gU','Tema 3. Regresión y correlación','12 min'],b3:['XRN-ahfALUc','Boletín del Tema 3','10 min'],t4:['25iXVSxnfoU','Tema 4. Números índices','12 min'],b4:['Evhy1CFN7HU','Boletín del Tema 4','11 min'],t5:['Zh0tGeZzYKU','Tema 5. Probabilidad','11 min'],t6:['MfSKS6mux48','Tema 6. Variables aleatorias','13 min']};
 var webOK=/^https?:$/.test(location.protocol);
 [].slice.call(doc.querySelectorAll('.video')).forEach(function(box){
   var vk=box.getAttribute('data-v'),v=VID[vk];if(!v)return;var id=v[0],url='https://youtu.be/'+id;if(!document.getElementById('video-'+vk))box.id='video-'+vk;

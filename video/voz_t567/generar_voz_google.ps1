@@ -8,7 +8,7 @@ if (-not (Test-Path $claveFile)) { Write-Host "Falta el archivo clave.txt con tu
 $clave = (Get-Content $claveFile -Raw).Trim()
 $h = @{ 'x-goog-api-key' = $clave }
 try { $null = Invoke-RestMethod -Uri 'https://texttospeech.googleapis.com/v1/voices?languageCode=es-ES' -Headers $h }
-catch { Write-Host "No se pudo conectar con Google. Revisa la clave, que la API Cloud Text-to-Speech este activada y que el proyecto tenga facturacion."; Write-Host $_.Exception.Message; Read-Host "Pulsa Intro"; exit 1 }
+catch { Write-Host "No se pudo conectar con Google. Revisa la clave, que la API Cloud Text-to-Speech este activada y que el proyecto tenga facturacion."; Write-Host $_.Exception.Message; if ($_.ErrorDetails -and $_.ErrorDetails.Message) { Write-Host "Mensaje de Google:"; Write-Host $_.ErrorDetails.Message }; Write-Host ("La clave leida tiene " + $clave.Length + " caracteres y empieza por " + $clave.Substring(0,[Math]::Min(4,$clave.Length)) + " (deberian ser 39 y empezar por AIza)."); Read-Host "Pulsa Intro"; exit 1 }
 function Hablar($texto, $voz, $vel, $salida) {
   $body = @{ input = @{ text = $texto }; voice = @{ languageCode = 'es-ES'; name = $voz }; audioConfig = @{ audioEncoding = 'LINEAR16'; sampleRateHertz = 24000; speakingRate = $vel } } | ConvertTo-Json -Depth 5
   $bytes = [System.Text.Encoding]::UTF8.GetBytes($body)

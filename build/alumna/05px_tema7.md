@@ -194,6 +194,8 @@ Interpretación: con un 95 % de confianza, la satisfacción media de la plantill
 
 ## 7.7. Intervalo para la diferencia de dos medias
 
+**No entra en el examen del 7 de diciembre** (es el apartado 4.3 de los apuntes). Se deja aquí por si se necesita más adelante.
+
 **Cuándo se usa.** Para comparar dos grupos (dos máquinas, dos equipos, dos ciudades). Se construye un intervalo para μ₁ − μ₂.
 
 **Cómo se interpreta.** Lo decisivo es la posición del 0:
@@ -457,6 +459,8 @@ Con un 95 % de confianza, entre el 41 % y el 49 % de los votantes apoya al candi
 **Nota.** Los apuntes dan como solución (0,4106; 0,4899). La diferencia, en la cuarta cifra decimal, se debe a que esa solución está calculada con otro método (el de Wilson, que usa R por defecto). Con la fórmula del tema se obtiene (0,4102; 0,4898), que es la que se usa en el examen.
 
 ## Ejercicio 2. Gasto en alimentación en dos ciudades
+
+*El apartado b) es una diferencia de medias, que no entra en el examen.*
 
 ::: {custom-style="Enunciado"}
 En dos ciudades se eligen 16 familias de cuatro personas y se anota su gasto semanal en alimentación. Ciudad 1: x̄₁ = 135, s₁ = 15. Ciudad 2: x̄₂ = 122, s₂ = 10 (cuasidesviaciones típicas). Poblaciones normales, independientes y con varianzas iguales. a) IC al 95 % para el gasto medio de la ciudad 1. b) IC al 90 % para la diferencia de gasto medio. ¿Se puede concluir que el gasto medio es igual en las dos ciudades?

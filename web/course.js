@@ -326,13 +326,15 @@ var TS=D.tests||{};
   function draw(){
     box.innerHTML='';var start=get('ts-start:'+sid,null),res=get('ts-res:'+sid,null),a=st();
     if(!start&&!res){
-      var intro=el('div','sim-intro','<p><b>30 preguntas tipo test + 10 de respuesta corta · 90 minutos.</b> Como el modelo de la profesora: solo papel, boli y calculadora. Cada pregunta vale lo mismo (0,25 puntos) y las falladas no restan.</p>');
-      var go=el('button','btn','Empezar el simulacro');go.type='button';go.addEventListener('click',function(){set('ts-start:'+sid,Date.now());draw();A.goTo(box);});
+      var intro=el('div','sim-intro',S.intro?'<p><b>'+esc(S.intro)+'</b> Cada pregunta vale lo mismo y las falladas no restan.</p>':'<p><b>30 preguntas tipo test + 10 de respuesta corta · 90 minutos.</b> Como el modelo de la profesora: solo papel, boli y calculadora. Cada pregunta vale lo mismo (0,25 puntos) y las falladas no restan.</p>');
+      var go=el('button','btn',S.cortas&&S.cortas.length?'Empezar el simulacro':'Empezar el test');go.type='button';go.addEventListener('click',function(){set('ts-start:'+sid,Date.now());draw();A.goTo(box);});
       intro.appendChild(go);box.appendChild(intro);return;}
     var done=!!res;var bar=el('div','sim-bar');box.appendChild(bar);
     function save(){set(key,a);}
-    var temaOk={1:[0,0],2:[0,0],3:[0,0],4:[0,0]};var nOk=0,nShort=0;
-    box.appendChild(el('h4','ts-h','Parte 1 · Tipo test'));
+    var CS=S.cortas||[],NT=S.tests.length,NQ=NT+CS.length,MIN=S.min||90;
+    var TEM=[];S.tests.forEach(function(q){if(TEM.indexOf(q.tema)<0)TEM.push(q.tema);});TEM.sort();
+    var temaOk={};TEM.forEach(function(t){temaOk[t]=[0,0];});var nOk=0,nShort=0;
+    if(CS.length)box.appendChild(el('h4','ts-h','Parte 1 · Tipo test'));
     S.tests.forEach(function(q,i){
       var w=el('div','ts-q');w.innerHTML='<p class="ts-qq"><b>'+(i+1)+'.</b> '+esc(q.q)+'</p>'+(q.q_es?'<p class="ts-es" lang="es">'+esc(q.q_es)+'</p>':'');var ops=el('div','ts-ops');
       var mine=a.mc[i];
@@ -345,8 +347,8 @@ var TS=D.tests||{};
         w.classList.add(ok?'ok':'bad');w.appendChild(el('p','ts-exp',(ok?'✔ ':'✘ '+(mine==null?'Sin responder. ':'Has marcado la '+L[mine]+'. '))+'La correcta es la <b>'+L[q.ok]+'</b>. '+esc(q.exp)+' <span class="ts-where">Repásalo en el apartado '+esc(q.where)+'.</span>'));}
       box.appendChild(w);
     });
-    box.appendChild(el('h4','ts-h','Parte 2 · Respuesta corta'));
-    S.cortas.forEach(function(q,i){
+    if(CS.length)box.appendChild(el('h4','ts-h','Parte 2 · Respuesta corta'));
+    CS.forEach(function(q,i){
       var w=el('div','ts-q');w.innerHTML='<p class="ts-qq"><b>P'+(i+1)+'.</b> '+esc(q.q)+'</p>'+(q.q_es?'<p class="ts-es" lang="es">'+esc(q.q_es)+'</p>':'');
       var inp=q.kind==='open'?el('textarea','ts-ta'):el('input','ts-in');if(q.kind!=='open'){inp.type='text';if(q.kind!=='text')inp.inputMode='decimal';}
       inp.value=a.sh[i]||'';inp.setAttribute('aria-label','Respuesta P'+(i+1));
@@ -366,25 +368,25 @@ var TS=D.tests||{};
       box.appendChild(w);
     });
     var foot=el('div','sim-foot');box.appendChild(foot);
-    function upd(){if(done)return;var n=Object.keys(a.mc).length+Object.keys(a.sh).filter(function(k){return String(a.sh[k]).trim();}).length;cnt.textContent=n+' de 40 respondidas';}
+    function upd(){if(done)return;var n=Object.keys(a.mc).length+Object.keys(a.sh).filter(function(k){return String(a.sh[k]).trim();}).length;cnt.textContent=n+(NQ===40?' de 40 respondidas':' de '+NQ+' respondidas');}
     if(done){
-      var nota=Math.round((nOk+nShort)*0.25*100)/100;bar.innerHTML='<span>Simulacro entregado</span>';
-      var weak=[1,2,3,4].filter(function(t){return temaOk[t][1]&&temaOk[t][0]/temaOk[t][1]<0.7;});
-      var pend=S.cortas.filter(function(q,i){return q.kind==='open'&&a.self[i]==null;}).length;
+      var nota=Math.round((nOk+nShort)*10/NQ*100)/100;bar.innerHTML='<span>Simulacro entregado</span>';
+      var weak=TEM.filter(function(t){return temaOk[t][1]&&temaOk[t][0]/temaOk[t][1]<0.7;});
+      var pend=CS.filter(function(q,i){return q.kind==='open'&&a.self[i]==null;}).length;
       foot.innerHTML='<div class="sim-grade"><span class="nota">'+String(nota).replace('.',',')+'</span><span class="de">sobre 10</span></div>'+
-        '<p>Tipo test: <b>'+nOk+' de 30</b> · Respuesta corta: <b>'+nShort+' de 10</b>'+(pend?' (te falta corregir '+pend+' abierta: compárala con la respuesta modelo)':'')+'.</p>'+
-        '<p>Por temas: '+[1,2,3,4].map(function(t){return'Tema '+t+' <b>'+temaOk[t][0]+'/'+temaOk[t][1]+'</b>';}).join(' · ')+'.</p>'+
-        (weak.length?'<p>Repasa '+(function(l){return l.length>1?l.slice(0,-1).join(', ')+' y '+l[l.length-1]:l[0];})(weak.map(function(t){return'el <a href="#" class="tema-link" data-t="'+t+'">Tema '+t+'</a>';}))+' (menos del 70 % de aciertos) y vuelve a leer el examen modelo.</p>':'<p>Más del 70 % en todos los temas. ¡Bien!</p>');
+        '<p>Tipo test: <b>'+nOk+(NT===30&&CS.length===10?' de 30</b> · Respuesta corta: <b>'+nShort+' de 10</b>':' de '+NT+'</b>'+(CS.length?' · Respuesta corta: <b>'+nShort+' de '+CS.length+'</b>':''))+(pend?' (te falta corregir '+pend+' abierta: compárala con la respuesta modelo)':'')+'.</p>'+
+        (TEM.length>1?'<p>Por temas: '+TEM.map(function(t){return'Tema '+t+' <b>'+temaOk[t][0]+'/'+temaOk[t][1]+'</b>';}).join(' · ')+'.</p>':'')+
+        (weak.length?'<p>Repasa '+(function(l){return l.length>1?l.slice(0,-1).join(', ')+' y '+l[l.length-1]:l[0];})(weak.map(function(t){return'el <a href="#" class="tema-link" data-t="'+t+'">Tema '+t+'</a>';}))+(TEM[0]>4?' (menos del 70 % de aciertos).</p>':' (menos del 70 % de aciertos) y vuelve a leer el examen modelo.</p>'):(TEM.length>1?'<p>Más del 70 % en todos los temas. ¡Bien!</p>':'<p>Más del 70 % de aciertos. ¡Bien!</p>'));
       [].forEach.call(foot.querySelectorAll('.tema-link'),function(x){x.addEventListener('click',function(e){e.preventDefault();var h=doc.querySelector('section.level1 > h1.t'+x.getAttribute('data-t'));if(h)A.goTo(h.parentNode);});});
       var again=el('button','btn ghost','Volver a hacerlo desde cero');again.type='button';
       again.addEventListener('click',function(){if(confirm('Se borrarán tus respuestas de este simulacro. ¿Seguir?')){set(key,null);set('ts-res:'+sid,null);set('ts-start:'+sid,null);draw();}});
       foot.appendChild(again);if(nota>=5)markDone(sec,true);return;}
     var timerEl=el('span','sim-timer'),cnt=el('span','ts-cnt');bar.appendChild(cnt);bar.appendChild(timerEl);
     var sub=el('button','btn','Entregar');sub.type='button';bar.appendChild(sub);
-    (function tick(){if(!document.body.contains(timerEl))return;var left=90*60-Math.floor((Date.now()-start)/1000);
+    (function tick(){if(!document.body.contains(timerEl))return;var left=MIN*60-Math.floor((Date.now()-start)/1000);
       if(left<=0){timerEl.textContent='0:00 · tiempo terminado';timerEl.classList.add('over');return;}
       timerEl.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');setTimeout(tick,1000);})();
-    sub.addEventListener('click',function(){var n=40-(Object.keys(a.mc).length+Object.keys(a.sh).filter(function(k){return String(a.sh[k]).trim();}).length);
+    sub.addEventListener('click',function(){var n=NQ-(Object.keys(a.mc).length+Object.keys(a.sh).filter(function(k){return String(a.sh[k]).trim();}).length);
       if(n>0&&!confirm('Te quedan '+n+' preguntas sin responder. ¿Entregar igualmente?'))return;set('ts-res:'+sid,{at:Date.now()});draw();A.goTo(box);});
     var fsub=el('button','btn','Entregar el simulacro');fsub.type='button';fsub.addEventListener('click',function(){sub.click();});foot.appendChild(fsub);upd();
   }
@@ -392,7 +394,7 @@ var TS=D.tests||{};
 });
 
 /* ---------- 2d. Zonas del índice y enlaces de la portada ---------- */
-[['tema-1.-análisis-descriptivo-de-una-variable','Aprender'],['repaso-exprés-el-examen-en-pocos-días','Examen'],['chuleta-de-fórmulas','Herramientas'],['por-si-el-examen-fuera-con-ordenador','Por si acaso']].forEach(function(z){
+[['tema-1.-análisis-descriptivo-de-una-variable','Aprender'],['examen-de-los-temas-5-6-y-7','Examen'],['chuleta-de-fórmulas','Herramientas'],['por-si-el-examen-fuera-con-ordenador','Por si acaso']].forEach(function(z){
   var a=document.querySelector('.toc a[href="#'+z[0]+'"]');if(!a)return;var li=a.closest('li');var lab=el('li','zone',z[1]);lab.setAttribute('aria-hidden','true');li.parentNode.insertBefore(lab,li);if(z[1]==='Por si acaso')li.classList.add('psa');});
 (function(){var on=false;[].forEach.call(document.querySelectorAll('.toc > ul > li'),function(li){if(li.classList.contains('zone')){on=/Examen|Herramientas/.test(li.textContent);return;}if(on)li.classList.add('notab');});})();
 [].forEach.call(document.querySelectorAll('.hero a[href^="#"]'),function(a){a.addEventListener('click',function(e){var t=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));if(!t)return;e.preventDefault();A.goTo(t);});});

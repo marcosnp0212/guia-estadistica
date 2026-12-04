@@ -16,7 +16,7 @@ var TEMAS=[
   {n:5,t:'Probabilidad',a:'tema-5.-introducción-al-cálculo-de-probabilidades',e:'boletín-del-tema-5-resuelto',p:'prácticas-del-tema-5',c:'comprueba-que-sabes-hacer-tema-5'},
   {n:6,t:'Variables aleatorias',a:'tema-6.-variables-aleatorias',e:'boletín-del-tema-6-resuelto',p:'prácticas-del-tema-6',c:'comprueba-que-sabes-hacer-tema-6'},
   {n:7,t:'Inferencia',a:'tema-7.-introducción-a-la-inferencia-estadística',e:'boletín-del-tema-7-resuelto',p:'prácticas-del-tema-7',c:'comprueba-que-sabes-hacer-tema-7'}];
-var EXAM=[['Repaso exprés','repaso-exprés-el-examen-en-pocos-días'],['Examen modelo','examen-modelo-de-la-profesora'],['Simulacros','simulacros-de-examen']];
+var EXAM=[['Tests 5, 6 y 7','examen-de-los-temas-5-6-y-7'],['Repaso exprés','repaso-exprés-el-examen-en-pocos-días'],['Examen modelo','examen-modelo-de-la-profesora'],['Simulacros','simulacros-de-examen']];
 var TOOLS=[
   ['Índice completo','indice','Todos los apartados de la guía, para ir directamente a cualquiera.','M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01'],
   ['Chuleta de fórmulas','chuleta-de-fórmulas','Todas las fórmulas de los temas en una página.','M6 3h12v18H6zM9 8h6M9 12h6M9 16h3'],

@@ -157,3 +157,5 @@ UI=[
 UI+=[(' de ',' / '),('Entregar','交卷'),('Respuesta P','答案 P'),('Siguiente: ','下一节：'),(' fila ',' 第 '),('Llevas ','已做 '),(' aria-label="Hecho: ',' aria-label="完成：')]
 RAW+=[("Vídeo del '+(/^b/.test(vk)?'boletín':'tema')+'","视频 · '+(/^b/.test(vk)?'练习题':'Tema')+'"),
       ('placeholder="Buscar (por ejemplo, varianza)" aria-label="Buscar en la guía"','placeholder="搜索（例如：方差 或 varianza）" aria-label="在指南中搜索"')]
+UI+=[('<p>Más del 70 % de aciertos. ¡Bien!</p>','<p>正确率超过 70%。很好！</p>'),('Empezar el test','开始测验'),(' (menos del 70 % de aciertos).</p>',' （正确率低于 70%）。</p>'),(' respondidas',' 已作答'),(' · Respuesta corta: <b>',' · 简答题：<b>')]
+UI+=[('Tests 5, 6 y 7','Tema 5–7 测验')]

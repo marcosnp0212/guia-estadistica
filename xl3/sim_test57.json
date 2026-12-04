@@ -1,0 +1,1748 @@
+{
+ "T5": {
+  "tests": [
+   {
+    "tema": 5,
+    "q": "Se lanza un dado. ¿Probabilidad de sacar un número mayor que 4?",
+    "opts": [
+     "0,3333",
+     "0,5",
+     "0,6667",
+     "0,1667"
+    ],
+    "ok": 0,
+    "exp": "Mayor que 4 son el 5 y el 6: 2 casos de 6 → 2/6 = 0,3333.",
+    "where": "5.3"
+   },
+   {
+    "tema": 5,
+    "q": "P(A) = 0,35. ¿Cuánto vale la probabilidad de que no ocurra A?",
+    "opts": [
+     "0,35",
+     "0,65",
+     "1,35",
+     "0,1225"
+    ],
+    "ok": 1,
+    "exp": "Complementario: 1 − 0,35 = 0,65.",
+    "where": "5.3"
+   },
+   {
+    "tema": 5,
+    "q": "«No ocurre ninguno de los dos sucesos» corresponde a:",
+    "opts": [
+     "A ∩ B",
+     "El complementario de A ∩ B",
+     "El complementario de A ∪ B",
+     "A ∪ B"
+    ],
+    "ok": 2,
+    "exp": "«Ninguno» es lo contrario de «alguno», y «alguno» es la unión.",
+    "where": "5.2"
+   },
+   {
+    "tema": 5,
+    "q": "«Ocurre al menos uno de los dos sucesos» corresponde a:",
+    "opts": [
+     "A ∩ B",
+     "El complementario de A ∪ B",
+     "A − B",
+     "A ∪ B"
+    ],
+    "ok": 3,
+    "exp": "«Al menos uno» incluye que ocurra A, B o los dos: es la unión.",
+    "where": "5.2"
+   },
+   {
+    "tema": 5,
+    "q": "A y B son incompatibles, con P(A) = 0,2 y P(B) = 0,45. P(A ∪ B) vale:",
+    "opts": [
+     "0,65",
+     "0,09",
+     "0,56",
+     "0,25"
+    ],
+    "ok": 0,
+    "exp": "Incompatibles: la intersección vale 0 y las probabilidades se suman: 0,2 + 0,45 = 0,65.",
+    "where": "5.3"
+   },
+   {
+    "tema": 5,
+    "q": "P(A) = 0,5, P(B) = 0,3 y P(A ∩ B) = 0,1. P(A ∪ B) vale:",
+    "opts": [
+     "0,8",
+     "0,7",
+     "0,15",
+     "0,9"
+    ],
+    "ok": 1,
+    "exp": "Regla de la adición: 0,5 + 0,3 − 0,1 = 0,7. Sin restar la intersección saldría 0,8.",
+    "where": "5.3"
+   },
+   {
+    "tema": 5,
+    "q": "Con los mismos datos (P(A) = 0,5, P(B) = 0,3, P(A ∩ B) = 0,1), la probabilidad de que no ocurra ninguno es:",
+    "opts": [
+     "0,7",
+     "0,9",
+     "0,3",
+     "0,2"
+    ],
+    "ok": 2,
+    "exp": "Ninguno = 1 − alguno = 1 − 0,7 = 0,3.",
+    "where": "5.3"
+   },
+   {
+    "tema": 5,
+    "q": "Con los mismos datos, P(A | B) vale:",
+    "opts": [
+     "0,2",
+     "0,1",
+     "0,5",
+     "0,3333"
+    ],
+    "ok": 3,
+    "exp": "P(A | B) = P(A ∩ B)/P(B) = 0,1/0,3 = 0,3333. La condición, B, va en el denominador.",
+    "where": "5.4"
+   },
+   {
+    "tema": 5,
+    "q": "Con los mismos datos, P(B | A) vale:",
+    "opts": [
+     "0,2",
+     "0,3333",
+     "0,1",
+     "0,05"
+    ],
+    "ok": 0,
+    "exp": "P(B | A) = 0,1/0,5 = 0,2. Ahora la condición es A.",
+    "where": "5.4"
+   },
+   {
+    "tema": 5,
+    "q": "Con los mismos datos, ¿son A y B independientes?",
+    "opts": [
+     "Sí, porque P(A ∩ B) no vale 0",
+     "No, porque P(A) · P(B) = 0,15 y P(A ∩ B) = 0,1",
+     "Sí, porque P(A) · P(B) = 0,15",
+     "No, porque son incompatibles"
+    ],
+    "ok": 1,
+    "exp": "Independientes exige P(A ∩ B) = P(A) · P(B). 0,15 es distinto de 0,1. No son incompatibles: la intersección no es 0.",
+    "where": "5.5"
+   },
+   {
+    "tema": 5,
+    "q": "Dos sucesos con probabilidad mayor que 0 son incompatibles. Entonces:",
+    "opts": [
+     "Son siempre independientes",
+     "Su intersección vale 1",
+     "No pueden ser independientes",
+     "Su unión vale 0"
+    ],
+    "ok": 2,
+    "exp": "Si son incompatibles, P(A ∩ B) = 0, pero P(A) · P(B) es mayor que 0: no se cumple la independencia.",
+    "where": "5.5"
+   },
+   {
+    "tema": 5,
+    "q": "P(A) = 0,4 y P(B | A) = 0,25. P(A ∩ B) vale:",
+    "opts": [
+     "0,65",
+     "0,625",
+     "0,15",
+     "0,1"
+    ],
+    "ok": 3,
+    "exp": "Regla del producto: P(A ∩ B) = P(A) · P(B | A) = 0,4 · 0,25 = 0,1.",
+    "where": "5.4"
+   },
+   {
+    "tema": 5,
+    "q": "A y B son independientes, con P(A) = 0,3 y P(B) = 0,6. P(A ∩ B) vale:",
+    "opts": [
+     "0,18",
+     "0,9",
+     "0,5",
+     "0,3"
+    ],
+    "ok": 0,
+    "exp": "Independientes: se multiplican. 0,3 · 0,6 = 0,18.",
+    "where": "5.5"
+   },
+   {
+    "tema": 5,
+    "q": "A y B son independientes, con P(A) = 0,3 y P(B) = 0,6. P(A | B) vale:",
+    "opts": [
+     "0,18",
+     "0,3",
+     "0,6",
+     "0,5"
+    ],
+    "ok": 1,
+    "exp": "Si son independientes, saber B no cambia la probabilidad de A: P(A | B) = P(A) = 0,3.",
+    "where": "5.5"
+   },
+   {
+    "tema": 5,
+    "q": "150 empleados: 90 mujeres (36 con jornada parcial) y 60 hombres (12 con jornada parcial). Probabilidad de que un empleado tenga jornada parcial:",
+    "opts": [
+     "0,24",
+     "0,40",
+     "0,32",
+     "0,20"
+    ],
+    "ok": 2,
+    "exp": "48 de 150 tienen jornada parcial: 48/150 = 0,32.",
+    "where": "5.3"
+   },
+   {
+    "tema": 5,
+    "q": "150 empleados: 90 mujeres (36 con jornada parcial) y 60 hombres (12 con jornada parcial). De las mujeres, ¿qué probabilidad hay de que tengan jornada parcial?",
+    "opts": [
+     "0,24",
+     "0,75",
+     "0,6",
+     "0,4"
+    ],
+    "ok": 3,
+    "exp": "La condición es «mujer»: 36/90 = 0,4.",
+    "where": "5.4"
+   },
+   {
+    "tema": 5,
+    "q": "150 empleados: 90 mujeres (36 con jornada parcial) y 60 hombres (12 con jornada parcial). Un empleado tiene jornada parcial. ¿Probabilidad de que sea mujer?",
+    "opts": [
+     "0,75",
+     "0,40",
+     "0,60",
+     "0,24"
+    ],
+    "ok": 0,
+    "exp": "La condición es «jornada parcial»: 36/48 = 0,75.",
+    "where": "5.4"
+   },
+   {
+    "tema": 5,
+    "q": "150 empleados: 90 mujeres (36 con jornada parcial) y 60 hombres (12 con jornada parcial). Probabilidad de ser mujer y tener jornada parcial:",
+    "opts": [
+     "0,40",
+     "0,24",
+     "0,75",
+     "0,60"
+    ],
+    "ok": 1,
+    "exp": "Intersección: 36 de los 150 → 36/150 = 0,24. No hay condición: se divide entre el total.",
+    "where": "5.4"
+   },
+   {
+    "tema": 5,
+    "q": "El 55 % de la plantilla está en producción y el 45 % en oficinas. Tiene un accidente al año el 6 % de producción y el 1 % de oficinas. Probabilidad de que un trabajador tenga un accidente:",
+    "opts": [
+     "0,035",
+     "0,07",
+     "0,0375",
+     "0,033"
+    ],
+    "ok": 2,
+    "exp": "Probabilidad total: 0,55 · 0,06 + 0,45 · 0,01 = 0,033 + 0,0045 = 0,0375. 0,035 es la media simple, que no tiene en cuenta el tamaño de cada grupo.",
+    "where": "5.6"
+   },
+   {
+    "tema": 5,
+    "q": "Con los datos anteriores, un trabajador ha tenido un accidente. Probabilidad de que sea de producción:",
+    "opts": [
+     "0,55",
+     "0,06",
+     "0,12",
+     "0,88"
+    ],
+    "ok": 3,
+    "exp": "Bayes: rama de producción entre la total: 0,033/0,0375 = 0,88.",
+    "where": "5.7"
+   },
+   {
+    "tema": 5,
+    "q": "En un diagrama de árbol:",
+    "opts": [
+     "A lo largo de cada rama se multiplica y se suman las ramas que terminan igual",
+     "A lo largo de cada rama se suma y se multiplican las ramas que terminan igual",
+     "Se suman todas las probabilidades del árbol",
+     "Se multiplican todas las probabilidades del árbol"
+    ],
+    "ok": 0,
+    "exp": "Las dos reglas del árbol: multiplicar a lo largo de la rama; sumar las ramas que acaban en el mismo resultado.",
+    "where": "5.6"
+   },
+   {
+    "tema": 5,
+    "q": "Tres proveedores: A suministra el 50 % de las piezas, B el 30 % y C el 20 %. Son defectuosas el 2 % de A, el 3 % de B y el 5 % de C. Probabilidad de que una pieza sea defectuosa:",
+    "opts": [
+     "0,033",
+     "0,029",
+     "0,1",
+     "0,01"
+    ],
+    "ok": 1,
+    "exp": "0,5 · 0,02 + 0,3 · 0,03 + 0,2 · 0,05 = 0,01 + 0,009 + 0,01 = 0,029. 0,033 es la media simple de los tres porcentajes.",
+    "where": "5.6"
+   },
+   {
+    "tema": 5,
+    "q": "Tres proveedores: A suministra el 50 % de las piezas, B el 30 % y C el 20 %. Son defectuosas el 2 % de A, el 3 % de B y el 5 % de C. Una pieza es defectuosa. Probabilidad de que sea de C:",
+    "opts": [
+     "0,2",
+     "0,05",
+     "0,3448",
+     "0,01"
+    ],
+    "ok": 2,
+    "exp": "Bayes: 0,01/0,029 = 0,3448. Es mayor que el 20 % inicial porque C tiene más defectos.",
+    "where": "5.7"
+   },
+   {
+    "tema": 5,
+    "q": "Tres proveedores: A suministra el 50 % de las piezas, B el 30 % y C el 20 %. Son defectuosas el 2 % de A, el 3 % de B y el 5 % de C. La probabilidad a priori de que una pieza sea de C es:",
+    "opts": [
+     "0,3448",
+     "0,05",
+     "0,01",
+     "0,2"
+    ],
+    "ok": 3,
+    "exp": "A priori es antes de saber nada del resultado: el 20 % de las piezas viene de C.",
+    "where": "5.7"
+   },
+   {
+    "tema": 5,
+    "q": "En Excel, la formación A está en B2:B51 y la B en C2:C51, con «SI» o «NO», para 50 empleados. ¿Qué fórmula da P(A ∩ B)?",
+    "opts": [
+     "=CONTAR.SI.CONJUNTO(B2:B51;\"SI\";C2:C51;\"SI\")/50",
+     "=CONTAR.SI(B2:B51;\"SI\")/50",
+     "=CONTAR.SI(B2:C51;\"SI\")/50",
+     "=CONTAR.SI.CONJUNTO(B2:B51;\"SI\";C2:C51;\"SI\")"
+    ],
+    "ok": 0,
+    "exp": "CONTAR.SI.CONJUNTO cuenta los que cumplen las dos condiciones; luego se divide entre el total. Sin dividir sale un número de personas, no una probabilidad.",
+    "where": "5.3"
+   },
+   {
+    "tema": 5,
+    "q": "En Excel, P(grupo) está en B2:B3 y P(resultado | grupo) en C2:C3. ¿Qué fórmula da la probabilidad total?",
+    "opts": [
+     "=SUMA(B2:C3)",
+     "=SUMAPRODUCTO(B2:B3;C2:C3)",
+     "=PROMEDIO(C2:C3)",
+     "=PRODUCTO(B2:C3)"
+    ],
+    "ok": 1,
+    "exp": "SUMAPRODUCTO multiplica cada P(grupo) por su P(resultado | grupo) y suma: es la probabilidad total.",
+    "where": "5.6"
+   },
+   {
+    "tema": 5,
+    "q": "P(A) = 0,6 y P(A ∩ B) = 0,25. La probabilidad de «A pero no B» es:",
+    "opts": [
+     "0,85",
+     "0,25",
+     "0,35",
+     "0,15"
+    ],
+    "ok": 2,
+    "exp": "Solo A = P(A) − P(A ∩ B) = 0,6 − 0,25 = 0,35.",
+    "where": "5.2"
+   },
+   {
+    "tema": 5,
+    "q": "El suceso «A − B» (diferencia) significa:",
+    "opts": [
+     "Ocurre B pero no A",
+     "No ocurre ninguno",
+     "Ocurren los dos",
+     "Ocurre A pero no B"
+    ],
+    "ok": 3,
+    "exp": "La diferencia A − B son los casos de A que no están en B.",
+    "where": "5.2"
+   },
+   {
+    "tema": 5,
+    "q": "En un Venn de tres sucesos, P(A ∩ B) = 0,12 y P(A ∩ B ∩ C) = 0,04. La zona «A y B, pero no C» vale:",
+    "opts": [
+     "0,08",
+     "0,16",
+     "0,12",
+     "0,04"
+    ],
+    "ok": 0,
+    "exp": "Zona de dos = pareja − centro = 0,12 − 0,04 = 0,08.",
+    "where": "5.8"
+   },
+   {
+    "tema": 5,
+    "q": "¿Cuándo coincide la probabilidad total con la media simple de los porcentajes de cada grupo?",
+    "opts": [
+     "Siempre",
+     "Cuando todos los grupos tienen el mismo tamaño",
+     "Nunca",
+     "Cuando los porcentajes son pequeños"
+    ],
+    "ok": 1,
+    "exp": "La probabilidad total es una media ponderada por el tamaño de cada grupo. Solo coincide con la media simple si los grupos pesan lo mismo.",
+    "where": "5.6"
+   }
+  ],
+  "cortas": [],
+  "intro": "Test del Tema 5: 30 preguntas tipo test (A, B, C o D), unos 45 minutos. Papel, boli y calculadora. Al entregar ves la nota y la explicación de cada pregunta.",
+  "min": 45
+ },
+ "T6": {
+  "tests": [
+   {
+    "tema": 6,
+    "q": "¿Cuál de estas variables es continua?",
+    "opts": [
+     "El salario mensual de un trabajador",
+     "El número de hijos",
+     "El número de bajas en un año",
+     "El número de candidatos que aprueban"
+    ],
+    "ok": 0,
+    "exp": "El salario se mide; las demás se cuentan.",
+    "where": "6.1"
+   },
+   {
+    "tema": 6,
+    "q": "Una Bi(100; 0,2) se puede aproximar por una normal. ¿Cuál?",
+    "opts": [
+     "N(20, 16)",
+     "N(20, 4)",
+     "N(100, 0,2)",
+     "N(20, 0,2)"
+    ],
+    "ok": 1,
+    "exp": "Media n · p = 20. Desviación típica √(n · p · (1 − p)) = √16 = 4. En N(μ, σ) va la desviación típica, no la varianza.",
+    "where": "6.13"
+   },
+   {
+    "tema": 6,
+    "q": "X es discreta y toma valores 0, 1, 2… «Más de 4» incluye:",
+    "opts": [
+     "4, 5, 6…",
+     "0, 1, 2, 3, 4",
+     "5, 6, 7…",
+     "0, 1, 2, 3"
+    ],
+    "ok": 2,
+    "exp": "«Más de 4» no incluye el 4: empieza en el 5.",
+    "where": "6.1"
+   },
+   {
+    "tema": 6,
+    "q": "«X toma como mucho el valor 2» se escribe:",
+    "opts": [
+     "P(X < 2)",
+     "P(X ≥ 2)",
+     "P(X > 2)",
+     "P(X ≤ 2)"
+    ],
+    "ok": 3,
+    "exp": "«Como mucho 2» incluye el 2: menor o igual que 2.",
+    "where": "6.1"
+   },
+   {
+    "tema": 6,
+    "q": "X toma los valores 0, 1, 2 y 3 con probabilidades 0,3; 0,4; 0,2 y 0,1. P(X ≥ 1) vale:",
+    "opts": [
+     "0,7",
+     "0,4",
+     "0,3",
+     "0,1"
+    ],
+    "ok": 0,
+    "exp": "Al menos 1 = todo menos el 0: 1 − 0,3 = 0,7.",
+    "where": "6.2"
+   },
+   {
+    "tema": 6,
+    "q": "X toma los valores 0, 1, 2 y 3 con probabilidades 0,3; 0,4; 0,2 y 0,1. Su media es:",
+    "opts": [
+     "1,5",
+     "1,1",
+     "1",
+     "0,25"
+    ],
+    "ok": 1,
+    "exp": "0 · 0,3 + 1 · 0,4 + 2 · 0,2 + 3 · 0,1 = 1,1. 1,5 es la media de los valores sin ponderar.",
+    "where": "6.2"
+   },
+   {
+    "tema": 6,
+    "q": "X toma los valores 0, 1, 2 y 3 con probabilidades 0,3; 0,4; 0,2 y 0,1. P(X > 1) vale:",
+    "opts": [
+     "0,7",
+     "0,6",
+     "0,3",
+     "0,2"
+    ],
+    "ok": 2,
+    "exp": "Más de 1 = 2 y 3: 0,2 + 0,1 = 0,3.",
+    "where": "6.2"
+   },
+   {
+    "tema": 6,
+    "q": "X toma los valores 0, 1 y 2 con probabilidades 0,25, 0,5 y p. ¿Cuánto vale p?",
+    "opts": [
+     "0,5",
+     "0,75",
+     "1",
+     "0,25"
+    ],
+    "ok": 3,
+    "exp": "Las probabilidades suman 1: p = 1 − 0,25 − 0,5 = 0,25.",
+    "where": "6.2"
+   },
+   {
+    "tema": 6,
+    "q": "En una variable continua, P(X = 3) vale:",
+    "opts": [
+     "0",
+     "1",
+     "0,5",
+     "Depende de la media"
+    ],
+    "ok": 0,
+    "exp": "Un punto no tiene área: la probabilidad de un valor exacto es 0.",
+    "where": "6.3"
+   },
+   {
+    "tema": 6,
+    "q": "El retraso de un tren es uniforme entre 0 y 20 minutos. Probabilidad de que esté entre 5 y 9 minutos:",
+    "opts": [
+     "0,45",
+     "0,2",
+     "0,25",
+     "0,05"
+    ],
+    "ok": 1,
+    "exp": "Longitud del tramo entre longitud total: (9 − 5)/20 = 0,2.",
+    "where": "6.3"
+   },
+   {
+    "tema": 6,
+    "q": "C(8, 3) vale:",
+    "opts": [
+     "24",
+     "336",
+     "56",
+     "512"
+    ],
+    "ok": 2,
+    "exp": "8 · 7 · 6/(3 · 2 · 1) = 336/6 = 56. 336 es sin dividir entre 3!.",
+    "where": "6.4"
+   },
+   {
+    "tema": 6,
+    "q": "El 12 % de los trabajadores de un sector está afiliado a un sindicato. Se eligen 25 al azar; X = número de afiliados. X sigue una:",
+    "opts": [
+     "Poisson con λ = 12",
+     "Hipergeométrica",
+     "Normal N(25; 0,12)",
+     "Bi(25; 0,12)"
+    ],
+    "ok": 3,
+    "exp": "Número fijo de personas y un porcentaje: binomial con n = 25 y p = 0,12.",
+    "where": "6.9"
+   },
+   {
+    "tema": 6,
+    "q": "X sigue una Bi(5; 0,4). P(X = 0) vale:",
+    "opts": [
+     "0,0778",
+     "0,0102",
+     "0",
+     "0,4"
+    ],
+    "ok": 0,
+    "exp": "Ninguno: (1 − 0,4)⁵ = 0,6⁵ = 0,0778. 0,0102 es 0,4⁵ (todos éxitos).",
+    "where": "6.5"
+   },
+   {
+    "tema": 6,
+    "q": "X sigue una Bi(5; 0,4). P(X = 2) vale:",
+    "opts": [
+     "0,0346",
+     "0,3456",
+     "0,16",
+     "0,4"
+    ],
+    "ok": 1,
+    "exp": "C(5, 2) · 0,4² · 0,6³ = 10 · 0,16 · 0,216 = 0,3456. 0,0346 es sin el combinatorio.",
+    "where": "6.5"
+   },
+   {
+    "tema": 6,
+    "q": "X sigue una Bi(5; 0,4). Su media es:",
+    "opts": [
+     "0,4",
+     "1,2",
+     "2",
+     "5"
+    ],
+    "ok": 2,
+    "exp": "Media n · p = 5 · 0,4 = 2. 1,2 es la varianza (n · p · (1 − p)).",
+    "where": "6.5"
+   },
+   {
+    "tema": 6,
+    "q": "X sigue una Bi(20; 0,1). Su varianza es:",
+    "opts": [
+     "2",
+     "0,9",
+     "0,09",
+     "1,8"
+    ],
+    "ok": 3,
+    "exp": "n · p · (1 − p) = 20 · 0,1 · 0,9 = 1,8. 2 es la media.",
+    "where": "6.5"
+   },
+   {
+    "tema": 6,
+    "q": "Cada nómina tiene error con probabilidad 0,2. Se revisan 6. Probabilidad de que al menos una tenga error:",
+    "opts": [
+     "0,7379",
+     "0,2621",
+     "0,000064",
+     "1,2"
+    ],
+    "ok": 0,
+    "exp": "Al menos una = 1 − ninguna = 1 − 0,8⁶ = 1 − 0,2621 = 0,7379.",
+    "where": "6.5"
+   },
+   {
+    "tema": 6,
+    "q": "De un equipo de 12 personas, 5 son mujeres. Se eligen 3 sin reemplazamiento. El número de mujeres elegidas sigue una:",
+    "opts": [
+     "Binomial",
+     "Hipergeométrica",
+     "Geométrica",
+     "Poisson"
+    ],
+    "ok": 1,
+    "exp": "Grupo pequeño, sin devolver, y se sabe cuántas mujeres hay: hipergeométrica.",
+    "where": "6.6"
+   },
+   {
+    "tema": 6,
+    "q": "La probabilidad de que un candidato acepte una oferta es 0,3. Probabilidad de que el primero que acepta sea el tercero al que se llama:",
+    "opts": [
+     "0,027",
+     "0,1029",
+     "0,147",
+     "0,9"
+    ],
+    "ok": 2,
+    "exp": "Geométrica: dos rechazos y una aceptación: 0,7² · 0,3 = 0,147. 0,1029 serían tres rechazos (cuarto candidato).",
+    "where": "6.7"
+   },
+   {
+    "tema": 6,
+    "q": "Llegan de media 12 correos por hora (Poisson). Para calcular probabilidades en 10 minutos se usa:",
+    "opts": [
+     "λ = 12",
+     "λ = 10",
+     "λ = 120",
+     "λ = 2"
+    ],
+    "ok": 3,
+    "exp": "10 minutos son 1/6 de hora: 12/6 = 2.",
+    "where": "6.8"
+   },
+   {
+    "tema": 6,
+    "q": "X sigue una Poisson con λ = 2. P(X = 0) vale:",
+    "opts": [
+     "0,1353",
+     "0,2707",
+     "0,8647",
+     "0"
+    ],
+    "ok": 0,
+    "exp": "P(0) = e elevado a −2 = 0,1353.",
+    "where": "6.8"
+   },
+   {
+    "tema": 6,
+    "q": "X sigue una Poisson con λ = 1,5. P(X = 1) vale:",
+    "opts": [
+     "0,2231",
+     "0,3347",
+     "1,5",
+     "0,5578"
+    ],
+    "ok": 1,
+    "exp": "e elevado a −1,5 · 1,5¹/1! = 0,2231 · 1,5 = 0,3347.",
+    "where": "6.8"
+   },
+   {
+    "tema": 6,
+    "q": "X sigue una Poisson con λ = 3. Su varianza es:",
+    "opts": [
+     "9",
+     "1,73",
+     "3",
+     "0,33"
+    ],
+    "ok": 2,
+    "exp": "En la Poisson, media y varianza valen λ.",
+    "where": "6.8"
+   },
+   {
+    "tema": 6,
+    "q": "X sigue una N(60, 8). El valor tipificado de x = 72 es:",
+    "opts": [
+     "12",
+     "0,67",
+     "−1,5",
+     "1,5"
+    ],
+    "ok": 3,
+    "exp": "z = (72 − 60)/8 = 1,5.",
+    "where": "6.10"
+   },
+   {
+    "tema": 6,
+    "q": "X sigue una N(60, 8). P(X < 72) vale:",
+    "opts": [
+     "0,9332",
+     "0,0668",
+     "0,5",
+     "0,4332"
+    ],
+    "ok": 0,
+    "exp": "z = 1,5. Área a la izquierda: lectura directa, 0,9332.",
+    "where": "6.11"
+   },
+   {
+    "tema": 6,
+    "q": "X sigue una N(60, 8). P(X > 52) vale:",
+    "opts": [
+     "0,1587",
+     "0,8413",
+     "0,5",
+     "0,3413"
+    ],
+    "ok": 1,
+    "exp": "z = −1. El área a la derecha de −1 es igual al área a la izquierda de 1: 0,8413.",
+    "where": "6.11"
+   },
+   {
+    "tema": 6,
+    "q": "X sigue una N(60, 8). P(52 < X < 76) vale:",
+    "opts": [
+     "0,9772",
+     "0,6826",
+     "0,8185",
+     "0,1587"
+    ],
+    "ok": 2,
+    "exp": "z de 52: −1; z de 76: 2. Tabla del mayor menos tabla del menor: 0,9772 − 0,1587 = 0,8185.",
+    "where": "6.11"
+   },
+   {
+    "tema": 6,
+    "q": "Las puntuaciones siguen una N(500, 100). ¿Qué puntuación deja el 90 % por debajo?",
+    "opts": [
+     "372",
+     "590",
+     "501,28",
+     "628"
+    ],
+    "ok": 3,
+    "exp": "El 90 % a la izquierda corresponde a z = 1,28: 500 + 1,28 · 100 = 628. 372 sería con z negativo.",
+    "where": "6.11"
+   },
+   {
+    "tema": 6,
+    "q": "X sigue una N(50, 5). ¿Entre qué valores está el 99,73 % central de los datos?",
+    "opts": [
+     "35 y 65",
+     "45 y 55",
+     "40 y 60",
+     "47,5 y 52,5"
+    ],
+    "ok": 0,
+    "exp": "Media más y menos tres desviaciones típicas: 50 ± 15.",
+    "where": "6.10"
+   },
+   {
+    "tema": 6,
+    "q": "En Excel, ¿qué fórmula da P(X ≤ 2) en una Bi(10; 0,3)?",
+    "opts": [
+     "=DISTR.BINOM.N(2;10;0,3;FALSO)",
+     "=DISTR.BINOM.N(2;10;0,3;VERDADERO)",
+     "=DISTR.BINOM.N(10;2;0,3;VERDADERO)",
+     "=1-DISTR.BINOM.N(2;10;0,3;VERDADERO)"
+    ],
+    "ok": 1,
+    "exp": "«Como mucho 2» es la acumulada: VERDADERO. Con FALSO sería solo el 2; la última es «más de 2».",
+    "where": "6.5"
+   }
+  ],
+  "cortas": [],
+  "intro": "Test del Tema 6: 30 preguntas tipo test (A, B, C o D), unos 45 minutos. Papel, boli, calculadora y la tabla de la normal (6.11). Al entregar ves la nota y la explicación de cada pregunta.",
+  "min": 45
+ },
+ "T7": {
+  "tests": [
+   {
+    "tema": 7,
+    "q": "En una muestra, x̄ es:",
+    "opts": [
+     "Un estimador de la media de la población μ",
+     "La media de la población",
+     "La desviación típica de la muestra",
+     "Un parámetro de la población"
+    ],
+    "ok": 0,
+    "exp": "x̄ se calcula con la muestra y sirve para estimar μ, que es desconocido.",
+    "where": "7.2"
+   },
+   {
+    "tema": 7,
+    "q": "Datos de una muestra: 3, 7 y 8. La cuasivarianza vale:",
+    "opts": [
+     "4,67",
+     "7",
+     "14",
+     "2,65"
+    ],
+    "ok": 1,
+    "exp": "Media 6. Desviaciones al cuadrado: 9, 1 y 4 → 14. 14/(3 − 1) = 7. 4,67 es dividir entre n.",
+    "where": "7.2"
+   },
+   {
+    "tema": 7,
+    "q": "En la calculadora, la cuasidesviación típica es la tecla:",
+    "opts": [
+     "σx",
+     "x̄",
+     "sx",
+     "Σx"
+    ],
+    "ok": 2,
+    "exp": "sx divide entre n − 1 (cuasidesviación); σx divide entre n.",
+    "where": "7.2"
+   },
+   {
+    "tema": 7,
+    "q": "De 150 trabajadores encuestados, 45 teletrabajan. La proporción muestral es:",
+    "opts": [
+     "45",
+     "0,45",
+     "0,15",
+     "0,3"
+    ],
+    "ok": 3,
+    "exp": "p̂ = 45/150 = 0,3.",
+    "where": "7.2"
+   },
+   {
+    "tema": 7,
+    "q": "El valor de z para un intervalo al 90 % es:",
+    "opts": [
+     "1,645",
+     "1,28",
+     "1,96",
+     "2,575"
+    ],
+    "ok": 0,
+    "exp": "Al 90 %, α = 0,1 y se busca 1 − α/2 = 0,95: z = 1,645. 1,28 deja el 90 % a la izquierda (una sola cola).",
+    "where": "7.3"
+   },
+   {
+    "tema": 7,
+    "q": "Para un intervalo al 95 %, en la tabla de la normal se busca el área:",
+    "opts": [
+     "0,95",
+     "0,975",
+     "0,05",
+     "0,025"
+    ],
+    "ok": 1,
+    "exp": "α = 0,05 se reparte entre dos colas: se busca 1 − 0,025 = 0,975, que da z = 1,96.",
+    "where": "7.3"
+   },
+   {
+    "tema": 7,
+    "q": "En un intervalo al 99 %, α vale:",
+    "opts": [
+     "0,99",
+     "0,005",
+     "0,01",
+     "0,1"
+    ],
+    "ok": 2,
+    "exp": "α = 1 − confianza = 1 − 0,99 = 0,01.",
+    "where": "7.3"
+   },
+   {
+    "tema": 7,
+    "q": "En un intervalo al 90 %, 1 − α/2 vale:",
+    "opts": [
+     "0,90",
+     "0,05",
+     "0,995",
+     "0,95"
+    ],
+    "ok": 3,
+    "exp": "α = 0,1; α/2 = 0,05; 1 − 0,05 = 0,95.",
+    "where": "7.3"
+   },
+   {
+    "tema": 7,
+    "q": "Se conoce la desviación típica de la población. Para el intervalo de la media se usa:",
+    "opts": [
+     "z",
+     "t con n − 1 grados de libertad",
+     "t con n grados de libertad",
+     "Depende del tamaño de la media"
+    ],
+    "ok": 0,
+    "exp": "σ de la población conocida → normal (z).",
+    "where": "7.5"
+   },
+   {
+    "tema": 7,
+    "q": "Muestra de 16 datos, σ desconocida. Los grados de libertad de la t son:",
+    "opts": [
+     "16",
+     "15",
+     "14",
+     "17"
+    ],
+    "ok": 1,
+    "exp": "Para una media, n − 1 = 15.",
+    "where": "7.4"
+   },
+   {
+    "tema": 7,
+    "q": "Con 15 grados de libertad, el valor de t para un intervalo al 95 % es:",
+    "opts": [
+     "1,753",
+     "2,602",
+     "2,131",
+     "1,96"
+    ],
+    "ok": 2,
+    "exp": "Fila 15, columna 0,975 de la tabla de la t: 2,131. 1,753 es la columna 0,95.",
+    "where": "7.4"
+   },
+   {
+    "tema": 7,
+    "q": "σ = 10, n = 25 y x̄ = 70. El IC al 95 % para la media es:",
+    "opts": [
+     "(66,71; 73,29)",
+     "(69,22; 70,78)",
+     "(50,40; 89,60)",
+     "(66,08; 73,92)"
+    ],
+    "ok": 3,
+    "exp": "Error típico 10/√25 = 2. Margen 1,96 · 2 = 3,92. La segunda opción es al 90 %; la tercera usa σ/n; la cuarta no divide σ.",
+    "where": "7.5"
+   },
+   {
+    "tema": 7,
+    "q": "Mismos datos (σ = 10, n = 25, x̄ = 70). El IC al 90 % es:",
+    "opts": [
+     "(66,71; 73,29)",
+     "(66,08; 73,92)",
+     "(64,85; 75,15)",
+     "(68,36; 71,65)"
+    ],
+    "ok": 0,
+    "exp": "Margen 1,645 · 2 = 3,29. Al 90 % el intervalo es más estrecho que al 95 %.",
+    "where": "7.5"
+   },
+   {
+    "tema": 7,
+    "q": "Un IC para la media es (40,2; 45,8). La estimación y el margen de error son:",
+    "opts": [
+     "Estimación 43 y margen 5,6",
+     "Estimación 43 y margen 2,8",
+     "Estimación 40,2 y margen 5,6",
+     "Estimación 45,8 y margen 2,8"
+    ],
+    "ok": 1,
+    "exp": "La estimación es el centro: (40,2 + 45,8)/2 = 43. El margen es la mitad del ancho: 5,6/2 = 2,8.",
+    "where": "7.3"
+   },
+   {
+    "tema": 7,
+    "q": "Si el tamaño de la muestra se multiplica por 4, el margen de error:",
+    "opts": [
+     "Se reduce a la cuarta parte",
+     "Se duplica",
+     "Se reduce a la mitad",
+     "No cambia"
+    ],
+    "ok": 2,
+    "exp": "El error típico divide entre √n, y √4 = 2.",
+    "where": "7.3"
+   },
+   {
+    "tema": 7,
+    "q": "Con la misma muestra, un intervalo al 99 % comparado con uno al 95 % es:",
+    "opts": [
+     "Más estrecho",
+     "Igual",
+     "De centro distinto",
+     "Más ancho"
+    ],
+    "ok": 3,
+    "exp": "Más confianza exige más margen. El centro (la estimación) no cambia.",
+    "where": "7.3"
+   },
+   {
+    "tema": 7,
+    "q": "n = 16, x̄ = 50 y cuasidesviación s = 8. El IC al 95 % para la media es:",
+    "opts": [
+     "(45,74; 54,26)",
+     "(46,08; 53,92)",
+     "(46,49; 53,51)",
+     "(45,47; 54,53)"
+    ],
+    "ok": 0,
+    "exp": "σ desconocida → t con 15 g.l. = 2,131. Error típico 8/4 = 2. Margen 4,262. Con 1,96 saldría la segunda opción.",
+    "where": "7.6"
+   },
+   {
+    "tema": 7,
+    "q": "De 150 encuestados, 60 están a favor. El IC al 95 % para la proporción es:",
+    "opts": [
+     "(0,3342; 0,4658)",
+     "(0,3216; 0,4784)",
+     "(0,3984; 0,4016)",
+     "(32,16; 47,84)"
+    ],
+    "ok": 1,
+    "exp": "p̂ = 0,4; error típico √(0,4 · 0,6/150) = 0,04; margen 1,96 · 0,04 = 0,0784. La segunda es al 90 %.",
+    "where": "7.8"
+   },
+   {
+    "tema": 7,
+    "q": "σ = 5. ¿Cuántos datos hacen falta para un margen de error de 1 al 99 %?",
+    "opts": [
+     "165",
+     "97",
+     "166",
+     "13"
+    ],
+    "ok": 2,
+    "exp": "n = (2,575 · 5/1)² = 165,77, y se redondea al entero superior: 166. 97 sería al 95 %.",
+    "where": "7.5"
+   },
+   {
+    "tema": 7,
+    "q": "Un IC al 95 % para la media significa que:",
+    "opts": [
+     "El 95 % de los datos de la muestra está dentro",
+     "La media de la muestra está dentro con probabilidad 0,95",
+     "La media de la población vale el 95 % del centro",
+     "Con ese método, 95 de cada 100 intervalos contienen la media de la población"
+    ],
+    "ok": 3,
+    "exp": "El 95 % es la fiabilidad del método. La media de la muestra está siempre en el centro.",
+    "where": "7.3"
+   },
+   {
+    "tema": 7,
+    "q": "En un contraste, la hipótesis nula H₀:",
+    "opts": [
+     "Siempre contiene la igualdad",
+     "Es lo que se quiere demostrar",
+     "Nunca contiene la igualdad",
+     "Depende de α"
+    ],
+    "ok": 0,
+    "exp": "H₀ es la posición de partida, con la igualdad. Lo que se quiere demostrar va en H₁.",
+    "where": "7.9"
+   },
+   {
+    "tema": 7,
+    "q": "«¿Hay evidencia de que el salario medio supera los 1500 €?». H₁ es:",
+    "opts": [
+     "μ = 1500",
+     "μ > 1500",
+     "μ ≠ 1500",
+     "μ < 1500"
+    ],
+    "ok": 1,
+    "exp": "«Supera» → mayor que. Es un contraste unilateral.",
+    "where": "7.9"
+   },
+   {
+    "tema": 7,
+    "q": "«¿La proporción de bajas difiere del 10 %?». El contraste es:",
+    "opts": [
+     "Unilateral a la derecha",
+     "Unilateral a la izquierda",
+     "Bilateral",
+     "No se puede plantear"
+    ],
+    "ok": 2,
+    "exp": "«Difiere» → distinto de: bilateral.",
+    "where": "7.9"
+   },
+   {
+    "tema": 7,
+    "q": "p-valor = 0,02 y α = 0,05. La decisión es:",
+    "opts": [
+     "No se rechaza H₀",
+     "Se acepta H₀",
+     "No se puede decidir",
+     "Se rechaza H₀"
+    ],
+    "ok": 3,
+    "exp": "0,02 es menor que 0,05: se rechaza H₀.",
+    "where": "7.10"
+   },
+   {
+    "tema": 7,
+    "q": "p-valor = 0,07 y α = 0,05. La decisión es:",
+    "opts": [
+     "No se rechaza H₀",
+     "Se rechaza H₀",
+     "Se acepta H₁",
+     "H₀ es verdadera"
+    ],
+    "ok": 0,
+    "exp": "0,07 es mayor que 0,05: no se rechaza H₀. Nunca se escribe «H₀ es verdadera».",
+    "where": "7.10"
+   },
+   {
+    "tema": 7,
+    "q": "El error de tipo II consiste en:",
+    "opts": [
+     "Rechazar H₀ cuando es verdadera",
+     "No rechazar H₀ cuando es falsa",
+     "Rechazar H₀ cuando es falsa",
+     "Elegir mal α"
+    ],
+    "ok": 1,
+    "exp": "Tipo II: absolver a un culpable. Tipo I: condenar a un inocente.",
+    "where": "7.10"
+   },
+   {
+    "tema": 7,
+    "q": "La probabilidad de cometer un error de tipo I es:",
+    "opts": [
+     "1 − α",
+     "El p-valor",
+     "α",
+     "0,5"
+    ],
+    "ok": 2,
+    "exp": "α es la probabilidad de rechazar H₀ siendo verdadera que se está dispuesto a aceptar.",
+    "where": "7.10"
+   },
+   {
+    "tema": 7,
+    "q": "El IC al 95 % para la media es (2,1; 3,4). En el contraste bilateral H₀: μ = 3 con α = 0,05:",
+    "opts": [
+     "Se rechaza H₀, porque 3 no es el centro",
+     "Se rechaza H₀, porque el intervalo es estrecho",
+     "No se puede decidir con un intervalo",
+     "No se rechaza H₀, porque 3 está dentro del intervalo"
+    ],
+    "ok": 3,
+    "exp": "Si el valor de H₀ está dentro del intervalo, no se rechaza.",
+    "where": "7.11"
+   },
+   {
+    "tema": 7,
+    "q": "Un intervalo de confianza NO sirve para decidir un contraste:",
+    "opts": [
+     "Unilateral («mayor que», «menor que»)",
+     "Bilateral",
+     "Con α = 0,05",
+     "Para una proporción"
+    ],
+    "ok": 0,
+    "exp": "El intervalo deja α/2 en cada cola: solo equivale a un contraste bilateral.",
+    "where": "7.11"
+   },
+   {
+    "tema": 7,
+    "q": "En Excel, =INTERVALO.CONFIANZA.NORM(0,05;10;25) devuelve:",
+    "opts": [
+     "El intervalo completo",
+     "El margen de error al 95 %",
+     "El valor de z",
+     "La media"
+    ],
+    "ok": 1,
+    "exp": "Solo da el margen (3,92). El intervalo es la media menos y más ese valor.",
+    "where": "7.5"
+   }
+  ],
+  "cortas": [],
+  "intro": "Test del Tema 7: 30 preguntas tipo test (A, B, C o D), unos 45 minutos. Papel, boli, calculadora y las tablas de la normal (6.11) y de la t (7.4). El intervalo para la diferencia de dos medias no entra. Al entregar ves la nota y la explicación de cada pregunta.",
+  "min": 45
+ },
+ "S5": {
+  "tests": [
+   {
+    "tema": 5,
+    "q": "Una caja tiene 4 bolas blancas y 6 negras. Se saca una al azar. Probabilidad de que sea blanca:",
+    "opts": [
+     "0,4",
+     "0,6",
+     "0,6667",
+     "0,25"
+    ],
+    "ok": 0,
+    "exp": "4 favorables de 10 posibles: 0,4. 0,6667 sería 4/6 (blancas entre negras).",
+    "where": "5.3"
+   },
+   {
+    "tema": 5,
+    "q": "P(A) = 0,7, P(B) = 0,4 y P(A ∪ B) = 0,8. P(A ∩ B) vale:",
+    "opts": [
+     "1,1",
+     "0,3",
+     "0,28",
+     "0,1"
+    ],
+    "ok": 1,
+    "exp": "0,8 = 0,7 + 0,4 − P(A ∩ B) → P(A ∩ B) = 0,3.",
+    "where": "5.3"
+   },
+   {
+    "tema": 5,
+    "q": "Con los mismos datos, P(B | A) vale:",
+    "opts": [
+     "0,75",
+     "0,3",
+     "0,4286",
+     "0,12"
+    ],
+    "ok": 2,
+    "exp": "P(B | A) = 0,3/0,7 = 0,4286. 0,75 sería P(A | B).",
+    "where": "5.4"
+   },
+   {
+    "tema": 5,
+    "q": "Con los mismos datos, ¿son independientes?",
+    "opts": [
+     "Sí: P(A ∩ B) no vale 0",
+     "Sí: 0,7 · 0,4 = 0,28",
+     "No: son incompatibles",
+     "No: P(A) · P(B) = 0,28, distinto de 0,3"
+    ],
+    "ok": 3,
+    "exp": "Se comprueba con el producto: 0,28 frente a 0,3.",
+    "where": "5.5"
+   },
+   {
+    "tema": 5,
+    "q": "Con los mismos datos, probabilidad de que ocurra exactamente uno de los dos:",
+    "opts": [
+     "0,5",
+     "0,8",
+     "0,3",
+     "0,2"
+    ],
+    "ok": 0,
+    "exp": "Exactamente uno = alguno − los dos = 0,8 − 0,3 = 0,5.",
+    "where": "5.2"
+   },
+   {
+    "tema": 5,
+    "q": "De 80 personas, 50 tienen grado universitario (30 de ellas hablan inglés) y 30 no lo tienen (6 hablan inglés). Probabilidad de que una persona hable inglés:",
+    "opts": [
+     "0,375",
+     "0,45",
+     "0,60",
+     "0,20"
+    ],
+    "ok": 1,
+    "exp": "30 + 6 = 36 de 80: 0,45.",
+    "where": "5.3"
+   },
+   {
+    "tema": 5,
+    "q": "De 80 personas, 50 tienen grado universitario (30 de ellas hablan inglés) y 30 no lo tienen (6 hablan inglés). Una persona habla inglés. Probabilidad de que tenga grado:",
+    "opts": [
+     "0,60",
+     "0,375",
+     "0,8333",
+     "0,45"
+    ],
+    "ok": 2,
+    "exp": "La condición es «habla inglés»: 30/36 = 0,8333. 0,60 sería P(inglés | grado).",
+    "where": "5.4"
+   },
+   {
+    "tema": 5,
+    "q": "El 30 % de los candidatos llega por recomendación y el 70 % por un portal de empleo. Se contrata al 40 % de los recomendados y al 10 % de los del portal. Probabilidad de que un candidato sea contratado:",
+    "opts": [
+     "0,25",
+     "0,50",
+     "0,12",
+     "0,19"
+    ],
+    "ok": 3,
+    "exp": "0,3 · 0,4 + 0,7 · 0,1 = 0,12 + 0,07 = 0,19. 0,25 es la media simple.",
+    "where": "5.6"
+   },
+   {
+    "tema": 5,
+    "q": "Con los datos anteriores, un candidato ha sido contratado. Probabilidad de que llegara por recomendación:",
+    "opts": [
+     "0,6316",
+     "0,30",
+     "0,40",
+     "0,12"
+    ],
+    "ok": 0,
+    "exp": "Bayes: 0,12/0,19 = 0,6316.",
+    "where": "5.7"
+   },
+   {
+    "tema": 5,
+    "q": "En Excel, P(grupo) está en B2:B4 y P(resultado | grupo) en C2:C4. La probabilidad total es:",
+    "opts": [
+     "=SUMA(C2:C4)",
+     "=SUMAPRODUCTO(B2:B4;C2:C4)",
+     "=PROMEDIO(C2:C4)",
+     "=B2*C2"
+    ],
+    "ok": 1,
+    "exp": "SUMAPRODUCTO suma las tres ramas. =B2*C2 es solo una rama.",
+    "where": "5.6"
+   },
+   {
+    "tema": 6,
+    "q": "Una empresa recibe de media 3 camiones al día. X = camiones en un día. X sigue una:",
+    "opts": [
+     "Binomial",
+     "Hipergeométrica",
+     "Poisson",
+     "Normal"
+    ],
+    "ok": 2,
+    "exp": "Una media por unidad de tiempo: Poisson con λ = 3.",
+    "where": "6.9"
+   },
+   {
+    "tema": 6,
+    "q": "X toma los valores 1, 2, 3 y 4 con probabilidades 0,1; 0,2; 0,3 y 0,4. Su media es:",
+    "opts": [
+     "2,5",
+     "1",
+     "0,25",
+     "3"
+    ],
+    "ok": 3,
+    "exp": "0,1 + 0,4 + 0,9 + 1,6 = 3. 2,5 es la media sin ponderar.",
+    "where": "6.2"
+   },
+   {
+    "tema": 6,
+    "q": "X sigue una Bi(8; 0,25). P(X = 1) vale:",
+    "opts": [
+     "0,2670",
+     "0,0334",
+     "0,25",
+     "0,1001"
+    ],
+    "ok": 0,
+    "exp": "C(8, 1) · 0,25 · 0,75⁷ = 8 · 0,25 · 0,1335 = 0,2670. 0,0334 es sin el combinatorio.",
+    "where": "6.5"
+   },
+   {
+    "tema": 6,
+    "q": "X sigue una Bi(8; 0,25). P(al menos un éxito) vale:",
+    "opts": [
+     "0,1001",
+     "0,8999",
+     "0,2670",
+     "2"
+    ],
+    "ok": 1,
+    "exp": "1 − 0,75⁸ = 1 − 0,1001 = 0,8999.",
+    "where": "6.5"
+   },
+   {
+    "tema": 6,
+    "q": "Llegan de media 5 consultas por hora (Poisson). Probabilidad de que no llegue ninguna en 24 minutos:",
+    "opts": [
+     "0,0067",
+     "0,2707",
+     "0,1353",
+     "0,4"
+    ],
+    "ok": 2,
+    "exp": "24 minutos son 0,4 horas: λ = 5 · 0,4 = 2. P(0) = e elevado a −2 = 0,1353. 0,0067 usa λ = 5.",
+    "where": "6.8"
+   },
+   {
+    "tema": 6,
+    "q": "X sigue una N(70, 10). P(X > 83) vale:",
+    "opts": [
+     "0,9032",
+     "0,13",
+     "0,4032",
+     "0,0968"
+    ],
+    "ok": 3,
+    "exp": "z = 1,3. Área a la derecha: 1 − 0,9032 = 0,0968.",
+    "where": "6.11"
+   },
+   {
+    "tema": 6,
+    "q": "X sigue una N(70, 10). P(62 < X < 78) vale:",
+    "opts": [
+     "0,5762",
+     "0,7881",
+     "0,2119",
+     "0,8"
+    ],
+    "ok": 0,
+    "exp": "z = −0,8 y 0,8. 0,7881 − 0,2119 = 0,5762.",
+    "where": "6.11"
+   },
+   {
+    "tema": 6,
+    "q": "X sigue una N(70, 10). ¿Qué valor deja el 1 % más alto por encima?",
+    "opts": [
+     "46,7",
+     "93,3",
+     "72,33",
+     "95,75"
+    ],
+    "ok": 1,
+    "exp": "El 99 % queda a la izquierda: z = 2,33. 70 + 2,33 · 10 = 93,3.",
+    "where": "6.11"
+   },
+   {
+    "tema": 6,
+    "q": "Una Bi(400; 0,5) se aproxima por:",
+    "opts": [
+     "N(200, 100)",
+     "N(400; 0,5)",
+     "N(200, 10)",
+     "N(200, 20)"
+    ],
+    "ok": 2,
+    "exp": "Media 400 · 0,5 = 200. Desviación √(400 · 0,5 · 0,5) = √100 = 10.",
+    "where": "6.13"
+   },
+   {
+    "tema": 6,
+    "q": "En Excel, el valor que deja el 90 % por debajo en una N(70, 10) es:",
+    "opts": [
+     "=DISTR.NORM.N(0,9;70;10;VERDADERO)",
+     "=INV.NORM(0,1;70;10)",
+     "=INV.NORM.ESTAND(0,9)",
+     "=INV.NORM(0,9;70;10)"
+    ],
+    "ok": 3,
+    "exp": "INV.NORM pide la probabilidad de la izquierda, la media y la desviación. La última da solo el z.",
+    "where": "6.11"
+   },
+   {
+    "tema": 7,
+    "q": "Datos de una muestra: 5, 9 y 13. La cuasidesviación típica vale:",
+    "opts": [
+     "4",
+     "16",
+     "3,27",
+     "10,67"
+    ],
+    "ok": 0,
+    "exp": "Media 9; desviaciones al cuadrado 16, 0, 16 → 32; 32/2 = 16; √16 = 4. 3,27 divide entre n.",
+    "where": "7.2"
+   },
+   {
+    "tema": 7,
+    "q": "El valor de z para un intervalo al 99 % es:",
+    "opts": [
+     "2,33",
+     "2,575",
+     "1,96",
+     "1,645"
+    ],
+    "ok": 1,
+    "exp": "Se busca 0,995 en la tabla. 2,33 deja el 99 % a la izquierda: es de una sola cola.",
+    "where": "7.3"
+   },
+   {
+    "tema": 7,
+    "q": "σ = 12, n = 36 y x̄ = 150. El IC al 95 % para la media es:",
+    "opts": [
+     "(146,71; 153,29)",
+     "(149,35; 150,65)",
+     "(146,08; 153,92)",
+     "(126,48; 173,52)"
+    ],
+    "ok": 2,
+    "exp": "Error típico 12/6 = 2; margen 1,96 · 2 = 3,92.",
+    "where": "7.5"
+   },
+   {
+    "tema": 7,
+    "q": "Muestra de 25 datos, σ desconocida, intervalo al 95 %. El valor de la tabla es:",
+    "opts": [
+     "2,060",
+     "1,711",
+     "1,96",
+     "2,064"
+    ],
+    "ok": 3,
+    "exp": "t con 24 g.l., columna 0,975: 2,064. 2,060 es la fila 25.",
+    "where": "7.4"
+   },
+   {
+    "tema": 7,
+    "q": "De 400 empleados encuestados, 140 prefieren teletrabajar. El IC al 95 % para la proporción es:",
+    "opts": [
+     "(0,3033; 0,3967)",
+     "(0,3108; 0,3892)",
+     "(0,3489; 0,3511)",
+     "(30,33; 39,67)"
+    ],
+    "ok": 0,
+    "exp": "p̂ = 0,35; error típico √(0,35 · 0,65/400) = 0,0238; margen 1,96 · 0,0238 = 0,0467. La segunda es al 90 %.",
+    "where": "7.8"
+   },
+   {
+    "tema": 7,
+    "q": "«¿Ha disminuido el tiempo medio de espera respecto a los 20 minutos?». H₁ es:",
+    "opts": [
+     "μ > 20",
+     "μ < 20",
+     "μ ≠ 20",
+     "μ = 20"
+    ],
+    "ok": 1,
+    "exp": "«Disminuido» → menor que. Unilateral.",
+    "where": "7.9"
+   },
+   {
+    "tema": 7,
+    "q": "p-valor = 0,012 y α = 0,01. La decisión es:",
+    "opts": [
+     "Se rechaza H₀",
+     "Se acepta H₁",
+     "No se rechaza H₀",
+     "Se acepta H₀"
+    ],
+    "ok": 2,
+    "exp": "0,012 es mayor que 0,01. Con α = 0,05 sí se rechazaría.",
+    "where": "7.10"
+   },
+   {
+    "tema": 7,
+    "q": "Rechazar H₀ cuando es verdadera es:",
+    "opts": [
+     "Un error de tipo II",
+     "Una decisión correcta",
+     "El p-valor",
+     "Un error de tipo I"
+    ],
+    "ok": 3,
+    "exp": "Condenar a un inocente: tipo I. Su probabilidad es α.",
+    "where": "7.10"
+   },
+   {
+    "tema": 7,
+    "q": "El IC al 95 % para una proporción es (0,41; 0,53). En el contraste bilateral H₀: p = 0,5 con α = 0,05:",
+    "opts": [
+     "No se rechaza H₀",
+     "Se rechaza H₀",
+     "Se acepta H₀",
+     "No se puede decidir"
+    ],
+    "ok": 0,
+    "exp": "0,5 está dentro del intervalo: no se rechaza H₀.",
+    "where": "7.11"
+   },
+   {
+    "tema": 7,
+    "q": "En Excel, el valor de t de un intervalo al 95 % con 24 grados de libertad es:",
+    "opts": [
+     "=INV.T(0,95;24)",
+     "=INV.T(0,975;24)",
+     "=INV.T(0,975;25)",
+     "=INV.NORM.ESTAND(0,975)"
+    ],
+    "ok": 1,
+    "exp": "INV.T pide la probabilidad de la izquierda (0,975 al 95 %) y los grados de libertad (n − 1).",
+    "where": "7.4"
+   }
+  ],
+  "cortas": [
+   {
+    "q": "A y B son independientes, con P(A) = 0,4 y P(B) = 0,5. Calcula P(A ∪ B).",
+    "kind": "num",
+    "key": 0.7,
+    "dec": 2,
+    "alts": [
+     [
+      0.9,
+      "Te falta restar la intersección, que con independencia es 0,4 · 0,5 = 0,2."
+     ],
+     [
+      0.2,
+      "Esa es la intersección. La unión es P(A) + P(B) − P(A ∩ B)."
+     ]
+    ],
+    "explain": "Independientes: P(A ∩ B) = 0,4 · 0,5 = 0,2. P(A ∪ B) = 0,4 + 0,5 − 0,2 = 0,7.",
+    "where": "5.3 y 5.5"
+   },
+   {
+    "q": "El 20 % de los empleados trabaja de noche. Comete algún error el 10 % de los de noche y el 4 % de los de día. Probabilidad de que un empleado cometa algún error.",
+    "kind": "num",
+    "key": 0.052000000000000005,
+    "dec": 3,
+    "alts": [
+     [
+      0.07,
+      "Has hecho la media simple. Pondera: 0,2 · 0,10 + 0,8 · 0,04."
+     ]
+    ],
+    "explain": "Probabilidad total: 0,2 · 0,10 + 0,8 · 0,04 = 0,02 + 0,032 = 0,052.",
+    "where": "5.6"
+   },
+   {
+    "q": "Con los datos de P2, un empleado ha cometido un error. Probabilidad de que trabaje de noche (4 decimales).",
+    "kind": "num",
+    "key": 0.3846,
+    "dec": 4,
+    "alts": [
+     [
+      0.2,
+      "Esa es la probabilidad a priori. Divide la rama de noche entre la total."
+     ],
+     [
+      0.1,
+      "Esa es P(error | noche), la condición al revés."
+     ]
+    ],
+    "explain": "Bayes: 0,02/0,052 = 0,3846.",
+    "where": "5.7"
+   },
+   {
+    "q": "Cada contrato tiene un error con probabilidad 0,1, de forma independiente. Se revisan 10. Probabilidad de que al menos uno tenga error (4 decimales).",
+    "kind": "num",
+    "key": 0.6513,
+    "dec": 4,
+    "alts": [
+     [
+      0.3487,
+      "Esa es la probabilidad de ninguno. Al menos uno = 1 − ninguno."
+     ],
+     [
+      1,
+      "No es 10 · 0,1. Usa 1 − 0,9¹⁰."
+     ]
+    ],
+    "explain": "Bi(10; 0,1). Al menos uno = 1 − 0,9¹⁰ = 1 − 0,3487 = 0,6513.",
+    "where": "6.5"
+   },
+   {
+    "q": "X sigue una Poisson con λ = 4. Calcula P(X = 2) (4 decimales).",
+    "kind": "num",
+    "key": 0.1465,
+    "dec": 4,
+    "alts": [
+     [
+      0.2931,
+      "Te falta dividir entre 2! = 2."
+     ]
+    ],
+    "explain": "e elevado a −4 · 4²/2! = 0,0183 · 16/2 = 0,1465.",
+    "where": "6.8"
+   },
+   {
+    "q": "Los salarios siguen una N(1600, 250). ¿Qué porcentaje cobra menos de 1350 €? (escribe el número del %)",
+    "kind": "pct",
+    "key": 0.1587,
+    "dec": 2,
+    "alts": [
+     [
+      0.8413,
+      "Esa es el área a la izquierda de +1. Con z = −1, el área a la izquierda es 1 − 0,8413."
+     ]
+    ],
+    "explain": "z = (1350 − 1600)/250 = −1. Área a la izquierda: 1 − 0,8413 = 0,1587 → 15,87 %.",
+    "where": "6.11"
+   },
+   {
+    "q": "Los salarios siguen una N(1600, 250). ¿Qué salario deja el 95 % por debajo?",
+    "kind": "num",
+    "key": 2011.25,
+    "dec": 1,
+    "alts": [
+     [
+      1188.75,
+      "Has usado z negativo. El 95 % por debajo deja la cola a la derecha: z = 1,645."
+     ],
+     [
+      2090.0,
+      "1,96 es para un intervalo al 95 % (dos colas). Aquí es una cola: 1,645."
+     ]
+    ],
+    "explain": "z = 1,645. x = 1600 + 1,645 · 250 = 2011,25 €.",
+    "where": "6.11"
+   },
+   {
+    "q": "σ = 4, n = 64 y x̄ = 30. Calcula el margen de error de un IC al 95 % para la media.",
+    "kind": "num",
+    "key": 0.98,
+    "dec": 2,
+    "alts": [
+     [
+      0.1225,
+      "Has dividido entre n. El error típico es σ/√n = 4/8."
+     ],
+     [
+      0.8225,
+      "Ese es el margen al 90 %. Al 95 %, z = 1,96."
+     ]
+    ],
+    "explain": "Error típico 4/√64 = 0,5. Margen 1,96 · 0,5 = 0,98. IC = (29,02; 30,98).",
+    "where": "7.5"
+   },
+   {
+    "q": "σ = 9. ¿Cuántos datos hacen falta para que el margen de error de un IC al 90 % sea como mucho 2?",
+    "kind": "num",
+    "key": 55,
+    "dec": 0,
+    "tol": 0.01,
+    "alts": [
+     [
+      54,
+      "n = 54,8 se redondea siempre al entero superior."
+     ],
+     [
+      78,
+      "Ese sería al 95 % (z = 1,96). Al 90 %, z = 1,645."
+     ]
+    ],
+    "explain": "n = (1,645 · 9/2)² = 54,8 → 55 datos.",
+    "where": "7.5"
+   },
+   {
+    "q": "Se quiere saber si el tiempo medio de una tarea es superior a 30 minutos. El p-valor es 0,004 y α = 0,01. Escribe las hipótesis, la decisión y la conclusión.",
+    "kind": "open",
+    "model": "H₀: μ = 30 frente a H₁: μ mayor que 30 (unilateral). 0,004 es menor que 0,01, así que se rechaza H₀. Hay evidencia de que el tiempo medio de la tarea es superior a 30 minutos.",
+    "where": "7.9 y 7.10"
+   }
+  ],
+  "intro": null,
+  "min": 90
+ }
+}

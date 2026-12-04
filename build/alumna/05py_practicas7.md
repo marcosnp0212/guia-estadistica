@@ -20,6 +20,8 @@ Ejercicios con datos nuevos que se corrigen automáticamente. Se resuelven en pa
 **Segunda parte.** Se compara la productividad de dos turnos (poblaciones normales, independientes y con varianzas iguales). Turno de mañana: 10 trabajadores, media 52, cuasivarianza 16. Turno de tarde: 12 trabajadores, media 47, cuasivarianza 20.
 :::
 
+*La segunda parte (diferencia de medias) no entra en el examen.*
+
 **Segunda parte.** Los datos son **cuasivarianzas**, no desviaciones: en $S_p^2$ se usan tal cual, sin elevar al cuadrado.
 
 ## Práctica 17. Contrastes de hipótesis

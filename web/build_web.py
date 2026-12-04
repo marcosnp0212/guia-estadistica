@@ -11,12 +11,13 @@ def sheet_lib():
             "var e=document.createElement('script');e.src='assets/sheet.js';function done(){q.splice(0).forEach(function(f){f();});}e.onload=done;e.onerror=function(){window._shl=0;done();};document.head.appendChild(e);};")
     open('/home/claude/web/sheetlib.html','w').write('<style>'+open(d+'hot.css').read()+'</style><script>'+loader+'</script>')
 def data_script(lang='es'):
-    d={'practicas':json.load(open(X+'practicas.json')),'simulacros':json.load(open(X+'simulacros.json'))+json.load(open('/home/claude/xl3/sim_papel.json')),'checks':{**json.load(open(X+'checks.json')),**json.load(open('/home/claude/xl3/checks_papel.json')),**json.load(open('/home/claude/xl3/checks_t5.json')),**json.load(open('/home/claude/xl3/checks_t6.json')),**json.load(open('/home/claude/xl3/checks_t7.json'))},'tests':json.load(open('/home/claude/xl3/sim_test.json'))}
+    d={'practicas':json.load(open(X+'practicas.json')),'simulacros':json.load(open(X+'simulacros.json'))+json.load(open('/home/claude/xl3/sim_papel.json')),'checks':{**json.load(open(X+'checks.json')),**json.load(open('/home/claude/xl3/checks_papel.json')),**json.load(open('/home/claude/xl3/checks_t5.json')),**json.load(open('/home/claude/xl3/checks_t6.json')),**json.load(open('/home/claude/xl3/checks_t7.json'))},'tests':{**json.load(open('/home/claude/xl3/sim_test.json')),**json.load(open('/home/claude/xl3/sim_test57.json'))}}
     if lang=='zh':
         # traducciones: cada archivo de web/zh/ sustituye por completo al original; checks se mezcla por apartado
         Z='/home/claude/web/zh/'
-        for k,f in [('practicas','practicas.json'),('tests','sim_test.json')]:
-            if os.path.exists(Z+f): d[k]=json.load(open(Z+f,encoding='utf-8'))
+        if os.path.exists(Z+'practicas.json'): d['practicas']=json.load(open(Z+'practicas.json',encoding='utf-8'))
+        # los tests de los Temas 5 a 7 no están traducidos: se mantienen en español y se sustituyen solo los traducidos
+        if os.path.exists(Z+'sim_test.json'): d['tests'].update(json.load(open(Z+'sim_test.json',encoding='utf-8')))
         if os.path.exists(Z+'simulacros.json'): d['simulacros']=json.load(open(Z+'simulacros.json',encoding='utf-8'))
         if os.path.exists(Z+'checks.json'): d['checks'].update(json.load(open(Z+'checks.json',encoding='utf-8')))
     p=base64.b64encode(json.dumps(d,ensure_ascii=False).encode()).decode()

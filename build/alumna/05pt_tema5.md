@@ -1,5 +1,8 @@
 # Tema 5. Introducción al cálculo de probabilidades
 
+::: {.video data-v="t5"}
+:::
+
 **De qué trata el tema.** Hasta ahora se describían datos ya recogidos. En este tema se mide **cómo de probable** es que ocurra algo: que un empleado elegido al azar tenga una formación concreta o que un candidato supere una entrevista. La probabilidad es siempre un número entre 0 (imposible) y 1 (seguro). Las cuentas son sumas, restas, multiplicaciones y divisiones; la dificultad está en traducir el enunciado a sucesos.
 
 ## 5.1. Experimentos aleatorios y sucesos

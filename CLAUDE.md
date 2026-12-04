@@ -41,7 +41,7 @@ cd <raíz del repo> && cp web/alumna.html docs/index.html && cp web/alumna_zh.ht
 Comprueba con Playwright (Chromium en /opt/pw-browsers/chromium) que no hay errores de consola, y prueba en 390 px de ancho.
 
 ## Vídeos publicados (YouTube, ocultos)
-t1 qFxCvatJA7s · b12 rRuCQaWuUSg · t2 bZ2RDTQ483I · t3 HULRqZML5gU · b3 XRN-ahfALUc · t4 25iXVSxnfoU · b4 Evhy1CFN7HU (mapa `VID` en `web/course.js`).
+t1 qFxCvatJA7s · b12 rRuCQaWuUSg · t2 bZ2RDTQ483I · t3 HULRqZML5gU · b3 XRN-ahfALUc · t4 25iXVSxnfoU · b4 Evhy1CFN7HU · t5 Zh0tGeZzYKU (mapa `VID` en `web/course.js`).
 
 ## Historia y decisiones (para retomar)
 - Empezó como guía personal para una alumna (TDAH, ansiedad, parte de cero). Ahora se comparte con su clase: **tono neutro, de tú, cercano y muy explicado**. Todo lo nuevo tiene que sonar igual que los temas: frases cortas, un ejemplo con números sencillos, recuadros Idea/Ojo/Truco/Excel. Nada de listas secas de fórmulas.

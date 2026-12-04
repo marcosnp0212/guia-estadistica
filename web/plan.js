@@ -52,7 +52,7 @@ var XP={1:{vid:35,ej:['boletín-de-ejercicios-de-los-temas-1-y-2-resuelto',[[2,1
   2:{vid:10,rep:20,ej:['boletín-de-ejercicios-de-los-temas-1-y-2-resuelto',[[18,20]]],mod:['tipo-test-tema-2-preguntas-11-a-15','11 a 15',20]},
   3:{vid:15,rep:30,ej:['boletín-del-tema-3-resuelto',[[1,20],[6,15],[8,10]]],mod:['tipo-test-tema-3-preguntas-16-a-23','16 a 23',30]},
   4:{vid:15,rep:30,ej:['boletín-del-tema-4-resuelto',[[1,15],[8,15],[9,20],[10,20]]],mod:['tipo-test-tema-4-preguntas-24-a-30','24 a 30',30]},
-  5:{vid:0,rep:25,ej:['boletín-del-tema-5-resuelto',[[1,10],[4,20],[5,20],[7,15],[8,20],[9,25]]],mod:null},
+  5:{vid:12,rep:25,ej:['boletín-del-tema-5-resuelto',[[1,10],[4,20],[5,20],[7,15],[8,20],[9,25]]],mod:null},
   6:{vid:0,rep:30,ej:['boletín-del-tema-6-resuelto',[[1,10],[2,20],[7,15],[11,15],[13,15],[14,20],[15,20],[21,25],[25,20]]],mod:null},
   7:{vid:0,rep:30,ej:['boletín-del-tema-7-resuelto',[[1,20],[2,30],[3,25],[4,25],[5,20]]],mod:null}};
 function byId(id){return document.getElementById(id);}

@@ -1,284 +1,266 @@
 <!doctype html>
-<html lang="es" data-radius="soft">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aprobar el lunes: tests de los Temas 5, 6 y 7</title>
+<title>Aprobar el lunes: Temas 5, 6 y 7</title>
 <meta name="description" content="Baterías por tema, examen de práctica con nota y lista de falladas para el examen de Estadística del lunes.">
-<meta name="theme-color" content="#eef0f3">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f7f7f5">
 <style>
-/* Paleta «cool grey, cobalt» y tipografía Host Grotesk + JetBrains Mono (taste-skill, página de software).
-   Una sola tinta, un solo acento (cobalto) para el botón principal, el foco y los enlaces.
-   Verde y rojo solo para corregir. */
+@font-face{font-family:"Outfit";src:url(data:font/woff2;base64,/*__FONT__*/) format("woff2");font-weight:100 900;font-display:swap}
+/* Boceto C «Lo siguiente»: blanco roto, tinta casi negra, un acento fucsia. */
 :root{
-  --bg:#eef0f3;--paper:#f8f9fb;--surface:#e2e5ea;--ink:#0d0e10;--muted:#5b616b;
-  --line:rgba(13,14,16,.13);--line-strong:rgba(13,14,16,.28);
-  --action:#1f2de6;--action-ink:#ffffff;
-  --good:#17693f;--good-bg:#dcefe3;--bad:#b3261e;--bad-bg:#f8e1de;--mid:#8a5a00;--mid-bg:#f6ead0;
-  --font:"Host Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --r-sm:8px;--r-md:12px;--r-lg:20px;--r-btn:8px;--btn-h:44px;
-  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;
-  --nav:64px;--side:288px;
+  --bg:#f7f7f5;--paper:#ffffff;--soft:#ebebe7;--ink:#141414;--muted:#66665f;
+  --line:#e3e3de;--line-strong:#c9c9c2;
+  --pk:#d0106f;--pk-ink:#ffffff;--pkb:#fde6f1;
+  --good:#16794a;--good-bg:#e2f3e9;--bad:#c4281c;--bad-bg:#fbe5e2;
+  --r-sm:12px;--r-md:22px;--r-lg:28px;--btn-h:48px;
   --ease:cubic-bezier(.2,.8,.2,1);--ease-enter:cubic-bezier(.22,1,.36,1);
-  --m-in:150ms;--m-out:120ms;--m-press:90ms;--m-slide:240ms;
+  --font:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#101114;--paper:#16181c;--surface:#1f2228;--ink:#eceef2;--muted:#9aa1ad;
-  --line:rgba(236,238,242,.12);--line-strong:rgba(236,238,242,.26);
-  --action:#8f97ff;--action-ink:#0d0e10;
-  --good:#6fd39a;--good-bg:#16291f;--bad:#f2948a;--bad-bg:#35191a;--mid:#e9be62;--mid-bg:#2f2614;
-  color-scheme:dark;
-}}
+  --bg:#121212;--paper:#1c1c1c;--soft:#262626;--ink:#f2f2ee;--muted:#a3a39c;--line:#2c2c2c;--line-strong:#454540;
+  --pk:#ff4f9e;--pk-ink:#141414;--pkb:#3b1529;--good:#6ad69b;--good-bg:#15291e;--bad:#ff8f82;--bad-bg:#3a1b18;color-scheme:dark;}}
 :root[data-theme="dark"]{
-  --bg:#101114;--paper:#16181c;--surface:#1f2228;--ink:#eceef2;--muted:#9aa1ad;
-  --line:rgba(236,238,242,.12);--line-strong:rgba(236,238,242,.26);
-  --action:#8f97ff;--action-ink:#0d0e10;
-  --good:#6fd39a;--good-bg:#16291f;--bad:#f2948a;--bad-bg:#35191a;--mid:#e9be62;--mid-bg:#2f2614;
-  color-scheme:dark;
-}
+  --bg:#121212;--paper:#1c1c1c;--soft:#262626;--ink:#f2f2ee;--muted:#a3a39c;--line:#2c2c2c;--line-strong:#454540;
+  --pk:#ff4f9e;--pk-ink:#141414;--pkb:#3b1529;--good:#6ad69b;--good-bg:#15291e;--bad:#ff8f82;--bad-bg:#3a1b18;color-scheme:dark;}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 button{font:inherit;color:inherit}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--action);outline-offset:2px}
-.skip-link{position:absolute;left:var(--s-4);top:-100px;background:var(--paper);padding:var(--s-2) var(--s-3);border-radius:var(--r-sm);z-index:30}
-.skip-link:focus{top:var(--s-3)}
-.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--pk);outline-offset:2px}
+.skip-link{position:absolute;left:16px;top:-100px;background:var(--paper);padding:8px 12px;border-radius:8px;z-index:30}.skip-link:focus{top:12px}
 
-/* ---------- cabecera fija ---------- */
-.top{position:fixed;inset:0 0 auto 0;height:var(--nav);background:var(--bg);border-bottom:1px solid var(--line);z-index:10;
-  display:grid;grid-template-columns:var(--side) 1fr auto;align-items:center}
-.logo{display:flex;align-items:center;gap:var(--s-3);padding:0 var(--s-5);text-decoration:none;font-weight:500;font-size:17px;letter-spacing:-.01em}
-.logo .mark{width:28px;height:28px;border-radius:var(--r-sm);background:var(--ink);color:var(--bg);display:grid;place-items:center;font:500 13px/1 var(--mono)}
-.tabs{position:relative;display:flex;gap:var(--s-1);padding:0 var(--s-6)}
-.tab{position:relative;z-index:1;height:36px;padding:0 var(--s-4);border-radius:999px;border:0;background:none;color:var(--muted);
-  font-size:15px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);text-decoration:none;
-  transition:color var(--m-in) var(--ease)}
-.tab:hover{color:var(--ink)}
-.tab[aria-selected="true"]{color:var(--bg)}
-.tab-ind{position:absolute;z-index:0;top:0;left:0;height:36px;border-radius:999px;background:var(--ink);transform-origin:left center;
-  transition:transform var(--m-slide) var(--ease);pointer-events:none}
-.tab .ct{font:500 12px/20px var(--mono);min-width:20px;padding:0 6px;border-radius:999px;background:var(--bad-bg);color:var(--bad);text-align:center}
-.tab .ct[hidden]{display:none}
-.top-right{display:flex;align-items:center;gap:var(--s-4);padding:0 var(--s-5)}
-.count{font-size:14px;color:var(--muted);white-space:nowrap}
-.count b{color:var(--ink);font-weight:500}
-.icon-btn{width:var(--btn-h);height:var(--btn-h);display:grid;place-items:center;border-radius:var(--r-btn);border:1px solid var(--line-strong);background:var(--bg);cursor:pointer;
-  transition:background-color var(--m-in) var(--ease),transform var(--m-press) var(--ease)}
-.icon-btn:hover{background:color-mix(in oklab,var(--bg) 92%,var(--ink))}
-.icon-btn:active{transform:translateY(1px) scale(.985)}
-.icon-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.menu-btn{display:none;margin-left:var(--s-3)}
-
-/* ---------- índice lateral ---------- */
-.app{display:grid;grid-template-columns:var(--side) 1fr;padding-top:var(--nav);min-height:100vh}
-aside{position:sticky;top:var(--nav);height:calc(100vh - var(--nav));overflow:auto;border-right:1px solid var(--line);padding:var(--s-5) var(--s-3) var(--s-6);display:flex;flex-direction:column}
-.grp+.grp{margin-top:var(--s-5)}
-.grp h2{margin:0 var(--s-3) var(--s-2);font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
-.nv{display:flex;align-items:center;gap:var(--s-3);min-height:40px;padding:0 var(--s-3);border-radius:var(--r-sm);text-decoration:none;font-size:15px;line-height:1.3;
-  transition:background-color var(--m-in) var(--ease)}
-.nv:hover{background:color-mix(in oklab,var(--bg) 93%,var(--ink))}
-.nv[aria-current="page"]{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-weight:500}
-.nv .n{font:500 12px/1 var(--mono);color:var(--muted);width:20px;flex:none}
-.nv .ct{margin-left:auto;font:400 13px/1 var(--mono);color:var(--muted)}
-.track{display:flex;gap:3px;margin-left:auto}
-.track i{width:10px;height:10px;border-radius:3px;background:var(--line);display:block}
-.track i.hi{background:var(--good)}.track i.mid{background:var(--mid)}.track i.lo{background:var(--bad)}
-.side-foot{margin-top:auto;padding:var(--s-5) var(--s-3) 0;font-size:13px;color:var(--muted)}
+/* ---------- cabecera ---------- */
+.top{position:sticky;top:0;z-index:10;background:var(--bg);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:16px 48px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.logo i{width:28px;height:28px;border-radius:50%;background:var(--pk);flex:none}
+.seg{position:relative;display:flex;background:var(--soft);border-radius:999px;padding:4px}
+.seg a{position:relative;z-index:1;padding:8px 20px;border-radius:999px;color:var(--muted);font-weight:500;text-decoration:none;white-space:nowrap;transition:color 150ms var(--ease);display:inline-flex;align-items:center;gap:6px}
+.seg a:hover,.seg a[aria-selected="true"]{color:var(--ink)}
+.seg .ind{position:absolute;z-index:0;top:4px;left:0;height:calc(100% - 8px);border-radius:999px;background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.08);transform-origin:left center;transition:transform 240ms var(--ease);pointer-events:none}
+.seg .ct{font-size:12px;font-weight:600;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--pk);color:var(--pk-ink);display:inline-grid;place-items:center}
+.seg .ct[hidden]{display:none}
+.right{justify-self:end;display:flex;align-items:center}
+.theme{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:0;background:none;border-radius:999px;color:var(--muted);cursor:pointer;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.theme:hover{background:var(--soft);color:var(--ink)}
+.theme svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- página ---------- */
-main{min-width:0}
-.page{max-width:960px;padding:var(--s-7) var(--s-7) 160px}
-.kicker{margin:0 0 var(--s-3);font-size:14px;color:var(--muted)}
-h1{font-size:clamp(32px,2.2vw + 14px,44px);line-height:1.08;letter-spacing:-.035em;font-weight:500;margin:0 0 var(--s-4);text-wrap:balance}
-.lede{font-size:18px;line-height:1.55;color:var(--muted);margin:0 0 var(--s-7);max-width:58ch}
-.doc h2,.page>h2,.sec-h{font-size:24px;line-height:1.2;letter-spacing:-.02em;font-weight:500;margin:var(--s-7) 0 var(--s-4)}
-.doc h3{font-size:18px;font-weight:500;margin:var(--s-6) 0 var(--s-2)}
-.doc p,.doc li{max-width:66ch}
-.doc,.qs,.lede{max-width:800px}
-.doc>:first-child{margin-top:0}
-.doc strong{font-weight:600}
-.doc ul,.doc ol{padding-left:1.3em}
-.doc li{margin:var(--s-1) 0}
-.doc a,.link{color:var(--action);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-
-/* tablas: filas con una raya fina, sin cuadrícula */
-.doc table{border-collapse:collapse;width:100%;font-size:15px;margin:var(--s-4) 0 var(--s-5)}
-.doc th{font-size:13px;font-weight:500;color:var(--muted);text-align:left;padding:0 var(--s-3) var(--s-2) 0;border-bottom:1px solid var(--line-strong)}
-.doc td{padding:var(--s-3) var(--s-3) var(--s-3) 0;border-bottom:1px solid var(--line);vertical-align:top}
-.doc td:first-child{width:36%;font-weight:500}
-.tbl{overflow-x:auto}
-code{font-family:var(--mono);font-size:.86em;background:var(--surface);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s-5);margin:var(--s-5) 0}
-.panel>:first-child{margin-top:0}.panel>:last-child{margin-bottom:0}
-.panel-h{display:flex;align-items:center;gap:var(--s-2);margin:0 0 var(--s-3);font-size:13px;font-weight:500;color:var(--muted)}
-.panel-h .dot{width:8px;height:8px;border-radius:50%;background:var(--bad)}
-.panel.warn ol{counter-reset:none}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 48px 120px}
+.kicker{margin:16px 0 8px;color:var(--muted);font-size:16px}
+h1{font-weight:500;font-size:clamp(40px,4vw + 8px,64px);line-height:1.02;letter-spacing:-.045em;margin:16px 0 12px;text-wrap:balance}
+.lead{color:var(--muted);font-size:20px;line-height:1.5;margin:0 0 40px;max-width:60ch}
+h2.sec{font-weight:500;font-size:26px;letter-spacing:-.02em;margin:56px 0 16px}
 
 /* ---------- botones ---------- */
-.btn-row{display:flex;gap:var(--s-3);flex-wrap:wrap;align-items:center;margin-top:var(--s-6)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);height:var(--btn-h);padding:0 var(--s-5);border-radius:var(--r-btn);
-  border:1px solid transparent;font:500 16px/1 var(--font);white-space:nowrap;cursor:pointer;text-decoration:none;
-  transition:background-color var(--m-out) var(--ease),border-color var(--m-out) var(--ease),transform var(--m-press) var(--ease)}
-.btn--primary{background:var(--action);color:var(--action-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--btn-h);padding:0 26px;border-radius:999px;border:1.5px solid transparent;font:600 16px/1 var(--font);
+  text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color 120ms var(--ease),border-color 120ms var(--ease),transform 90ms var(--ease)}
+.btn--primary{background:var(--ink);color:var(--bg)}
 .btn--secondary{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn--light{background:#fff;color:#d0106f}
 @media (hover:hover) and (pointer:fine){
-  .btn:hover{transition-duration:var(--m-in);transform:translateY(-1px)}
-  .btn--primary:hover{background:color-mix(in oklab,var(--action) 86%,var(--ink))}
-  .btn--secondary:hover{background:color-mix(in oklab,var(--bg) 92%,var(--ink));border-color:color-mix(in oklab,var(--ink) 40%,transparent)}
+  .btn:hover{transform:translateY(-1px);transition-duration:150ms}
+  .btn--primary:hover{background:color-mix(in oklab,var(--ink) 86%,var(--bg))}
+  .btn--secondary:hover{background:var(--soft)}
+  .btn--light:hover{background:#fff3f8}
 }
 .btn:active{transform:translateY(1px) scale(.985)}
-.btn[disabled]{opacity:.45;cursor:default;transform:none}
-.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--m-in) var(--ease)}
+.btn[disabled]{opacity:.4;cursor:default;transform:none}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform 150ms var(--ease)}
 @media (hover:hover){.btn:hover svg.arr{transform:translateX(3px)}}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:32px}
+.link{color:var(--pk);font-weight:500;text-decoration:none}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
 
-/* ---------- tarjetas de batería (una sola receta) ---------- */
-.tema{margin-top:var(--s-7)}
-.tema-h{display:flex;align-items:baseline;gap:var(--s-3);margin:0 0 var(--s-4)}
-.tema-h h2{margin:0;font-size:24px;letter-spacing:-.02em;font-weight:500}
-.tema-h .sub{color:var(--muted);font-size:15px}
-.tema-h a{margin-left:auto;font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s-3)}
-.card{display:flex;flex-direction:column;gap:var(--s-3);min-height:116px;padding:var(--s-4);border-radius:var(--r-md);background:var(--paper);border:1px solid var(--line);
-  text-decoration:none;transition:transform 120ms var(--ease),border-color 120ms var(--ease),box-shadow 120ms var(--ease)}
-@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:0 12px 24px -12px rgba(13,14,16,.10);transition-duration:180ms}}
-.card .ttl{font-size:15px;font-weight:500}
-.card .sc{margin-top:auto;font:500 22px/1 var(--mono);letter-spacing:-.02em}
-.card .sc small{font-size:14px;color:var(--muted);font-weight:400}
-.card .sc .nt{font:400 15px/1 var(--font);color:var(--muted)}
-.card .st{font-size:13px;color:var(--muted)}
-.card .meter{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
-.card .meter i{display:block;height:100%;background:var(--ink);transform-origin:left}
-.card.hi .meter i{background:var(--good)}.card.mid .meter i{background:var(--mid)}.card.lo .meter i{background:var(--bad)}
-.card--wide{min-height:0;flex-direction:row;align-items:center;gap:var(--s-5);padding:var(--s-5)}
-.card--wide .ttl{font-size:18px}
-.card--wide .sc{margin:0 0 0 auto}
+/* ---------- inicio ---------- */
+.go{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.next{background:#d0106f;color:#fff;border-radius:var(--r-lg);padding:36px;display:flex;flex-direction:column;min-height:260px;text-decoration:none;
+  transition:transform 120ms var(--ease),box-shadow 120ms var(--ease)}
+.next small{opacity:.88;font-size:15px}
+.next .h{font-weight:500;font-size:44px;letter-spacing:-.035em;line-height:1.05;margin:8px 0 auto}
+.next .btn{align-self:flex-start;margin-top:24px}
+.stack{display:grid;gap:20px}
+.mini{display:block;background:var(--paper);border-radius:var(--r-lg);padding:24px 28px;border:1px solid var(--line);text-decoration:none;transition:transform 120ms var(--ease),border-color 120ms var(--ease),box-shadow 120ms var(--ease)}
+.mini .n{font-size:52px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.mini .n.pk{color:var(--pk)}
+.mini p{margin:6px 0 0;color:var(--muted)}
+@media (hover:hover) and (pointer:fine){
+  .next:hover,.mini:hover,.bcard:hover,.tr:hover{transform:translateY(-2px);transition-duration:180ms}
+  .next:hover{box-shadow:0 14px 28px -14px rgba(208,16,111,.55)}
+  .mini:hover,.bcard:hover{border-color:var(--line-strong);box-shadow:0 12px 24px -14px rgba(0,0,0,.12)}
+}
 
-/* ---------- datos de la prueba ---------- */
-.facts{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-6);margin:0 0 var(--s-6);padding:0}
-.facts div{display:flex;flex-direction:column}
-.facts dt{font-size:13px;color:var(--muted)}
-.facts dd{margin:0;font-weight:500}
+/* filas por tema */
+.list{background:var(--paper);border-radius:var(--r-lg);border:1px solid var(--line);overflow:hidden}
+.tr{display:grid;grid-template-columns:220px 1fr auto;align-items:center;gap:24px;padding:20px 28px;border-top:1px solid var(--line);text-decoration:none;background:var(--paper);transition:transform 120ms var(--ease),background-color 120ms var(--ease)}
+.tr:first-child{border-top:0}
+.tr:hover{background:color-mix(in oklab,var(--paper) 96%,var(--ink))}
+.tr b{font-weight:600;font-size:19px;display:block}
+.tr .s{color:var(--muted);font-size:15px}
+.tr .r{color:var(--pk);font-weight:500;text-decoration:none}
+.tr .r:hover{text-decoration:underline;text-underline-offset:3px}
+.dots{display:flex;gap:8px;flex-wrap:wrap}
+.dot{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line-strong);display:grid;place-items:center;font-size:15px;color:var(--muted);text-decoration:none;
+  transition:transform 120ms var(--ease),border-color 120ms var(--ease)}
+.dot:hover{transform:translateY(-2px);border-color:var(--ink);color:var(--ink)}
+.dot.hi,.dot.mid{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.dot.lo{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.dot.nx{border-color:var(--pk);border-width:2px;color:var(--pk);font-weight:600}
+.legend{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line-strong);display:inline-block}
+.legend i.k{background:var(--ink);border-color:var(--ink)}.legend i.l{background:var(--bad-bg);border-color:var(--bad)}.legend i.p{border-color:var(--pk);border-width:2px}
 
-/* ---------- preguntas ---------- */
-.qs{list-style:none;padding:0;margin:0}
-.q{padding:var(--s-6) 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--nav) + 16px)}
-.q:first-child{border-top:0;padding-top:0}
-.qh{display:grid;grid-template-columns:40px 1fr;gap:var(--s-2)}
-.qn{font:500 14px/1.9 var(--mono);color:var(--muted)}
-.qt{font-size:17px;line-height:1.6}
-.qt p{margin:0 0 var(--s-2)}.qt>:last-child{margin-bottom:0}
-.qmeta{grid-column:2;display:flex;gap:var(--s-2);flex-wrap:wrap;margin-bottom:var(--s-2);font-size:13px;color:var(--muted)}
-.chip{display:inline-flex;align-items:center;height:24px;padding:0 var(--s-2);border-radius:6px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:500}
-.ops,.qbody{margin:var(--s-4) 0 0 48px;display:grid;gap:var(--s-2)}
-.op{display:grid;grid-template-columns:28px 1fr;gap:var(--s-3);align-items:start;text-align:left;width:100%;min-height:48px;background:var(--paper);border:1px solid var(--line);
-  border-radius:var(--r-sm);padding:var(--s-3) var(--s-4);cursor:pointer;line-height:1.5;
-  transition:border-color var(--m-out) var(--ease),background-color var(--m-out) var(--ease),transform var(--m-press) var(--ease)}
-@media (hover:hover) and (pointer:fine){.q:not(.done) .op:hover{border-color:var(--line-strong);transition-duration:var(--m-in)}}
-.q:not(.done) .op:active{transform:scale(.995)}
-.op .lt{width:28px;height:28px;border-radius:6px;border:1px solid var(--line-strong);display:grid;place-items:center;font:500 13px/1 var(--mono);color:var(--muted);margin-top:-2px;
-  transition:background-color var(--m-in) var(--ease),color var(--m-in) var(--ease)}
-.op.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.op.sel .lt{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.done .op{cursor:default}
-.op.good{background:var(--good-bg);border-color:var(--good);box-shadow:none}.op.good .lt{background:var(--good);border-color:var(--good);color:var(--paper)}
-.op.bad{background:var(--bad-bg);border-color:var(--bad);box-shadow:none}.op.bad .lt{background:var(--bad);border-color:var(--bad);color:var(--paper)}
-.exp,.ans{margin:var(--s-4) 0 0 48px;background:var(--surface);border-radius:var(--r-md);padding:var(--s-4) var(--s-5);font-size:16px}
-.ans{margin-left:0}
-.exp p,.ans p{margin:0 0 var(--s-2)}.exp ul,.ans ul{margin:var(--s-1) 0;padding-left:1.2em}.exp>:last-child,.ans>:last-child{margin-bottom:0}
-.verdict{display:flex;align-items:center;gap:var(--s-2);font-weight:600;margin-bottom:var(--s-2)}
-.verdict::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+/* tarjetas de batería (pantalla de un tema) */
+.bcards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.bcard{display:flex;flex-direction:column;gap:14px;min-height:150px;padding:22px;border-radius:var(--r-md);background:var(--paper);border:1px solid var(--line);text-decoration:none;transition:transform 120ms var(--ease),border-color 120ms var(--ease),box-shadow 120ms var(--ease)}
+.bcard .t{font-weight:600;font-size:18px}
+.bcard .sc{margin-top:auto;font-size:34px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.bcard .sc small{font-size:17px;color:var(--muted)}
+.bcard .sc.nd{font-size:16px;color:var(--muted);font-weight:400;letter-spacing:0}
+.bcard.lo .sc{color:var(--bad)}
+.bcard.nx{border-color:var(--pk);border-width:2px}
+.bcard.nx .sc.nd{color:var(--pk);font-weight:500}
+
+/* ---------- resúmenes: índice propio + texto ---------- */
+.res{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:start}
+.res>div{min-width:0}
+.rnav{position:sticky;top:96px;display:flex;flex-direction:column;gap:2px}
+.rnav a{display:block;padding:9px 16px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:500;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.rnav a:hover{background:var(--soft);color:var(--ink)}
+.rnav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.doc{max-width:760px}
+.doc h2{font-size:24px;font-weight:500;letter-spacing:-.02em;margin:40px 0 12px}
+.doc h3{font-size:19px;font-weight:600;margin:28px 0 8px}
+.doc>:first-child{margin-top:0}
+.doc p,.doc li{max-width:66ch}
+.doc strong{font-weight:600}
+.doc ul,.doc ol{padding-left:1.3em}.doc li{margin:6px 0}
+.doc a{color:var(--pk)}
+.tbl{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);margin:16px 0 24px}
+.doc table{border-collapse:collapse;width:100%;font-size:16px}
+.doc th{font-size:14px;font-weight:500;color:var(--muted);text-align:left;padding:14px 20px 10px;border-bottom:1px solid var(--line)}
+.doc td{padding:14px 20px;border-top:1px solid var(--line);vertical-align:top}
+.doc tr:first-child td{border-top:0}
+.doc td:first-child{width:36%;font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84em;background:var(--soft);padding:2px 7px;border-radius:7px;overflow-wrap:anywhere}
+.note{background:var(--pkb);border-radius:var(--r-md);padding:24px 28px;margin:20px 0}
+.note>:first-child{margin-top:0}.note>:last-child{margin-bottom:0}
+.note .nh{font-weight:600;color:var(--pk);margin:0 0 8px}
+
+/* ---------- una pregunta cada vez ---------- */
+.qw{max-width:800px;margin:0 auto;padding-top:24px}
+.qh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:var(--muted)}
+.qh a{color:inherit}
+.pb{display:flex;gap:6px;margin:16px 0 48px}
+.pb button{flex:1;min-width:0;height:22px;padding:8px 0;border:0;background:none;cursor:pointer;position:relative}
+.pb button::after{content:"";position:absolute;left:0;right:0;top:8px;height:6px;border-radius:3px;background:var(--line-strong);opacity:.55;transition:background-color 150ms var(--ease),opacity 150ms var(--ease)}
+.pb button.d::after{background:var(--ink);opacity:1}
+.pb button.a::after{background:var(--pk);opacity:1}
+.pb button.good::after{background:var(--good);opacity:1}.pb button.bad::after{background:var(--bad);opacity:1}
+.pb button:hover::after{opacity:1}
+.pb.many{gap:3px}
+.stage{animation:qin 260ms var(--ease-enter)}
+@keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tag{display:inline-flex;height:26px;align-items:center;padding:0 12px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:500;margin-bottom:16px}
+.qq{font-size:30px;font-weight:500;letter-spacing:-.025em;line-height:1.25;margin:0 0 32px}
+.qq.c{text-align:center}
+.qq p{margin:0 0 12px}.qq>:last-child{margin-bottom:0}
+.qq.long{font-size:22px;line-height:1.4;letter-spacing:-.01em}
+.ops{display:grid;grid-template-columns:1fr;gap:12px}
+.ops.two{grid-template-columns:1fr 1fr}
+.op{display:flex;gap:16px;align-items:center;text-align:left;width:100%;min-height:72px;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-md);padding:16px 22px;font-size:20px;line-height:1.35;cursor:pointer;
+  transition:border-color 120ms var(--ease),background-color 120ms var(--ease),transform 90ms var(--ease)}
+.op .l{flex:none;width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--muted);transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+@media (hover:hover) and (pointer:fine){.op:not([disabled]):hover{border-color:var(--line-strong);transition-duration:150ms}}
+.op:not([disabled]):active{transform:scale(.99)}
+.op.sel{border-color:var(--pk);background:var(--pkb)}
+.op.sel .l{background:var(--pk);color:var(--pk-ink)}
+.op[disabled]{cursor:default}
+.op.good{border-color:var(--good);background:var(--good-bg)}.op.good .l{background:var(--good);color:var(--paper)}
+.op.bad{border-color:var(--bad);background:var(--bad-bg)}.op.bad .l{background:var(--bad);color:var(--paper)}
+.qf{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:36px}
+.qf .hint{flex:1;text-align:center}
+.hint{color:var(--muted);font-size:15px}
+kbd{font:inherit;font-size:13px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:6px;padding:0 6px}
+
+/* ---------- nota y repaso ---------- */
+.score{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:36px;text-align:center}
+.score .big{font-size:96px;font-weight:500;letter-spacing:-.05em;line-height:1}
+.score .big small{font-size:40px;color:var(--muted);letter-spacing:-.02em}
+.score.hi .big{color:var(--good)}.score.lo .big{color:var(--bad)}
+.score .msg{font-size:22px;font-weight:500;margin:16px 0 4px}
+.score .pb{margin:24px 0 0}
+.score .btn-row{justify-content:center}
+.rv{list-style:none;padding:0;margin:0}
+.rv>li{padding:32px 0;border-top:1px solid var(--line);scroll-margin-top:96px}
+.rv>li:first-child{border-top:0}
+.rv .num{color:var(--muted);font-size:15px;margin-bottom:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rv .qq{font-size:21px;line-height:1.45;letter-spacing:-.01em;margin-bottom:16px}
+.rv .op{min-height:56px;font-size:17px;padding:12px 18px}
+.rv .op .l{width:30px;height:30px;font-size:14px}
+.exp{margin-top:14px;background:var(--soft);border-radius:var(--r-md);padding:18px 22px;font-size:16px}
+.exp p{margin:0 0 8px}.exp ul{margin:4px 0;padding-left:1.2em}.exp>:last-child{margin-bottom:0}
+.verdict{font-weight:600;margin-bottom:6px}
 .verdict.ok{color:var(--good)}.verdict.ko{color:var(--bad)}
 .where{color:var(--muted);font-size:14px}
-textarea{width:100%;min-height:96px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:var(--s-3) var(--s-4);resize:vertical;
-  transition:border-color 140ms var(--ease),box-shadow 140ms var(--ease)}
-textarea:focus{outline:none;border-color:var(--action);box-shadow:0 0 0 3px color-mix(in oklab,var(--action) 22%,transparent)}
-.qbody .btn-row{margin-top:0}
-.selfmark{display:flex;gap:var(--s-3);align-items:center;flex-wrap:wrap}
-.hint{color:var(--muted);font-size:14px}
-.part{display:flex;align-items:baseline;gap:var(--s-3);margin:var(--s-8) 0 var(--s-5);padding-top:var(--s-5);border-top:1px solid var(--line-strong)}
-.part h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-.02em}
-.part span{color:var(--muted);font-size:15px}
+textarea{width:100%;min-height:110px;font:inherit;font-size:17px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-md);padding:14px 18px;resize:vertical;transition:border-color 140ms var(--ease),box-shadow 140ms var(--ease)}
+textarea:focus{outline:none;border-color:var(--pk);box-shadow:0 0 0 3px color-mix(in oklab,var(--pk) 20%,transparent)}
+.ans{margin-top:14px;background:var(--soft);border-radius:var(--r-md);padding:18px 22px;font-size:16px}
+.ans p{margin:0 0 8px}.ans ul{padding-left:1.2em;margin:4px 0}.ans>:last-child{margin-bottom:0}
+.selfmark{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.empty{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:36px;color:var(--muted);max-width:640px}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 
-/* ---------- barra de corrección (la tira de respuestas) ---------- */
-.dock{position:sticky;bottom:0;z-index:5;margin:var(--s-6) calc(-1 * var(--s-7)) 0;padding:var(--s-4) var(--s-7);background:var(--bg);
-  border-top:1px solid var(--line);display:flex;align-items:center;gap:var(--s-5);flex-wrap:wrap}
-.strip{display:flex;gap:4px;flex-wrap:wrap;flex:1;min-width:0}
-.strip a{width:26px;height:26px;border-radius:6px;border:1px solid var(--line-strong);display:grid;place-items:center;font:500 11px/1 var(--mono);color:var(--muted);text-decoration:none;
-  transition:background-color var(--m-in) var(--ease),color var(--m-in) var(--ease),transform var(--m-press) var(--ease)}
-.strip a:hover{border-color:var(--ink);color:var(--ink)}
-.strip a.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.strip a.good{background:var(--good);border-color:var(--good);color:var(--paper)}
-.strip a.bad{background:var(--bad);border-color:var(--bad);color:var(--paper)}
-.dock .info{font-size:14px;color:var(--muted);white-space:nowrap}
-
-/* ---------- nota ---------- */
-.score{display:grid;grid-template-columns:auto 1fr;gap:var(--s-2) var(--s-6);align-items:center;padding:var(--s-5) var(--s-6);border-radius:var(--r-lg);background:var(--paper);border:1px solid var(--line);margin:0 0 var(--s-6)}
-.score .big{font:500 56px/1 var(--mono);letter-spacing:-.04em}
-.score .big small{font-size:24px;color:var(--muted)}
-.score.hi .big{color:var(--good)}.score.mid .big{color:var(--mid)}.score.lo .big{color:var(--bad)}
-.score p{margin:0}.score .msg{font-size:18px;font-weight:500}
-.score .strip{grid-column:1/-1;margin-top:var(--s-3)}
-.empty{padding:var(--s-6);border:1px dashed var(--line-strong);border-radius:var(--r-md);color:var(--muted);max-width:60ch}
-
-/* entrada del título, una vez al cargar */
+/* entrada del título al cargar, una vez */
 html.enter h1{animation:rise 700ms var(--ease-enter) both}
-html.enter .lede,html.enter .kicker{animation:fadeup 520ms var(--ease-enter) 120ms both}
-@keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+html.enter .lead,html.enter .kicker{animation:fadeup 520ms var(--ease-enter) 140ms both}
+html.enter .go,html.enter .bcards{animation:fadeup 600ms var(--ease-enter) 220ms both}
+@keyframes rise{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
 @keyframes fadeup{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
 
-@media (max-width:1180px){.cards{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:900px){
-  :root{--nav:56px}
-  .top{grid-template-columns:auto 1fr auto}
-  .logo{padding:0 var(--s-3)}.logo span.name{display:none}
-  .menu-btn{display:grid}
-  .tabs{padding:0 var(--s-2);justify-content:center}
-  .tab{padding:0 var(--s-3);font-size:14px}
-  .count{display:none}.top-right{padding:0 var(--s-3)}
-  .app{grid-template-columns:1fr}
-  aside{position:fixed;top:var(--nav);left:0;bottom:0;height:auto;width:300px;z-index:9;background:var(--bg);transform:translateX(-100%);transition:transform 200ms var(--ease);visibility:hidden}
-  body.menu aside{transform:none;visibility:visible;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
-  .page{padding:var(--s-6) var(--s-4) 140px}
-  .dock{margin:var(--s-6) calc(-1 * var(--s-4)) 0;padding:var(--s-3) var(--s-4)}
-  .ops,.qbody,.exp{margin-left:0}
-  .qh{grid-template-columns:32px 1fr}
-  .cards{grid-template-columns:repeat(2,1fr)}
-  .card--wide{flex-wrap:wrap}
-  .doc td:first-child{width:auto}
+@media (max-width:1000px){.bcards{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:860px){
+  .top{grid-template-columns:auto 1fr auto;padding:12px 16px;gap:8px}
+  .logo span{display:none}
+  .seg{justify-self:center}.seg a{padding:8px 12px;font-size:15px}
+  .theme .lbl{display:none}.theme{padding:0 12px}
+  .wrap{padding:16px 16px 100px}
+  .go,.parts{grid-template-columns:1fr}
+  .next{min-height:200px;padding:28px}.next .h{font-size:34px}
+  .tr{grid-template-columns:1fr;gap:12px;padding:18px 20px}
+  .dot{width:38px;height:38px}
+  .res{grid-template-columns:1fr;gap:16px}
+  .rnav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .rnav a{white-space:nowrap}
+  .bcards{grid-template-columns:repeat(2,1fr)}
+  .ops.two{grid-template-columns:1fr}
+  .qq{font-size:24px}.qq.long{font-size:19px}
+  .op{font-size:18px;min-height:60px}
+  .qf .hint{display:none}
+  .score{padding:24px}.score .big{font-size:72px}
 }
-@media (max-width:560px){.menu-btn{margin-left:var(--s-2)}.logo .mark{display:none}.tab .lbl-long{display:none}}
+@media (max-width:430px){.top{gap:4px;padding:12px 10px}.logo i{width:22px;height:22px}.seg a{padding:7px 8px;font-size:14px}.seg .ct{min-width:18px;height:18px;font-size:11px;padding:0 5px}.theme{padding:0 8px;height:40px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#page">Ir al contenido</a>
 <header class="top">
-  <div style="display:flex;align-items:center">
-    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir el índice" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="logo" href="#res/examen"><span class="mark">57</span><span class="name">Aprobar el lunes</span></a>
-  </div>
-  <nav class="tabs" role="tablist" aria-label="Secciones">
-    <span class="tab-ind" id="tabInd"></span>
-    <a class="tab" role="tab" data-tab="res" href="#res/examen">Resúmenes</a>
-    <a class="tab" role="tab" data-tab="test" href="#test">Test</a>
-    <a class="tab" role="tab" data-tab="fail" href="#fail">Falladas<span class="ct" id="failct" hidden></span></a>
+  <a class="logo" href="#inicio"><i></i><span>Aprobar el lunes</span></a>
+  <nav class="seg" role="tablist" aria-label="Secciones">
+    <span class="ind" id="ind"></span>
+    <a role="tab" data-tab="inicio" href="#inicio">Inicio</a>
+    <a role="tab" data-tab="res" href="#res/examen">Resúmenes</a>
+    <a role="tab" data-tab="test" href="#test">Test</a>
+    <a role="tab" data-tab="fail" href="#fail">Falladas<span class="ct" id="failct" hidden></span></a>
   </nav>
-  <div class="top-right">
-    <span class="count" id="count"></span>
-    <button class="icon-btn" id="themeBtn" aria-label="Cambiar a modo oscuro"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
-  </div>
+  <div class="right"><button class="theme" id="themeBtn" type="button"></button></div>
 </header>
-<div class="app">
-  <aside id="side" aria-label="Índice"></aside>
-  <main><div class="page" id="page" tabindex="-1"></div></main>
-</div>
+<main class="wrap" id="page" tabindex="-1"></main>
 <script>
 var D=/*__DATA__*/null;
 var TN={5:'Tema 5',6:'Tema 6',7:'Tema 7'},TT={5:'Probabilidad',6:'Variables aleatorias',7:'Inferencia'};
@@ -289,6 +271,8 @@ var $=function(s,r){return (r||document).querySelector(s);};
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
 var ARR='<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 function btn(tag,cls,txt,href){var b=el(tag,'btn '+cls,txt);if(href)b.href=href;if(tag==='button')b.type='button';return b;}
+function txt(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent;}
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- preguntas: todas con un id estable ---------- */
 var Q={};
@@ -297,210 +281,234 @@ var Q={};
     exp:'<p>'+q.exp+'</p>',where:q.where,bat:'b'+t+'-'+(bi+1)};});});});
 D.pr.tests.forEach(function(q){var id='p-'+q.n;Q[id]={id:id,kind:'mc',tema:q.tema,src:'Examen de práctica',q:q.q,opts:q.opts,ok:q.ok,exp:q.exp,excel:q.excel,bat:'pr'};});
 D.pr.cortas.forEach(function(c){var id='c-'+c.n;Q[id]={id:id,kind:'open',tema:c.tema,src:'Examen de práctica',title:c.title,q:c.q,ans:c.ans,bat:'pr'};});
+var BKEYS=[];[5,6,7].forEach(function(t){for(var i=1;i<=5;i++)BKEYS.push('b'+t+'-'+i);});
 
 function scoreClass(s,n){if(s==null)return'';var r=s/n;return r>=0.8?'hi':r>=0.6?'mid':'lo';}
+function failIds(){return Object.keys(FAIL).filter(function(k){return Q[k];});}
+function nextKey(){for(var i=0;i<BKEYS.length;i++)if(SC[BKEYS[i]]==null)return BKEYS[i];if(SC.pr==null)return 'pr';
+  var w=BKEYS.slice().sort(function(a,b){return SC[a]-SC[b];})[0];return w;}
+function keyLabel(k){if(k==='pr')return 'Examen de práctica';var m=k.match(/b(\d)-(\d)/);return TN[m[1]]+', batería '+m[2];}
+function daysLeft(){var now=new Date(),ex=new Date(2026,11,7);now.setHours(0,0,0,0);return Math.round((ex-now)/864e5);}
 
-/* ---------- cuenta atrás ---------- */
-(function(){var now=new Date(),ex=new Date(2026,11,7);now.setHours(0,0,0,0);var d=Math.round((ex-now)/864e5);
-  $('#count').innerHTML=d>1?'Examen el lunes 7 · faltan <b>'+d+' días</b>':d===1?'Examen <b>mañana</b>, lunes 7':d===0?'El examen es <b>hoy</b>':'Examen: lunes 7 de diciembre';})();
-
-/* ---------- índice lateral ---------- */
-function side(){
-  var a=$('#side');a.innerHTML='';
-  var g=el('div','grp');g.appendChild(el('h2','','Resúmenes'));
-  D.res.forEach(function(r){g.appendChild(navLink('#res/'+r.id,r.title));});
-  a.appendChild(g);
-  g=el('div','grp');g.appendChild(el('h2','','Test'));
-  [5,6,7].forEach(function(t){
-    var b=navLink('#test/t'+t,TN[t]);var tr=el('span','track');tr.setAttribute('aria-hidden','true');
-    for(var i=1;i<=5;i++){var s=SC['b'+t+'-'+i];tr.appendChild(el('i',s==null?'':scoreClass(s,10)));}
-    b.appendChild(tr);g.appendChild(b);
-  });
-  var sp=SC.pr;g.appendChild(navLink('#test/pr','Examen de práctica',sp==null?'30+10':sp+'/30'));
-  a.appendChild(g);
-  g=el('div','grp');g.appendChild(el('h2','','Repasar'));
-  g.appendChild(navLink('#fail','Falladas',String(Object.keys(FAIL).filter(function(k){return Q[k];}).length)));
-  a.appendChild(g);
-  a.appendChild(el('p','side-foot','Las notas y las falladas se guardan en este navegador.'));
-  mark();
-  var n=Object.keys(FAIL).filter(function(k){return Q[k];}).length,c=$('#failct');c.hidden=!n;c.textContent=n;
-}
-function navLink(h,txt,ct){var b=el('a','nv','<span>'+txt+'</span>'+(ct!=null?'<span class="ct">'+ct+'</span>':''));b.href=h;b.dataset.h=h;b.onclick=closeMenu;return b;}
-function mark(){var h=location.hash||'#res/examen';var bm=h.match(/^#test\/b(\d)/);
-  [].forEach.call(document.querySelectorAll('aside .nv'),function(b){var on=h===b.dataset.h||(bm&&b.dataset.h==='#test/t'+bm[1]);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-  var tab=h.split('/')[0].slice(1);var cur=null;
-  [].forEach.call(document.querySelectorAll('.tab'),function(t){var on=t.dataset.tab===tab;t.setAttribute('aria-selected',on?'true':'false');if(on)cur=t;});
-  moveInd(cur);}
+/* ---------- cabecera ---------- */
 var lastInd=null;
-function moveInd(t){var ind=$('#tabInd');if(!t){ind.style.opacity=0;return;}ind.style.opacity=1;
-  var x=t.offsetLeft,w=t.offsetWidth;
-  if(lastInd&&lastInd.w){ind.style.transition='none';ind.style.width=w+'px';ind.style.transform='translateX('+lastInd.x+'px) scaleX('+(lastInd.w/w)+')';ind.offsetWidth;ind.style.transition='';}
-  else{ind.style.width=w+'px';}
-  ind.style.transform='translateX('+x+'px) scaleX(1)';lastInd={x:x,w:w};}
+function mark(){var h=location.hash||'#inicio',tab=h.split('/')[0].slice(1)||'inicio',cur=null;
+  [].forEach.call(document.querySelectorAll('.seg a'),function(t){var on=t.dataset.tab===tab;t.setAttribute('aria-selected',on?'true':'false');if(on)cur=t;});
+  var ind=$('#ind');if(!cur){ind.style.opacity=0;return;}ind.style.opacity=1;var x=cur.offsetLeft,w=cur.offsetWidth;
+  if(lastInd&&!RM){ind.style.transition='none';ind.style.width=w+'px';ind.style.transform='translateX('+lastInd.x+'px) scaleX('+(lastInd.w/w)+')';ind.offsetWidth;ind.style.transition='';}
+  else ind.style.width=w+'px';
+  ind.style.transform='translateX('+x+'px) scaleX(1)';lastInd={x:x,w:w};
+  var n=failIds().length,c=$('#failct');c.hidden=!n;c.textContent=n;}
 window.addEventListener('resize',function(){lastInd=null;mark();});
-function closeMenu(){document.body.classList.remove('menu');$('#menuBtn').setAttribute('aria-expanded','false');}
-$('#menuBtn').onclick=function(){var o=document.body.classList.toggle('menu');this.setAttribute('aria-expanded',o?'true':'false');};
-document.addEventListener('click',function(e){if(document.body.classList.contains('menu')&&!e.target.closest('aside')&&!e.target.closest('#menuBtn'))closeMenu();});
-
-/* ---------- modo oscuro ---------- */
 function isDark(){var cur=document.documentElement.getAttribute('data-theme');return cur?cur==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
-var SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
-    MOON='<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
-function themeIcon(){var b=$('#themeBtn'),d=isDark();b.innerHTML=d?SUN:MOON;b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');}
-$('#themeBtn').onclick=function(){var nx=isDark()?'light':'dark';document.documentElement.setAttribute('data-theme',nx);LS.set('theme',nx);themeIcon();};
+function themeBtn(){var b=$('#themeBtn'),d=isDark();
+  b.innerHTML=d?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">Modo claro</span>'
+              :'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="lbl">Modo oscuro</span>';
+  b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');}
+$('#themeBtn').onclick=function(){var nx=isDark()?'light':'dark';document.documentElement.setAttribute('data-theme',nx);LS.set('theme',nx);themeBtn();};
 
-/* ---------- cabecera de página ---------- */
-function head(p,kicker,title,lede){if(kicker)p.appendChild(el('p','kicker',kicker));p.appendChild(el('h1','',title));if(lede)p.appendChild(el('p','lede',lede));}
-function wrapTables(n){[].forEach.call(n.querySelectorAll('table'),function(t){var w=el('div','tbl');t.parentNode.insertBefore(w,t);w.appendChild(t);});}
+/* ---------- inicio ---------- */
+function dotsFor(t,nk){var d=el('div','dots');for(var i=1;i<=5;i++){var k='b'+t+'-'+i,s=SC[k];
+  var a=el('a','dot '+(s==null?(k===nk?'nx':''):scoreClass(s,10)),s==null?String(i):String(s));a.href='#test/'+k;
+  a.setAttribute('aria-label','Batería '+i+(s==null?', sin hacer':', '+s+' de 10'));a.title='Batería '+i;d.appendChild(a);}return d;}
+function temaList(nk){
+  var L=el('div','list');
+  [5,6,7].forEach(function(t){var r=el('div','tr');r.appendChild(el('div','','<b>'+TN[t]+'</b><span class="s">'+TT[t]+'</span>'));r.appendChild(dotsFor(t,nk));
+    var a=el('a','r','Resumen');a.href='#res/t'+t;r.appendChild(a);L.appendChild(r);});
+  var s=SC.pr,pr=el('a','tr','<div><b>Examen de práctica</b><span class="s">30 + 10 · 90 minutos</span></div><div class="s">'+(s==null?'Como el del lunes, con nota':'Último intento: '+s+' de 30 en el tipo test')+'</div><span class="r">'+(s==null?'Hacerlo':'Repetir')+'</span>');pr.href='#test/pr';L.appendChild(pr);
+  return L;}
+function legend(){return el('div','legend','<span><i class="k"></i>Hecha, con la nota dentro</span><span><i class="l"></i>Menos de 6: repetirla</span><span><i class="p"></i>La siguiente</span>');}
+function showHome(){
+  var p=$('#page');p.innerHTML='';var d=daysLeft(),done=BKEYS.filter(function(k){return SC[k]!=null;}).length,nk=nextKey();
+  p.appendChild(el('h1','',d>1?'Faltan '+d+' días.':d===1?'El examen es mañana.':d===0?'El examen es hoy.':'Temas 5, 6 y 7'));
+  p.appendChild(el('p','lead',(done===0?'Todavía no has hecho ninguna batería.':'Llevas '+done+' de 15 baterías.')+' Lo siguiente es esto:'));
+  var go=el('div','go');
+  var nx=el('a','next','<small>Siguiente · '+(nk==='pr'?'90 minutos':'unos 15 minutos')+'</small><span class="h">'+(done===15&&SC.pr!=null?'Repetir: ':'')+keyLabel(nk)+'</span><span class="btn btn--light">Empezar'+ARR+'</span>');nx.href='#test/'+nk;go.appendChild(nx);
+  var st=el('div','stack');var nf=failIds().length;
+  var m1=el('a','mini','<div class="n pk">'+nf+'</div><p>'+(nf===1?'Fallada por repetir':'Falladas por repetir')+'</p>');m1.href='#fail';st.appendChild(m1);
+  var s=SC.pr,m2=el('a','mini','<div class="n">'+(s==null?'—':s+'/30')+'</div><p>'+(s==null?'Examen de práctica, sin hacer':'Examen de práctica, último intento')+'</p>');m2.href='#test/pr';st.appendChild(m2);
+  go.appendChild(st);p.appendChild(go);
+  p.appendChild(el('h2','sec','Por temas'));p.appendChild(temaList(nk));p.appendChild(legend());
+}
 
 /* ---------- resúmenes ---------- */
 function showRes(id){
   var r=D.res.filter(function(x){return x.id===id;})[0]||D.res[0];var p=$('#page');p.innerHTML='';
-  var tg={t5:5,t6:6,t7:7}[r.id];var i=D.res.indexOf(r);
-  head(p,'Resumen '+(i+1)+' de '+D.res.length,r.full||r.title,tg?'Si preguntan esto, la respuesta es esta. Entre paréntesis, el apartado de la guía completa.':null);
+  var g=el('div','res');var nav=el('nav','rnav');nav.setAttribute('aria-label','Resúmenes');
+  D.res.forEach(function(x){var a=el('a','',x.title);a.href='#res/'+x.id;if(x.id===r.id)a.setAttribute('aria-current','page');nav.appendChild(a);});
+  g.appendChild(nav);var c=el('div','');g.appendChild(c);p.appendChild(g);
+  var tg={t5:5,t6:6,t7:7}[r.id];
+  c.appendChild(el('h1','',r.full||r.title));
+  if(tg)c.appendChild(el('p','lead','Si preguntan esto, la respuesta es esta. Entre paréntesis, el apartado de la guía completa.'));
   var box=el('div','doc',r.html);
-  if(r.id==='trampas'){var c=el('div','panel warn','<p class="panel-h"><span class="dot"></span>Lo que más se falla</p>');c.appendChild(box);box=c;}
-  if(r.id==='excel'){var last=box.lastElementChild;if(last&&last.tagName==='P'){var co=el('div','panel','<p class="panel-h">Para no confundirse</p>');co.appendChild(last.cloneNode(true));last.replaceWith(co);}}
-  wrapTables(box);p.appendChild(box);
-  var b=el('div','btn-row');
-  if(tg)b.appendChild(btn('a','btn--primary','Practicar el '+TN[tg]+ARR,'#test/t'+tg));
-  var nx=D.res[i+1];if(nx)b.appendChild(btn('a','btn--secondary','Siguiente: '+nx.title,'#res/'+nx.id));
-  if(b.children.length)p.appendChild(b);
+  if(r.id==='trampas'){var n=el('div','note','<p class="nh">Lo que más se falla</p>');while(box.firstChild)n.appendChild(box.firstChild);box.appendChild(n);}
+  if(r.id==='excel'){var last=box.lastElementChild;if(last&&last.tagName==='P'){var co=el('div','note','<p class="nh">Para no confundirse</p>');co.appendChild(last.cloneNode(true));last.replaceWith(co);}}
+  [].forEach.call(box.querySelectorAll('table'),function(t){var w=el('div','tbl');t.parentNode.insertBefore(w,t);w.appendChild(t);});
+  c.appendChild(box);
+  var b=el('div','btn-row');if(tg)b.appendChild(btn('a','btn--primary','Practicar el '+TN[tg]+ARR,'#test/t'+tg));
+  var i=D.res.indexOf(r),nx=D.res[i+1];if(nx)b.appendChild(btn('a','btn--secondary','Siguiente: '+nx.title,'#res/'+nx.id));
+  if(b.children.length)c.appendChild(b);
 }
 
-/* ---------- test ---------- */
-function batCard(t,i){var key='b'+t+'-'+i,s=SC[key],cls=scoreClass(s,10);
-  var a=el('a','card '+cls,'<span class="ttl">Batería '+i+'</span><span class="sc">'+(s==null?'<small class="nt">Sin hacer</small>':s+'<small>/10</small>')+'</span><span class="meter"><i style="transform:scaleX('+(s==null?0:s/10)+')"></i></span>');
-  a.href='#test/'+key;a.setAttribute('aria-label',TN[t]+', batería '+i+(s==null?', sin hacer':', última nota '+s+' de 10'));return a;}
-function temaBlock(t,link){
-  var w=el('section','tema');var h=el('div','tema-h','<h2>'+TN[t]+'</h2><span class="sub">'+TT[t]+'</span>');
-  if(link){var a=el('a','link','Repasar el resumen');a.href='#res/t'+t;h.appendChild(a);}
-  w.appendChild(h);
-  var g=el('div','cards');for(var i=1;i<=5;i++)g.appendChild(batCard(t,i));w.appendChild(g);return w;
-}
-function prCard(){var s=SC.pr,cls=scoreClass(s,30);
-  var a=el('a','card card--wide '+cls,'<div><span class="ttl">Examen de práctica</span><br><span class="st">30 tipo test y 10 de respuesta corta · 90 minutos</span></div><span class="sc">'+(s==null?'<small class="nt">Sin hacer</small>':s+'<small>/30</small>')+'</span>');
-  a.href='#test/pr';return a;}
+/* ---------- test: portada y temas ---------- */
 function showTestHome(){
-  var p=$('#page');p.innerHTML='';
-  head(p,'150 preguntas y un examen completo','Test','Cinco baterías de 10 preguntas por tema, al estilo del parcial anterior. Cada una dura unos 15 minutos. Al corregir se guarda la nota.');
-  p.appendChild(prCard());
-  [5,6,7].forEach(function(t){p.appendChild(temaBlock(t,true));});
+  var p=$('#page');p.innerHTML='';var nk=nextKey();
+  p.appendChild(el('h1','','Test'));
+  p.appendChild(el('p','lead','Cinco baterías de 10 preguntas por tema, al estilo del parcial anterior. Cada una dura unos 15 minutos. Toca un círculo para empezar esa batería.'));
+  p.appendChild(temaList(nk));p.appendChild(legend());
 }
-function showTema(t){var p=$('#page');p.innerHTML='';
-  head(p,'Test',TN[t]+'. '+TT[t],'Elige una batería. Al corregir se guarda la nota y las falladas pasan a «Falladas».');
-  var b=temaBlock(t,false);b.removeChild(b.firstChild);b.style.marginTop='0';p.appendChild(b);
+function showTema(t){var p=$('#page');p.innerHTML='';var nk=nextKey();
+  p.appendChild(el('p','kicker','<a class="link" href="#test">Test</a>'));
+  p.appendChild(el('h1','',TN[t]+'. '+TT[t]));
+  p.appendChild(el('p','lead','Elige una batería. Al corregir se guarda la nota y las falladas pasan a «Falladas».'));
+  var g=el('div','bcards');
+  for(var i=1;i<=5;i++){var k='b'+t+'-'+i,s=SC[k];var a=el('a','bcard '+(s==null?(k===nk?'nx':''):scoreClass(s,10)),'<span class="t">Batería '+i+'</span><span class="sc'+(s==null?' nd':'')+'">'+(s==null?(k===nk?'La siguiente':'Sin hacer'):s+'<small>/10</small>')+'</span>');a.href='#test/'+k;g.appendChild(a);}
+  p.appendChild(g);
   var r=el('div','btn-row');r.appendChild(btn('a','btn--secondary','Repasar el resumen del '+TN[t],'#res/t'+t));p.appendChild(r);}
 
-function qNode(Qd,num,opts){
-  var li=el('li','q');li.dataset.id=Qd.id;li.id='q-'+Qd.id;
-  var h=el('div','qh');
-  if(opts&&opts.meta){h.appendChild(el('span',''));h.appendChild(el('div','qmeta','<span class="chip">'+TN[Qd.tema]+'</span><span>'+Qd.src+'</span>'+(Qd.excel?'<span class="chip">Excel</span>':'')));}
-  h.appendChild(el('span','qn',String(num)));h.appendChild(el('div','qt',Qd.q));
-  li.appendChild(h);
-  if(Qd.kind==='mc'){
-    var o=el('div','ops');
-    Qd.opts.forEach(function(t,i){var b=el('button','op','<span class="lt">'+'ABCD'[i]+'</span><span>'+t+'</span>');b.type='button';
-      b.onclick=function(){if(li.classList.contains('done'))return;[].forEach.call(o.children,function(x){x.classList.remove('sel');x.setAttribute('aria-pressed','false');});b.classList.add('sel');b.setAttribute('aria-pressed','true');li.dataset.pick=i;if(opts&&opts.instant)check(li,Qd,opts);if(opts&&opts.onpick)opts.onpick();};
-      b.setAttribute('aria-pressed','false');o.appendChild(b);});
-    li.appendChild(o);
-  }else{
-    var body=el('div','qbody');
-    var ta=el('textarea');ta.placeholder='Escribe tu respuesta aquí, como en el examen.';ta.setAttribute('aria-label','Tu respuesta a la pregunta '+num);body.appendChild(ta);
-    var b2=el('div','btn-row');var v=btn('button','btn--secondary','Ver la respuesta modelo');b2.appendChild(v);body.appendChild(b2);
-    v.onclick=function(){if(li.querySelector('.ans'))return;var a=el('div','ans',Qd.ans);b2.replaceWith(a);
-      var sm=el('div','selfmark','<span class="hint">¿La tenías bien?</span>');var ok=btn('button','btn--secondary','Sí, la tenía bien'),ko=btn('button','btn--secondary','No, tenía fallos');
-      ok.onclick=function(){delete FAIL[Qd.id];LS.set('fail',FAIL);sm.innerHTML='<span class="verdict ok">Anotada como bien.</span>';li.dataset.self='1';side();if(opts&&opts.onself)opts.onself();};
-      ko.onclick=function(){FAIL[Qd.id]=1;LS.set('fail',FAIL);sm.innerHTML='<span class="verdict ko">Añadida a «Falladas».</span>';li.dataset.self='0';side();if(opts&&opts.onself)opts.onself();};
-      sm.appendChild(ok);sm.appendChild(ko);body.appendChild(sm);};
-    li.appendChild(body);
+/* ---------- el modo pregunta a pregunta ---------- */
+var KEY=null;document.addEventListener('keydown',function(e){if(KEY&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target&&/TEXTAREA|INPUT/.test(e.target.tagName)))KEY(e);});
+function quiz(cfg){/* cfg: ids,key,n,crumb,crumbHref,next */
+  var p=$('#page');var ids=cfg.ids,N=ids.length,picks=ids.map(function(){return null;}),idx=0,sure=false;
+  function render(anim){
+    p.innerHTML='';var w=el('div','qw');p.appendChild(w);
+    w.appendChild(el('div','qh','<a href="'+cfg.crumbHref+'">'+cfg.crumb+'</a><span>'+(idx+1)+' de '+N+'</span>'));
+    var pb=el('div','pb'+(N>12?' many':''));pb.setAttribute('aria-label','Preguntas');
+    ids.forEach(function(id,i){var b=el('button',i===idx?'a':picks[i]!=null?'d':'');b.type='button';b.setAttribute('aria-label','Pregunta '+(i+1)+(picks[i]!=null?', respondida':''));b.onclick=function(){idx=i;render(true);};pb.appendChild(b);});
+    w.appendChild(pb);
+    var Qd=Q[ids[idx]],st=el('div',anim&&!RM?'stage':'');w.appendChild(st);
+    if(Qd.excel)st.appendChild(el('span','tag','Excel'));
+    var plain=txt(Qd.q),long=plain.length>160;
+    st.appendChild(el('div','qq'+(long?' long':plain.length<110?' c':''),Qd.q));
+    var two=Qd.opts.every(function(o){return txt(o).length<=34;});
+    var o=el('div','ops'+(two?' two':''));
+    Qd.opts.forEach(function(t,i){var b=el('button','op'+(picks[idx]===i?' sel':''),'<span class="l">'+'ABCD'[i]+'</span><span>'+t+'</span>');b.type='button';b.setAttribute('aria-pressed',picks[idx]===i?'true':'false');
+      b.onclick=function(){pick(i);};o.appendChild(b);});
+    st.appendChild(o);
+    var f=el('div','qf');var prev=btn('button','btn--secondary','Anterior');prev.disabled=idx===0;prev.onclick=function(){if(idx>0){idx--;render(true);}};f.appendChild(prev);
+    var k=picks.filter(function(x){return x!=null;}).length;
+    f.appendChild(el('span','hint',sure?'Quedan '+(N-k)+' sin responder. Pulsa otra vez para corregir igualmente.':'Teclas <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> para elegir y <kbd>→</kbd> para seguir'));
+    var last=idx===N-1,nx=btn('button','btn--primary',last?'Corregir':'Siguiente pregunta'+ARR);
+    nx.onclick=function(){if(!last){idx++;render(true);}else finish();};f.appendChild(nx);
+    if(!last&&k===N){var c=btn('button','btn--secondary cy','Corregir ya');c.onclick=finish;f.insertBefore(c,nx);}
+    w.appendChild(f);
   }
+  function pick(i){picks[idx]=i;
+    [].forEach.call(p.querySelectorAll('.op'),function(b,j){b.classList.toggle('sel',j===i);b.setAttribute('aria-pressed',j===i?'true':'false');});
+    p.querySelectorAll('.pb button')[idx].className='a';
+    var k=picks.filter(function(x){return x!=null;}).length;
+    if(k===N&&idx<N-1&&!p.querySelector('.qf .cy')){render(false);}}
+  function finish(){
+    var k=picks.filter(function(x){return x!=null;}).length;
+    if(k<N&&!sure){sure=true;idx=N-1;render(false);return;}
+    KEY=null;var ok=0;
+    ids.forEach(function(id,i){var Qd=Q[id];if(picks[i]===Qd.ok){ok++;delete FAIL[id];}else FAIL[id]=1;});
+    LS.set('fail',FAIL);SC[cfg.key]=ok;LS.set('scores',SC);mark();
+    results(ok);
+  }
+  function results(ok){
+    p.innerHTML='';var w=el('div','qw');p.appendChild(w);
+    var cls=scoreClass(ok,N);
+    var msg=cls==='hi'?'Muy bien. Pasa a la siguiente.':cls==='mid'?'Casi. Lee las explicaciones de las falladas.':'Repasa el resumen del tema y repite la batería.';
+    var sc=el('div','score '+cls,'<p class="hint" style="margin:0 0 12px">'+cfg.crumb+'</p><div class="big">'+ok+'<small>/'+N+'</small></div><p class="msg">'+msg+'</p><p class="hint">Las falladas se han guardado en «Falladas». Toca una raya para ir a esa pregunta.</p>');
+    var pb=el('div','pb'+(N>12?' many':''));
+    ids.forEach(function(id,i){var b=el('button',picks[i]===Q[id].ok?'good':'bad');b.type='button';b.setAttribute('aria-label','Pregunta '+(i+1));b.onclick=function(){var t=$('#rv-'+i);t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});};pb.appendChild(b);});
+    sc.appendChild(pb);
+    var r=el('div','btn-row');var again=btn('button','btn--secondary','Repetir');again.onclick=function(){quiz(cfg);window.scrollTo(0,0);};r.appendChild(again);
+    if(cfg.next)r.appendChild(cfg.next());
+    sc.appendChild(r);w.appendChild(sc);
+    w.appendChild(el('h2','sec','Repaso'));
+    var ol=el('ol','rv');ids.forEach(function(id,i){ol.appendChild(review(Q[id],i,picks[i]));});w.appendChild(ol);
+    window.scrollTo(0,0);
+  }
+  KEY=function(e){var k=e.key.toLowerCase(),m='abcd'.indexOf(k);if(m<0&&'1234'.indexOf(k)>=0)m='1234'.indexOf(k);
+    if(m>=0&&m<Q[ids[idx]].opts.length){e.preventDefault();pick(m);}
+    else if(e.key==='ArrowRight'||e.key==='Enter'&&!(e.target&&e.target.tagName==='BUTTON')){e.preventDefault();if(idx<N-1){idx++;render(true);}else finish();}
+    else if(e.key==='ArrowLeft'){e.preventDefault();if(idx>0){idx--;render(true);}}};
+  render(true);
+}
+function review(Qd,i,pick){
+  var li=el('li','');li.id='rv-'+i;var ok=pick===Qd.ok;
+  li.appendChild(el('div','num','<span>Pregunta '+(i+1)+'</span>'+(Qd.excel?'<span class="tag" style="margin:0">Excel</span>':'')));
+  li.appendChild(el('div','qq',Qd.q));
+  var o=el('div','ops');Qd.opts.forEach(function(t,j){var b=el('button','op'+(j===Qd.ok?' good':j===pick?' bad':''),'<span class="l">'+'ABCD'[j]+'</span><span>'+t+'</span>');b.disabled=true;o.appendChild(b);});li.appendChild(o);
+  li.appendChild(el('div','exp','<div class="verdict '+(ok?'ok':'ko')+'">'+(ok?'Correcta.':pick==null?'Sin responder. La correcta es la '+'ABCD'[Qd.ok]+'.':'Incorrecta. La correcta es la '+'ABCD'[Qd.ok]+'.')+'</div>'+Qd.exp+(Qd.where?'<p class="where">En la guía: '+Qd.where+'</p>':'')));
   return li;
 }
-function check(li,Qd){
-  li.classList.add('done');var pick=li.dataset.pick==null?-1:+li.dataset.pick,ok=pick===Qd.ok;
-  var bs=li.querySelectorAll('.op');bs[Qd.ok].classList.add('good');if(pick>=0&&!ok)bs[pick].classList.add('bad');
-  var ex=el('div','exp','<div class="verdict '+(ok?'ok':'ko')+'">'+(ok?'Correcta.':pick<0?'Sin responder. La correcta es la '+'ABCD'[Qd.ok]+'.':'Incorrecta. La correcta es la '+'ABCD'[Qd.ok]+'.')+'</div>'+Qd.exp+(Qd.where?'<p class="where">En la guía: '+Qd.where+'</p>':''));
-  li.appendChild(ex);
-  if(ok)delete FAIL[Qd.id];else FAIL[Qd.id]=1;
-  LS.set('fail',FAIL);return ok;
-}
 
-function facts(p,rows){var d=el('dl','facts');rows.forEach(function(r){d.appendChild(el('div','','<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'));});p.appendChild(d);}
 function showBattery(key){
   var m=key.match(/^b(\d)-(\d)$/);if(!m)return showTestHome();var t=+m[1],bi=+m[2];var ids=[];for(var i=1;i<=10;i++)ids.push('b'+t+'-'+bi+'-'+i);
-  var p=$('#page');p.innerHTML='';var s=SC[key];
-  head(p,TN[t]+'. '+TT[t],'Batería '+bi,null);
-  facts(p,[['Preguntas','10 tipo test, una correcta'],['Tiempo','Unos 15 minutos'],['Última nota',s==null?'Sin hacer':s+' de 10']]);
-  runSet(p,ids,key,10,function(){return bi<5?'#test/b'+t+'-'+(bi+1):t<7?'#test/b'+(t+1)+'-1':'#test/pr';});
+  quiz({ids:ids,key:key,crumb:TN[t]+' · Batería '+bi,crumbHref:'#test/t'+t,next:function(){var h=bi<5?'#test/b'+t+'-'+(bi+1):t<7?'#test/b'+(t+1)+'-1':'#test/pr';return btn('a','btn--primary',(h==='#test/pr'?'Examen de práctica':'Siguiente batería')+ARR,h);}});
 }
-function runSet(p,ids,key,n,nextHref){
-  var top=el('div','');p.appendChild(top);
-  var ol=el('ol','qs');var nodes=[];
-  var dock=el('div','dock');var strip=el('nav','strip');strip.setAttribute('aria-label','Ir a una pregunta');
-  var info=el('span','info','');var go=btn('button','btn--primary','Corregir');
-  dock.appendChild(strip);dock.appendChild(info);dock.appendChild(go);
-  function upd(){var k=0;nodes.forEach(function(x,i){var on=x.dataset.pick!=null;if(on)k++;strip.children[i].classList.toggle('on',on);});info.textContent=k+' de '+nodes.length+' respondidas';}
-  ids.forEach(function(id,i){var li=qNode(Q[id],i+1,{onpick:upd});nodes.push(li);ol.appendChild(li);
-    var a=el('a','',String(i+1));a.href='#'+li.id;a.onclick=function(e){e.preventDefault();li.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});};strip.appendChild(a);});
-  p.appendChild(ol);p.appendChild(dock);upd();
-  go.onclick=function(){
-    var k=nodes.filter(function(x){return x.dataset.pick!=null;}).length;
-    if(k<nodes.length&&!go.dataset.sure){go.dataset.sure=1;info.textContent='Quedan '+(nodes.length-k)+' sin responder. Pulsa otra vez para corregir igualmente.';go.textContent='Corregir igualmente';return;}
-    var ok=0;nodes.forEach(function(li,i){var r=check(li,Q[li.dataset.id]);if(r)ok++;strip.children[i].classList.remove('on');strip.children[i].classList.add(r?'good':'bad');});
-    SC[key]=ok;LS.set('scores',SC);side();
-    var cls=scoreClass(ok,n);
-    var msg=cls==='hi'?'Muy bien. Pasa a la siguiente.':cls==='mid'?'Casi. Revisa las explicaciones de las falladas.':'Repasa el resumen del tema y repite la batería.';
-    top.innerHTML='';var sc=el('div','score '+cls,'<span class="big">'+ok+'<small>/'+n+'</small></span><div><p class="msg">'+msg+'</p><p class="hint">Las falladas están en rojo y se han guardado en «Falladas». Toca un número para ir a esa pregunta.</p></div>');
-    var s2=strip.cloneNode(true);[].forEach.call(s2.children,function(a,i){a.onclick=function(e){e.preventDefault();nodes[i].scrollIntoView({behavior:'smooth',block:'start'});};});sc.appendChild(s2);top.appendChild(sc);
-    dock.innerHTML='';dock.appendChild(el('span','info',ok+' de '+n+' bien'));dock.style.justifyContent='flex-end';
-    var again=btn('button','btn--secondary','Repetir');again.onclick=function(){route();};dock.appendChild(again);
-    if(nextHref)dock.appendChild(btn('a','btn--primary','Siguiente batería'+ARR,nextHref()));
-    window.scrollTo({top:0,behavior:'smooth'});
-  };
-}
+
+/* ---------- examen de práctica ---------- */
 function showPractice(){
   var p=$('#page');p.innerHTML='';var s=SC.pr;
-  head(p,'Temas 5, 6 y 7','Examen de práctica','Como el del lunes: primero el tipo test, con nota al corregir. Después las 10 preguntas cortas, que corriges tú con la respuesta modelo.');
-  facts(p,[['Preguntas','30 tipo test y 10 cortas'],['De Excel','3'],['Tiempo','90 minutos'],['Material','Calculadora y tablas'],['Última nota',s==null?'Sin hacer':s+' de 30']]);
-  var w=el('div','');p.appendChild(w);
-  w.appendChild(el('div','part','<h2>Parte 1</h2><span>Tipo test, 30 preguntas</span>'));
-  runSet(w,D.pr.tests.map(function(q){return 'p-'+q.n;}),'pr',30,null);
-  p.appendChild(el('div','part','<h2>Parte 2</h2><span>Respuesta corta, 10 preguntas</span>'));
-  p.appendChild(el('p','hint','Escribe la respuesta, abre la respuesta modelo y marca si la tenías bien. Las que marques como mal van a «Falladas».'));
-  var ol=el('ol','qs');ol.style.marginTop='24px';D.pr.cortas.forEach(function(c){ol.appendChild(qNode(Q['c-'+c.n],'P'+c.n,{}));});p.appendChild(ol);
+  p.appendChild(el('p','kicker','<a class="link" href="#test">Test</a>'));
+  p.appendChild(el('h1','','Examen de práctica'));
+  p.appendChild(el('p','lead','Como el del lunes: 30 tipo test y 10 de respuesta corta, 3 de ellas de Excel. 90 minutos, con calculadora y las tablas.'));
+  var g=el('div','parts');
+  var a=el('a','mini','<div class="n">'+(s==null?'30':s+'/30')+'</div><p><b style="color:var(--ink);font-weight:600">Parte 1. Tipo test</b><br>'+(s==null?'Una pregunta cada vez, con nota al final.':'Último intento. Tócala para repetirla.')+'</p>');a.href='#test/pr1';g.appendChild(a);
+  var b=el('a','mini','<div class="n">10</div><p><b style="color:var(--ink);font-weight:600">Parte 2. Respuesta corta</b><br>La escribes, abres la respuesta modelo y te corriges.</p>');b.href='#test/pr2';g.appendChild(b);
+  p.appendChild(g);
+  var r=el('div','btn-row');r.appendChild(btn('a','btn--primary','Empezar la parte 1'+ARR,'#test/pr1'));p.appendChild(r);
+}
+function showPr1(){quiz({ids:D.pr.tests.map(function(q){return 'p-'+q.n;}),key:'pr',crumb:'Examen de práctica · Parte 1',crumbHref:'#test/pr',next:function(){return btn('a','btn--primary','Ir a la parte 2'+ARR,'#test/pr2');}});}
+function openNode(Qd,label,meta){
+  var li=el('li','');li.appendChild(el('div','num','<span>'+label+'</span>'+(meta||'')));
+  li.appendChild(el('div','qq',Qd.q));
+  var ta=el('textarea');ta.placeholder='Escribe tu respuesta aquí, como en el examen.';ta.setAttribute('aria-label','Tu respuesta a '+label);li.appendChild(ta);
+  var r=el('div','btn-row');r.style.marginTop='14px';var v=btn('button','btn--secondary','Ver la respuesta modelo');r.appendChild(v);li.appendChild(r);
+  v.onclick=function(){r.replaceWith(el('div','ans',Qd.ans));
+    var sm=el('div','selfmark','<span class="hint">¿La tenías bien?</span>');var ok=btn('button','btn--secondary','Sí, la tenía bien'),ko=btn('button','btn--secondary','No, tenía fallos');
+    ok.onclick=function(){delete FAIL[Qd.id];LS.set('fail',FAIL);sm.innerHTML='<span class="verdict ok">Anotada como bien.</span>';mark();};
+    ko.onclick=function(){FAIL[Qd.id]=1;LS.set('fail',FAIL);sm.innerHTML='<span class="verdict ko">Añadida a «Falladas».</span>';mark();};
+    sm.appendChild(ok);sm.appendChild(ko);li.appendChild(sm);};
+  return li;}
+function showPr2(){
+  var p=$('#page');p.innerHTML='';var w=el('div','qw');p.appendChild(w);
+  w.appendChild(el('p','kicker','<a class="link" href="#test/pr">Examen de práctica</a>'));
+  w.appendChild(el('h1','','Parte 2. Respuesta corta'));
+  w.appendChild(el('p','lead','Escribe la respuesta, abre la respuesta modelo y marca si la tenías bien. Las que marques como mal van a «Falladas».'));
+  var ol=el('ol','rv');D.pr.cortas.forEach(function(c){ol.appendChild(openNode(Q['c-'+c.n],'Pregunta P'+c.n,'<span class="tag" style="margin:0">'+TN[c.tema]+'</span>'));});w.appendChild(ol);
 }
 
 /* ---------- falladas ---------- */
+function failNode(Qd,i){
+  if(Qd.kind==='open')return openNode(Qd,Qd.title,'<span class="tag" style="margin:0">'+Qd.src+'</span>');
+  var li=el('li','');li.appendChild(el('div','num','<span>'+Qd.src+'</span>'+(Qd.excel?'<span class="tag" style="margin:0">Excel</span>':'')));
+  li.appendChild(el('div','qq',Qd.q));
+  var o=el('div','ops');var bs=[];
+  Qd.opts.forEach(function(t,j){var b=el('button','op','<span class="l">'+'ABCD'[j]+'</span><span>'+t+'</span>');b.type='button';bs.push(b);
+    b.onclick=function(){bs.forEach(function(x){x.disabled=true;});bs[Qd.ok].classList.add('good');var ok=j===Qd.ok;if(!ok)b.classList.add('bad');
+      if(ok)delete FAIL[Qd.id];else FAIL[Qd.id]=1;LS.set('fail',FAIL);mark();
+      li.appendChild(el('div','exp','<div class="verdict '+(ok?'ok':'ko')+'">'+(ok?'Correcta. Sale de «Falladas».':'Incorrecta. La correcta es la '+'ABCD'[Qd.ok]+'. Sigue en la lista.')+'</div>'+Qd.exp+(Qd.where?'<p class="where">En la guía: '+Qd.where+'</p>':'')));};
+    o.appendChild(b);});
+  li.appendChild(o);return li;}
 function showFail(){
-  var p=$('#page');p.innerHTML='';var ids=Object.keys(FAIL).filter(function(k){return Q[k];});
-  head(p,'Repasar','Falladas',ids.length?'Responde y verás la explicación al momento. Al acertar una, sale de la lista.':null);
-  if(!ids.length){p.appendChild(el('div','empty','No hay ninguna todavía. Las preguntas que falles en las baterías o en el examen de práctica aparecen aquí para repetirlas.'));
-    var r=el('div','btn-row');r.appendChild(btn('a','btn--primary','Ir a los test'+ARR,'#test'));p.appendChild(r);return;}
-  [5,6,7].forEach(function(t){
-    var mine=ids.filter(function(k){return Q[k].tema===t;});if(!mine.length)return;
-    p.appendChild(el('div','tema-h','<h2>'+TN[t]+'</h2><span class="sub">'+mine.length+' por repasar</span>'));
-    var ol=el('ol','qs');ol.style.marginBottom='48px';mine.forEach(function(k,i){var Qd=Q[k];
-      var li=qNode(Qd,i+1,{meta:true,instant:true,onself:function(){}});
-      if(Qd.kind==='mc'){li.querySelectorAll('.op').forEach(function(b){b.addEventListener('click',function(){if(li.classList.contains('done')&&!FAIL[Qd.id]&&!li.querySelector('.out')){li.appendChild(el('p','verdict ok out','Fuera de «Falladas».'));}side();});});}
-      ol.appendChild(li);});
-    p.appendChild(ol);
-  });
-  var bar=el('div','btn-row');var clr=btn('button','btn--secondary','Vaciar la lista');clr.onclick=function(){if(clr.dataset.sure){FAIL={};LS.set('fail',FAIL);side();showFail();}else{clr.dataset.sure=1;clr.textContent='Pulsa otra vez para vaciarla';}};bar.appendChild(clr);p.appendChild(bar);
+  var p=$('#page');p.innerHTML='';var ids=failIds();var w=el('div','qw');p.appendChild(w);
+  w.appendChild(el('h1','','Falladas'));
+  if(!ids.length){w.appendChild(el('p','lead','No hay ninguna. Las preguntas que falles en las baterías o en el examen de práctica aparecen aquí para repetirlas.'));
+    var r=el('div','btn-row');r.appendChild(btn('a','btn--primary','Ir a los test'+ARR,'#test'));w.appendChild(r);return;}
+  w.appendChild(el('p','lead','Responde y verás la explicación al momento. Al acertar una, sale de la lista.'));
+  [5,6,7].forEach(function(t){var mine=ids.filter(function(k){return Q[k].tema===t;});if(!mine.length)return;
+    w.appendChild(el('h2','sec',TN[t]+' <span class="hint" style="font-size:18px">· '+mine.length+' por repasar</span>'));
+    var ol=el('ol','rv');mine.forEach(function(k,i){ol.appendChild(failNode(Q[k],i));});w.appendChild(ol);});
+  var bar=el('div','btn-row');var clr=btn('button','btn--secondary','Vaciar la lista');clr.onclick=function(){if(clr.dataset.sure){FAIL={};LS.set('fail',FAIL);mark();showFail();}else{clr.dataset.sure=1;clr.textContent='Pulsa otra vez para vaciarla';}};bar.appendChild(clr);w.appendChild(bar);
 }
 
 /* ---------- rutas ---------- */
 function route(){
-  var h=location.hash||'#res/examen',parts=h.slice(1).split('/');
+  KEY=null;var h=location.hash||'#inicio',parts=h.slice(1).split('/');
   if(parts[0]==='res')showRes(parts[1]);
-  else if(parts[0]==='test'){if(!parts[1])showTestHome();else if(parts[1]==='pr')showPractice();else if(/^t\d$/.test(parts[1]))showTema(+parts[1][1]);else showBattery(parts[1]);}
+  else if(parts[0]==='test'){var x=parts[1];if(!x)showTestHome();else if(x==='pr')showPractice();else if(x==='pr1')showPr1();else if(x==='pr2')showPr2();else if(/^t\d$/.test(x))showTema(+x[1]);else showBattery(x);}
   else if(parts[0]==='fail')showFail();
-  else showRes('examen');
+  else showHome();
   mark();window.scrollTo(0,0);
 }
-(function(){var th=LS.get('theme',null);if(th)document.documentElement.setAttribute('data-theme',th);themeIcon();})();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('enter');setTimeout(function(){document.documentElement.classList.remove('enter');},1200);}
-window.addEventListener('hashchange',route);side();route();
+(function(){var th=LS.get('theme',null);if(th)document.documentElement.setAttribute('data-theme',th);themeBtn();})();
+if(!RM){document.documentElement.classList.add('enter');setTimeout(function(){document.documentElement.classList.remove('enter');},1300);}
+window.addEventListener('hashchange',route);route();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lastInd=null;mark();});
 </script>
 </body>

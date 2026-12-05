@@ -64,6 +64,8 @@ assert len(PR['tests']) == 30 and len(PR['cortas']) == 10
 
 BAT = json.load(open('/home/claude/xl3/bat57.json'))
 DATA = {'res': RES, 'bat': BAT, 'pr': PR}
-html = open('/home/claude/web/aprobar_template.html').read().replace('/*__DATA__*/null', json.dumps(DATA, ensure_ascii=False).replace('</', '<\\/'))
+import base64
+FONT = base64.b64encode(open('/home/claude/web/fonts/outfit.woff2','rb').read()).decode()
+html = open('/home/claude/web/aprobar_template.html').read().replace('/*__FONT__*/', FONT).replace('/*__DATA__*/null', json.dumps(DATA, ensure_ascii=False).replace('</', '<\\/'))
 open('/home/claude/web/aprobar57.html', 'w').write(html)
 print('ok', len(html) // 1024, 'KB')

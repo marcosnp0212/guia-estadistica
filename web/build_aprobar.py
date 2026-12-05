@@ -4,8 +4,8 @@ Salida: web/aprobar57.html"""
 import json, re, subprocess
 
 SRC = '/home/claude/build/aprobar57/'
-def md2html(md):
-    return subprocess.run(['pandoc', '-f', 'markdown', '-t', 'html', '--wrap=none'], input=md, capture_output=True, text=True, check=True).stdout
+def md2html(md, math=False):
+    return subprocess.run(['pandoc', '-f', 'markdown', '-t', 'html', '--wrap=none'] + (['--mathml'] if math else []), input=md, capture_output=True, text=True, check=True).stdout
 
 def sections(md, level):
     """Trocea por títulos de un nivel: [(título, cuerpo)]"""
@@ -30,6 +30,8 @@ intro_imp = imp.split('\n## ', 1)[0].strip()
 for t, b in sections(imp, 2):
     i, short = ids[t]
     RES.append({'id': i, 'title': short, 'full': t, 'html': md2html(b)})
+form = open(SRC + '04_formulas.md').read().split('# Hoja de fórmulas', 1)[1]
+RES.append({'id': 'formulas', 'title': 'Hoja de fórmulas', 'html': md2html(form, math=True)})
 RES.append({'id': 'simbolos', 'title': 'Leer los símbolos', 'html': md2html(
 """| Se escribe | Se lee | Ejemplo con X discreta |
 |:---|:---|:---|

@@ -177,6 +177,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .op .l{flex:none;width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--muted);transition:background-color 150ms var(--ease),color 150ms var(--ease)}
 @media (hover:hover) and (pointer:fine){.op:not([disabled]):hover{border-color:var(--line-strong);transition-duration:150ms}}
 .op:not([disabled]):active{transform:scale(.99)}
+.op>span:last-child{min-width:0;overflow-wrap:anywhere}
 .op.sel{border-color:var(--pk);background:var(--pkb)}
 .op.sel .l{background:var(--pk);color:var(--pk-ink)}
 .op[disabled]{cursor:default}
@@ -202,9 +203,12 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line-strong);border-botto
 .rv .qq{font-size:21px;line-height:1.45;letter-spacing:-.01em;margin-bottom:16px}
 .rv .op{min-height:56px;font-size:17px;padding:12px 18px}
 .rv .op .l{width:30px;height:30px;font-size:14px}
-.exp{margin-top:14px;background:var(--soft);border-radius:var(--r-md);padding:18px 22px;font-size:16px}
+.exp{margin-top:14px;line-height:1.6;background:var(--soft);border-radius:var(--r-md);padding:18px 22px;font-size:16px}
 .exp p{margin:0 0 8px}.exp ul{margin:4px 0;padding-left:1.2em}.exp>:last-child{margin-bottom:0}
 .verdict{font-weight:600;margin-bottom:6px}
+.exp .trap{margin-top:10px;padding-top:10px;border-top:1px solid var(--line-strong)}
+.exp .trap b{color:var(--pk);font-weight:600}
+.qw .exp{margin-top:18px;font-size:17px;padding:20px 24px}
 .verdict.ok{color:var(--good)}.verdict.ko{color:var(--bad)}
 .where{color:var(--muted);font-size:14px}
 textarea{width:100%;min-height:110px;font:inherit;font-size:17px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-md);padding:14px 18px;resize:vertical;transition:border-color 140ms var(--ease),box-shadow 140ms var(--ease)}
@@ -278,7 +282,7 @@ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var Q={};
 [5,6,7].forEach(function(t){D.bat[t].forEach(function(b,bi){b.forEach(function(q,qi){
   var id='b'+t+'-'+(bi+1)+'-'+(qi+1);Q[id]={id:id,kind:'mc',tema:t,src:'Batería '+(bi+1),q:'<p>'+q.q+'</p>',opts:q.opts,ok:q.ok,
-    exp:'<p>'+q.exp+'</p>',where:q.where,bat:'b'+t+'-'+(bi+1)};});});});
+    exp:'<p>'+q.exp+'</p>',trap:q.trap,where:q.where,bat:'b'+t+'-'+(bi+1)};});});});
 D.pr.tests.forEach(function(q){var id='p-'+q.n;Q[id]={id:id,kind:'mc',tema:q.tema,src:'Examen de práctica',q:q.q,opts:q.opts,ok:q.ok,exp:q.exp,excel:q.excel,bat:'pr'};});
 D.pr.cortas.forEach(function(c){var id='c-'+c.n;Q[id]={id:id,kind:'open',tema:c.tema,src:'Examen de práctica',title:c.title,q:c.q,ans:c.ans,bat:'pr'};});
 var BKEYS=[];[5,6,7].forEach(function(t){for(var i=1;i<=5;i++)BKEYS.push('b'+t+'-'+i);});
@@ -368,13 +372,16 @@ function showTema(t){var p=$('#page');p.innerHTML='';var nk=nextKey();
 
 /* ---------- el modo pregunta a pregunta ---------- */
 var KEY=null;document.addEventListener('keydown',function(e){if(KEY&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target&&/TEXTAREA|INPUT/.test(e.target.tagName)))KEY(e);});
+function expBox(Qd,pick,extra){var ok=pick===Qd.ok;
+  return el('div','exp','<div class="verdict '+(ok?'ok':'ko')+'">'+(ok?'Correcta.':pick==null?'Sin responder. La correcta es la '+'ABCD'[Qd.ok]+'.':'Incorrecta. La correcta es la '+'ABCD'[Qd.ok]+'.')+(extra||'')+'</div>'+Qd.exp
+    +(Qd.trap?'<p class="trap"><b>La trampa.</b> '+Qd.trap+'</p>':'')+(Qd.where?'<p class="where">En la guía: apartado '+Qd.where+'</p>':''));}
 function quiz(cfg){/* cfg: ids,key,n,crumb,crumbHref,next */
   var p=$('#page');var ids=cfg.ids,N=ids.length,picks=ids.map(function(){return null;}),idx=0,sure=false;
   function render(anim){
     p.innerHTML='';var w=el('div','qw');p.appendChild(w);
     w.appendChild(el('div','qh','<a href="'+cfg.crumbHref+'">'+cfg.crumb+'</a><span>'+(idx+1)+' de '+N+'</span>'));
     var pb=el('div','pb'+(N>12?' many':''));pb.setAttribute('aria-label','Preguntas');
-    ids.forEach(function(id,i){var b=el('button',i===idx?'a':picks[i]!=null?'d':'');b.type='button';b.setAttribute('aria-label','Pregunta '+(i+1)+(picks[i]!=null?', respondida':''));b.onclick=function(){idx=i;render(true);};pb.appendChild(b);});
+    ids.forEach(function(id,i){var b=el('button',i===idx?'a':picks[i]!=null?(picks[i]===Q[id].ok?'good':'bad'):'');b.type='button';b.setAttribute('aria-label','Pregunta '+(i+1)+(picks[i]!=null?', respondida':''));b.onclick=function(){idx=i;render(true);};pb.appendChild(b);});
     w.appendChild(pb);
     var Qd=Q[ids[idx]],st=el('div',anim&&!RM?'stage':'');w.appendChild(st);
     if(Qd.excel)st.appendChild(el('span','tag','Excel'));
@@ -382,22 +389,23 @@ function quiz(cfg){/* cfg: ids,key,n,crumb,crumbHref,next */
     st.appendChild(el('div','qq'+(long?' long':plain.length<110?' c':''),Qd.q));
     var two=Qd.opts.every(function(o){return txt(o).length<=34;});
     var o=el('div','ops'+(two?' two':''));
-    Qd.opts.forEach(function(t,i){var b=el('button','op'+(picks[idx]===i?' sel':''),'<span class="l">'+'ABCD'[i]+'</span><span>'+t+'</span>');b.type='button';b.setAttribute('aria-pressed',picks[idx]===i?'true':'false');
-      b.onclick=function(){pick(i);};o.appendChild(b);});
+    var done=picks[idx]!=null;
+    Qd.opts.forEach(function(t,i){var b=el('button','op'+(done?(i===Qd.ok?' good':i===picks[idx]?' bad':''):''),'<span class="l">'+'ABCD'[i]+'</span><span>'+t+'</span>');b.type='button';
+      if(done)b.disabled=true;else b.onclick=function(){pick(i);};o.appendChild(b);});
     st.appendChild(o);
+    if(done){var ex=expBox(Qd,picks[idx]);if(fresh)ex.classList.add('stage');st.appendChild(ex);}
     var f=el('div','qf');var prev=btn('button','btn--secondary','Anterior');prev.disabled=idx===0;prev.onclick=function(){if(idx>0){idx--;render(true);}};f.appendChild(prev);
     var k=picks.filter(function(x){return x!=null;}).length;
-    f.appendChild(el('span','hint',sure?'Quedan '+(N-k)+' sin responder. Pulsa otra vez para corregir igualmente.':'Teclas <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> para elegir y <kbd>→</kbd> para seguir'));
-    var last=idx===N-1,nx=btn('button','btn--primary',last?'Corregir':'Siguiente pregunta'+ARR);
+    f.appendChild(el('span','hint',sure?'Quedan '+(N-k)+' sin responder. Pulsa otra vez para ver la nota igualmente.':done?'Lee la explicación y sigue con <kbd>→</kbd>':'Teclas <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> para elegir'));
+    var last=idx===N-1,nx=btn('button','btn--primary',last?'Ver la nota':'Siguiente pregunta'+ARR);
     nx.onclick=function(){if(!last){idx++;render(true);}else finish();};f.appendChild(nx);
-    if(!last&&k===N){var c=btn('button','btn--secondary cy','Corregir ya');c.onclick=finish;f.insertBefore(c,nx);}
-    w.appendChild(f);
+    if(!last&&k===N){var c=btn('button','btn--secondary cy','Ver la nota');c.onclick=finish;f.insertBefore(c,nx);}
+    w.appendChild(f);fresh=false;
+    if(done&&anim===false&&just){just=false;var e2=p.querySelector('.exp');if(e2&&e2.getBoundingClientRect().bottom>innerHeight)e2.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});nx.focus({preventScroll:true});}
   }
-  function pick(i){picks[idx]=i;
-    [].forEach.call(p.querySelectorAll('.op'),function(b,j){b.classList.toggle('sel',j===i);b.setAttribute('aria-pressed',j===i?'true':'false');});
-    p.querySelectorAll('.pb button')[idx].className='a';
-    var k=picks.filter(function(x){return x!=null;}).length;
-    if(k===N&&idx<N-1&&!p.querySelector('.qf .cy')){render(false);}}
+  var fresh=false,just=false;
+  function pick(i){if(picks[idx]!=null)return;picks[idx]=i;fresh=true;just=true;var y=scrollY;render(false);window.scrollTo(0,y);
+    var Qd=Q[ids[idx]];if(i===Qd.ok)delete FAIL[Qd.id];else FAIL[Qd.id]=1;LS.set('fail',FAIL);mark();}
   function finish(){
     var k=picks.filter(function(x){return x!=null;}).length;
     if(k<N&&!sure){sure=true;idx=N-1;render(false);return;}
@@ -432,7 +440,7 @@ function review(Qd,i,pick){
   li.appendChild(el('div','num','<span>Pregunta '+(i+1)+'</span>'+(Qd.excel?'<span class="tag" style="margin:0">Excel</span>':'')));
   li.appendChild(el('div','qq',Qd.q));
   var o=el('div','ops');Qd.opts.forEach(function(t,j){var b=el('button','op'+(j===Qd.ok?' good':j===pick?' bad':''),'<span class="l">'+'ABCD'[j]+'</span><span>'+t+'</span>');b.disabled=true;o.appendChild(b);});li.appendChild(o);
-  li.appendChild(el('div','exp','<div class="verdict '+(ok?'ok':'ko')+'">'+(ok?'Correcta.':pick==null?'Sin responder. La correcta es la '+'ABCD'[Qd.ok]+'.':'Incorrecta. La correcta es la '+'ABCD'[Qd.ok]+'.')+'</div>'+Qd.exp+(Qd.where?'<p class="where">En la guía: '+Qd.where+'</p>':'')));
+  li.appendChild(expBox(Qd,pick));
   return li;
 }
 
@@ -482,7 +490,7 @@ function failNode(Qd,i){
   Qd.opts.forEach(function(t,j){var b=el('button','op','<span class="l">'+'ABCD'[j]+'</span><span>'+t+'</span>');b.type='button';bs.push(b);
     b.onclick=function(){bs.forEach(function(x){x.disabled=true;});bs[Qd.ok].classList.add('good');var ok=j===Qd.ok;if(!ok)b.classList.add('bad');
       if(ok)delete FAIL[Qd.id];else FAIL[Qd.id]=1;LS.set('fail',FAIL);mark();
-      li.appendChild(el('div','exp','<div class="verdict '+(ok?'ok':'ko')+'">'+(ok?'Correcta. Sale de «Falladas».':'Incorrecta. La correcta es la '+'ABCD'[Qd.ok]+'. Sigue en la lista.')+'</div>'+Qd.exp+(Qd.where?'<p class="where">En la guía: '+Qd.where+'</p>':'')));};
+      li.appendChild(expBox(Qd,j,ok?' Sale de «Falladas».':' Sigue en la lista.'));};
     o.appendChild(b);});
   li.appendChild(o);return li;}
 function showFail(){

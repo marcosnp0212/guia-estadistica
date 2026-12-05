@@ -220,6 +220,15 @@ Q('En este curso, en los contrastes, el p-valor:', 'Lo da el enunciado: hay que 
 for t in (5, 6, 7):
     assert len(BAT[t]) == 5, t
     for b in BAT[t]: assert len(b) == 10, (t, len(b))
+# explicaciones ampliadas (por qué + la trampa), en exp57.py
+import sys; sys.path.insert(0, '/home/claude/xl3')
+from exp57 import E
+assert len(E) == 150
+for t in (5, 6, 7):
+    for bi, b in enumerate(BAT[t]):
+        for qi, q in enumerate(b):
+            k = f'b{t}-{bi+1}-{qi+1}'; q['exp'], q['trap'] = E[k]
+            for txt in E[k]: assert not any(c in txt for c in '≤≥<>'), k
 json.dump({str(k): v for k, v in BAT.items()}, open('/home/claude/xl3/bat57.json', 'w'), ensure_ascii=False, indent=1)
 import collections
 print({t: sum(len(b) for b in BAT[t]) for t in BAT}, collections.Counter(q['ok'] for t in BAT for b in BAT[t] for q in b))
